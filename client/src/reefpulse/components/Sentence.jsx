@@ -28,7 +28,7 @@ function Scrub({ k, value, label, aria, open, onChange, onToggle }) {
 
 export const heatLabel = (h) => '+' + (Number.isInteger(h) ? h.toFixed(1) : String(h)) + ' °C';
 
-// The simulation sentence. Its pieces come from i18n so word order follows the language.
+// The simulation sentence, built from the pieces in i18n.js.
 export function SimSentence({ t, reefName, heat, weeks, pct, active, mapOpen, onHeat, onWeeks, onToggle, onReef, probe }) {
   const parts = {
     reef: probe

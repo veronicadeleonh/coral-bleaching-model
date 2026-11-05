@@ -1,4 +1,4 @@
-// UI copy in English and Spanish. Reef names come from the dataset and are not translated.
+// UI copy. Reef names come from the dataset.
 
 const EN = {
   brand: 'Reef Pulse',
@@ -61,70 +61,6 @@ const EN = {
     'From 2023 to mid-2025 the fourth global bleaching event exposed 84% of the world’s reef area to bleaching-level heat stress (NOAA, GCRMN).',
     'The corals in the background are 3D scans of museum specimens from the Smithsonian Institution, coloured as living tissue. The larger fish, the clam and the urchin are 3D scans by ffish.asia / floraZia.com. All are public domain (CC0).',
   ],
-  language: 'Language',
 };
 
-const ES = {
-  brand: 'Reef Pulse',
-  eyebrow: 'Un simulador de blanqueamiento de coral · 11.000 muestreos',
-  sentence: ['Si el agua en ', 'reef', ' sube ', 'heat', ' por encima de su máximo habitual de verano durante ', 'weeks', ', en unos ', 'pct', ' muestreos se encontrarían corales blanqueados.'],
-  pct: (n) => `${n} de cada 100`,
-  weeks: (n) => `${n} ${n === 1 ? 'semana' : 'semanas'}`,
-  wk: 'sem',
-  observed: (year, reef, pct, n) => ['En ', String(year), ', los muestreos en ', reef, ' encontraron corales blanqueados en ', { strong: `${pct} de cada 100` }, { small: ` (${n} muestreos)` }, '.'],
-  noSurveys: (year, reef) => `No hay muestreos en ${reef} en ${year}. Los puntos huecos del mapa muestran qué arrecifes quedaron fuera ese año.`,
-  hintStart: '↔ Arrastra los números de color o haz clic en ellos. Prueba un ',
-  presets: ['verano caluroso', 'ola de calor fuerte', 'ola de calor extrema'],
-  hintJoin: [', ', ' o ', '. '],
-  hintEnd: 'Arrastra el coral para girarlo.',
-  back: '← Volver a la simulación',
-  riskLevel: 'Nivel de riesgo', observedLevel: 'Nivel observado',
-  levels: ['Bajo', 'Moderado', 'Alto', 'Muy alto'],
-  less: 'Menos', more: 'Más',
-  heatAria: (v) => `Calor por encima del máximo habitual de verano: ${v}. Arrastra o usa las flechas.`,
-  weeksAria: (v) => `Duración: ${v}. Arrastra o usa las flechas.`,
-  reefAria: (v) => `Arrecife: ${v}. Abre el mapa para elegir otro.`,
-  latTitle: (d) => `${d}° del ecuador`,
-  latNotes: ['Dentro de la franja de 15–20°, donde más blanqueamiento se registra.', 'Cerca de la franja de 15–20°.', 'Lejos de la franja de 15–20°. Baja el riesgo.'],
-  varTitles: ['Aguas estables', 'Oscilaciones de temperatura medias', 'Aguas variables'],
-  varNotes: ['Aquí los corales están menos acostumbrados a los picos de calor.', 'Ni sube ni baja el riesgo.', 'Aquí los corales están más acostumbrados a los picos de calor.'],
-  surveys: (n) => `${n} muestreos`,
-  mapPick: 'Elige un arrecife. Pasa por un punto para ver su nombre. Esc cierra el mapa.',
-  mapAria: 'Arrecifes en el mapa del mundo',
-  enlarge: 'Ampliar el mapa', closeMap: 'Cerrar el mapa', globe: 'Explorar en el globo',
-  globeBack: '← Volver al arrecife',
-  globeHint: 'Arrastra para girar el globo · elige un arrecife',
-  globePin: (r) => `${r.o} · ${r.c} muestreos · haz clic para sumergirte`,
-  riskBand: 'de riesgo con esta ola de calor',
-  newColony: 'Otra colonia', closeUp: 'Primer plano', water: 'Luz del agua',
-  coralAria: 'Coral en tres dimensiones sobre su arrecife. Se vuelve blanco a medida que sube el riesgo de blanqueamiento.',
-  noWebgl: 'El coral en 3D necesita WebGL, que este navegador tiene desactivado.',
-  timeline: 'Línea de tiempo',
-  tlTitle: 'Lo que registraron los muestreos en el mundo',
-  tlCaption: 'Porcentaje de muestreos con blanqueamiento cada año. Los puntos destacados marcan eventos importantes: elige uno para leerlo y ver qué se registró en este arrecife.',
-  tlYear: (y, p) => `${y} · ${String(p).replace('.', ',')} % de los muestreos del mundo`,
-  tlNoEvent: 'Ningún evento importante registrado este año.',
-  tlGlobal: ['2.º EVENTO GLOBAL', '3.ER EVENTO GLOBAL', '4.º EVENTO GLOBAL'],
-  tlGlobalShort: ['2.º', '3.º', '4.º'],
-  tlAfter: ['el 84 % de los', 'arrecifes del mundo,', 'con estrés térmico'],
-  events: {
-    2005: 'Un calor oceánico récord en el Caribe blanqueó arrecifes en toda la región.',
-    2010: 'El segundo evento global golpeó el sudeste asiático, el océano Índico y el Caribe.',
-    2014: 'Empieza el tercer evento global, el más largo registrado (2014–2017).',
-    2015: 'Un El Niño fuerte extiende el tercer evento global a todos los océanos.',
-    2016: 'Pico del tercer evento global. La Gran Barrera sufrió su peor blanqueamiento registrado.',
-    2017: 'La Gran Barrera se blanqueó otra vez: la primera vez dos años seguidos.',
-  },
-  how: 'Cómo lo sabemos', close: 'Cerrar',
-  howItems: [
-    'Datos: 11.107 muestreos de Reef Check, 2003–2019, con un mismo protocolo en todo el mundo.',
-    '“Corales blanqueados” significa que más del 10 % de los corales del muestreo estaban blanqueados.',
-    'Modelo: una regresión logística con tres entradas: el estrés térmico acumulado, cuánto suele oscilar la temperatura del agua y la distancia a la franja de 15–20° de latitud.',
-    'Léelo como un riesgo regional, no como un pronóstico para un arrecife concreto. El blanco del coral muestra el nivel de riesgo, no el porcentaje de corales blanqueados.',
-    'Entre 2023 y mediados de 2025, el cuarto evento global de blanqueamiento expuso el 84 % de los arrecifes del mundo a un estrés térmico de nivel de blanqueamiento (NOAA, GCRMN).',
-    'Los corales del fondo son escaneos 3D de ejemplares de museo de la Smithsonian Institution, coloreados como tejido vivo. Los peces grandes, la almeja y el erizo son escaneos 3D de ffish.asia / floraZia.com. Todos son de dominio público (CC0).',
-  ],
-  language: 'Idioma',
-};
-
-export const STRINGS = { en: EN, es: ES };
+export const STRINGS = EN;

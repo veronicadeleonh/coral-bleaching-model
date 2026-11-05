@@ -27,7 +27,6 @@ const clampHeat = (v) => Math.max(0, Math.min(4, Math.round(v * 4) / 4));
 const clampWeeks = (v) => Math.max(0, Math.min(12, Math.round(v)));
 
 export default function ReefPulse() {
-  const [lang, setLang] = useState('en');
   const [reef, setReef] = useState(DEFAULT_REEF);
   const [heat, setHeat] = useState(2);
   const [weeks, setWeeks] = useState(4);
@@ -41,7 +40,7 @@ export default function ReefPulse() {
   const engine = useRef(null);
   const reefTokRef = useRef(null);
 
-  const t = STRINGS[lang];
+  const t = STRINGS;
   const r = REEFS[reef];
   const dhw = dhwFrom(heat, weeks);
   const simPct = Math.round(risk(dhw, r.ssta_sd, r.lat) * 100);
@@ -56,10 +55,9 @@ export default function ReefPulse() {
   const text = useCallback(() => live.current.t, []);
 
   useEffect(() => { engine.current?.setLevel(shownPct == null ? 0 : shownPct / 60); engine.current?.setDim(shownPct == null); }, [shownPct]);
-  useEffect(() => { engine.current?.refreshPins(); }, [heat, weeks, lang]);
+  useEffect(() => { engine.current?.refreshPins(); }, [heat, weeks]);
   useEffect(() => { engine.current?.setWater(water); }, [water]);
   useEffect(() => { document.body.dataset.drawer = String(drawerOpen); document.body.dataset.globe = String(globe); }, [drawerOpen, globe]);
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
   // ── Actions ──
   const changeHeat = (v) => { setHeat(clampHeat(v)); setYear(null); };
@@ -106,7 +104,7 @@ export default function ReefPulse() {
     ro.observe(storyRef.current);
     document.fonts?.ready.then(measure);
     return () => ro.disconnect();
-  }, [lang, mapOpen, drawerOpen]);
+  }, [mapOpen, drawerOpen]);
 
   const li = latitudeIndex(r.lat), vi = variabilityIndex(r.ssta_sd);
   const ns = r.lat >= 0 ? 'N' : 'S', ew = r.lon >= 0 ? 'E' : 'W';
@@ -128,11 +126,6 @@ export default function ReefPulse() {
         <header>
           <span className="brand">{t.brand}</span>
           <nav>
-            <div className="seg" role="group" aria-label={t.language}>
-              {['en', 'es'].map((l) => (
-                <button key={l} type="button" className="pill" aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>
-              ))}
-            </div>
             <HowWeKnow t={t} />
           </nav>
         </header>

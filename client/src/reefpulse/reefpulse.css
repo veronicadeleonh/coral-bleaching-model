@@ -245,10 +245,5 @@ dialog ul { padding-left: 18px; display: flex; flex-direction: column; gap: 10px
 .sentprobe { position: absolute; left: 0; right: 0; top: 0; visibility: hidden; pointer-events: none; }
 .sentprobe > div { position: absolute; left: 0; right: 0; top: 0; }
 .sentence__small { font-size: 0.5em; color: var(--muted); }
-.seg { display: flex; gap: 0; }
-.seg .pill { min-width: 52px; padding: 0 14px; border-radius: 0; }
-.seg .pill:first-child { border-radius: 22px 0 0 22px; }
-.seg .pill:last-child { border-radius: 0 22px 22px 0; margin-left: -1px; }
-.seg .pill[aria-pressed="true"] { position: relative; z-index: 1; }
 dialog h2 { margin: 0; font-size: 18px; font-weight: 500; }
 .tok { outline-offset: 3px; }
