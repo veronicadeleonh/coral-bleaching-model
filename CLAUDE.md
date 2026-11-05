@@ -24,7 +24,7 @@ python scripts/build_app_data.py   # writes client/src/reefpulse/data/reefPulse.
 - Scene: `client/src/reefpulse/scene/engine.js` (plain three.js driven from React through a small API: `setLevel`, `newColony`, `enterGlobe`…) and `components/ReefScene.jsx`. Main colony is procedural (space colonisation); bleaching is a shader driven by the risk level. Background corals bleach later than the specimen (`uLag`) so the reef reads alive at moderate risk.
 - Render: post-processing (n8ao AO, depth of field, bloom, ACES, grade, vignette), procedural water backdrop + light shafts, depth fog that absorbs red. Quality tiers `high` / `low` (phones) / `off`, auto step-down on slow frames; pixel ratio 1 with effects (Retina at 2x halved the frame rate). URL flags: `?quality=high|low|off`, `?debug` (exposes `window.__rp`).
 - 3D assets (`client/public/reefpulse/models/`, ~8 MB, loaded after the first frame, all CC0): Smithsonian coral scans (shaded as live tissue by the coral shader), ffish.asia / floraZia fish, clam and urchin (fish swim via a vertex-shader body wave), Poly Haven rocks (relief only, coloured by the live-rock shader). Credits are in "How we know". Raw downloads are not kept in the repo; scans were cut from museum bases, decimated and compressed with gltf-transform/meshoptimizer (Blender `bpy` for the Poly Haven .blend files).
-- Copy and UI strings are bilingual in `i18n.js`. Keep both languages in sync.
+- UI copy is English only, in `i18n.js`.
 
 ## Legacy (from the 2026 React + Flask version)
 
