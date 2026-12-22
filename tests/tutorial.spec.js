@@ -28,11 +28,15 @@ const URL = process.env.URL || 'http://localhost:8080/';
   await page.waitForSelector('#tutEnd[open]', { timeout: 120000 });
   const done = await page.evaluate(() => ({ year: reef.y, played: played.get(), acts: actions.map((a) => a.t).join(',') }));
   if (process.env.SHOTS) await page.screenshot({ path: 'tests/tut_end.png' });
-  await page.click('#tutGo');
+  await page.click('#tutGo');                                   // on to the world map: pick the third reef and dive in
+  await page.waitForSelector('#world:not([hidden])');
+  for (const id of ['jamaica', 'great-barrier-reef']) await page.check(`#wpins [value="${id}"]`, { force: true });
+  if (process.env.SHOTS) await page.screenshot({ path: 'tests/world.png' });
+  await page.click('#go');
   const next = await page.evaluate(() => ({ name: reef.colony.name, world: reef.world, y: reef.y, tut: tut.on, paused: clock.paused }));
   await browser.close();
   console.log(seen.join('\n')); console.log(JSON.stringify(done)); console.log(JSON.stringify(next));
   if (errors.length) { console.error('ERRORS:\n' + errors.join('\n')); process.exit(1); }
-  if (next.tut || next.paused || next.y !== 0 || done.played !== 1) { console.error('handover failed'); process.exit(1); }
+  if (next.tut || next.paused || next.y !== 0 || done.played !== 1 || next.name !== 'Great Barrier Reef') { console.error('handover failed'); process.exit(1); }
   console.log('ok: practice from start to handover');
 })();

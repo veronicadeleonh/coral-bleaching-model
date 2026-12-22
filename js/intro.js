@@ -10,10 +10,10 @@
       { k: 'seasons', h: 'Every season asks for something else.', s: 'Hints on the buttons tell you when an action pays off.' },
       { k: 'heat', h: 'Summers are getting hotter.', s: 'How hot depends on a world you’ll only <b>discover at the end</b>.' },
       first ? { k: 'go', h: 'First, a short practice.', s: 'Three years, step by step, in the mildest climate.' }
-            : { k: 'go', h: 'A new reef. The climate is a mystery.', s: 'Use what you learned last time.' },
+            : { k: 'map', h: 'Choose your reef', s: 'Three real places. The climate stays a mystery <b>until the end</b>.' },
     ];
   };
-  let B = beats(), i = 0, t0 = 0, typed = 0, raf = 0;
+  let B = beats(), i = 0, t0 = 0, typed = 0, raf = 0, previewed = false;
   const cv = $('ican'), x = cv.getContext('2d');
   $('iseasons').innerHTML = SEAS.map(([n, ic, w]) => `<div>${ic.length === 1 ? ICON[ic] : pxIcon(ic, 24)}<b>${n}</b><span>${w}</span></div>`).join('');
   for (const s of $('iseasons').querySelectorAll('svg')) { s.setAttribute('width', 40); s.setAttribute('height', 40); }
@@ -58,10 +58,11 @@
     $('idots').innerHTML = B.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'done' : ''}"></i>`).join('');
     $('iseasons').hidden = b.k !== 'seasons'; cv.hidden = b.k === 'seasons';
     $('isub').classList.remove('on'); $('isub').innerHTML = b.s;
-    const last = i === B.length - 1;
+    const last = i === B.length - 1, map = b.k === 'map';
+    $('world').hidden = !map; $('istage').hidden = map; $('start').classList.toggle('picking', map); if (map) { openWorld(); typed = 1e9; }
     $('inext').hidden = last; $('go').hidden = !last; $('iskip').hidden = last; $('iback').hidden = i === 0;
     $('ihead').setAttribute('aria-label', b.h);
-    if (last) setTimeout(() => $('go').focus(), 50);
+    if (last) setTimeout(() => (map ? $('wpins').querySelector(':checked') : $('go')).focus({ preventScroll: true }), 50);
   }
   function next() { const b = B[i]; if (typed < b.h.length) { typed = 1e9; return; } show(i + 1); }
   function frame(now) {
@@ -72,11 +73,12 @@
     if ($('ihead').dataset.t !== shown + done) { $('ihead').dataset.t = shown + done; $('ihead').textContent = shown; if (!done) $('ihead').insertAdjacentHTML('beforeend', '<span class="cur"></span>'); }
     if (done && !$('isub').classList.contains('on')) $('isub').classList.add('on');
     if (b.k === 'seasons') { const on = still ? -1 : Math.floor(t / 1100) % 4; $('iseasons').querySelectorAll('div').forEach((d, k) => d.classList.toggle('on', still || k === on)); }
+    else if (b.k === 'map') { if (ATL.complete && !previewed) { previewed = true; drawPreview(chosen); } }
     else if (ATL.complete) { x.clearRect(0, 0, 160, 100); SCENES[b.k](t); }
     raf = requestAnimationFrame(frame);
   }
   function open() {
-    B = beats(); $('colony').value = played.get() === 0 ? 'Practice Reef' : 'Mystery Reef';
+    B = beats(); $('colony').value = 'Practice Reef';
     show(played.get() === 0 ? 0 : B.length - 1);
     if (!raf) raf = requestAnimationFrame(frame);
   }

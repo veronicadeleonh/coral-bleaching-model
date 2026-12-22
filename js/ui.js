@@ -48,7 +48,7 @@ $('go').onclick = () => {
   const forced = $('dbgWorld').value, seedIn = parseInt($('dbgSeed').value, 10);
   const world = forced || (played.get() === 0 ? '1.5' : ['1.5', '2.0', '2.7'][Math.floor(Math.random() * 3)]);
   const seed = Number.isFinite(seedIn) ? seedIn : Math.floor(Math.random() * 1e6);
-  const lv = (played.get() > 0 && LEVELS[new URLSearchParams(location.search).get('reef')]) || BASE_LEVEL;   // until the world map exists: ?reef=red-sea | jamaica | great-barrier-reef
+  const lv = chosenLevel();
   const name = lv.name || $('colony').value.trim() || 'Marea';
   $('thFill').style.height = '0'; $('thVal').textContent = '—'; $('thTxt').textContent = 'no summer yet'; $('thermo').classList.remove('hot');
   fx.storm = null; fx.parts = []; $('seabed').style.transform = '';

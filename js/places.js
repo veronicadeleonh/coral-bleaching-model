@@ -73,8 +73,8 @@ const FISH = {
   clown(x, px, py, c) { x.fillStyle = '#06142e'; x.fillRect(px - 1, py - 2, 10, 6); x.fillStyle = c; x.fillRect(px, py - 1, 7, 4); x.fillRect(px + 7, py, 2, 2); x.fillStyle = '#F2F6E8'; x.fillRect(px + 2, py - 1, 1, 4); x.fillRect(px + 5, py - 1, 1, 4); x.fillStyle = '#06142e'; x.fillRect(px + 1, py, 1, 1); },
 };
 // the water behind everything follows the reef, and so do the marks on the thermometer
+function paintPlace(L) { L.water.forEach((c, i) => document.body.style.setProperty(`--w${i}`, c)); document.body.style.setProperty('--place', L.accent); }
 function dressPlace(level) {
-  const L = lookOf(level); L.water.forEach((c, i) => document.body.style.setProperty(`--w${i}`, c));
-  document.body.style.setProperty('--place', L.accent); document.body.classList.toggle('placed', L !== BASE_LOOK);
+  const L = lookOf(level); paintPlace(L); document.body.classList.toggle('placed', L !== BASE_LOOK);
   const span = tempSpan(); $('thMarks').innerHTML = [[4, 'bleaching'], [8, 'die-off'], [12, 'extreme']].map(([f, t]) => { const v = toC(f + LEVEL.tol); return `<i style="bottom:${Math.round(((v - LEVEL.base + 0.5) / span) * 100)}%"><b>${v.toFixed(1)}°</b> ${t}</i>`; }).join('');
 }

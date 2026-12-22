@@ -115,14 +115,14 @@ function drawSeabed() {
     X.fillStyle = bad ? '#B5E26A' : '#5E8A3C'; X.fillRect(bx + Math.round(w * co), by, Math.round(w * Math.min(al, 1 - co)), h);
     if (bad) { X.fillStyle = '#FF7A59'; X.fillRect(bx - 3, by - 3, w + 6, 2); X.fillRect(bx - 3, by + h + 1, w + 6, 2); }
     X.fillStyle = '#020A1A'; X.fillRect(bx - 22, by - 5, 18, 18); X.fillStyle = '#163E74'; X.fillRect(bx - 20, by - 3, 14, 14);
-    X.fillStyle = '#F2F6E8'; X.font = '12px Silkscreen, monospace'; X.textAlign = 'center'; X.fillText(String(p + 1), bx - 13, by + 8);
+    X.fillStyle = '#F2F6E8'; X.font = '16px "Jersey 20", monospace'; X.textAlign = 'center'; X.fillText(String(p + 1), bx - 13, by + 8);
   }
   X.textAlign = 'left';
 }
 
 // ───────── effects: shapes go through a half-resolution layer, text stays sharp ─────────
 const FXLO = document.createElement('canvas'); FXLO.width = 600; FXLO.height = 330;
-const pxFont = (f) => { const m = String(f).match(/(\d+(?:\.\d+)?)px/); return `${Math.round((m ? +m[1] : 13) * 1.45)}px VT323, monospace`; };
+const pxFont = (f) => { const m = String(f).match(/(\d+(?:\.\d+)?)px/); return `${Math.round((m ? +m[1] : 13) * 1.45)}px "Jersey 20", monospace`; };
 function fxLayer(hi) {
   const x = FXLO.getContext('2d');
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 600, 330); x.setTransform(0.5, 0, 0, 0.5, 0, 0);

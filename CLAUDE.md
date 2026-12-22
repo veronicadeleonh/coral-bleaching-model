@@ -16,7 +16,8 @@ Open `index.html` (no build). `npm run balance` · `npm test` (Playwright, full 
 
 ## Design
 
-- Direction F: retro panels, VT323, hard edges, hand-drawn pixel sprites. Clickable = raised and bright; information = flat strips.
+- Direction F: retro panels, hard edges, hand-drawn pixel sprites. Clickable = raised and bright; information = flat strips.
+- Jersey 10 for titles, Jersey 20 for UI, Chakra Petch for sentences (`--title`, `--display`/`--label`, `--read`).
 - Feed: an icon + 3–4 words; the full sentence lives in the diary.
 - Roadmap and decisions: Claude doc "Reef Keeper — roadmap".
 

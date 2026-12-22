@@ -85,12 +85,12 @@ function drawNursery(x, r) {
   // label: a flat retro strip
   const [, ly] = P(cx, top + len + 12), txt1 = d > 0.5 ? 'NURSERY · DEEP WATER' : 'NURSERY', txt2 = d > 0.5 ? '' : `${r.frags} ready · +${r.nurseryHit ? Math.floor(r.nursery / 2) : r.nursery} in autumn`;
   const deepLbl = d > 0.5, bh = deepLbl ? 12 : 21;   // in deep water the label is one line
-  x.font = '700 13px VT323, monospace'; const w1 = x.measureText(txt1).width; x.font = '600 13px VT323, monospace';
+  x.font = '700 13px "Jersey 20", monospace'; const w1 = x.measureText(txt1).width; x.font = '600 13px "Jersey 20", monospace';
   const tw = Math.ceil((Math.max(x.measureText(txt2).width, w1, 80) + 24) / 4) * 4;
   fxRect(x, cx - tw / 2, ly, tw / 2, bh, 'rgba(6,22,52,.85)'); fxBox(x, cx - tw / 2, ly, cx + tw / 2 - 2, ly + bh * 2 - 2, '#4A76B4');
-  x.textAlign = 'center'; x.fillStyle = '#F2FAFC'; x.font = '700 13px VT323, monospace'; x.fillText(txt1, cx, ly + 17);
+  x.textAlign = 'center'; x.fillStyle = '#F2FAFC'; x.font = '700 13px "Jersey 20", monospace'; x.fillText(txt1, cx, ly + 17);
   if (!deepLbl) {
-    x.font = '500 12px VT323, monospace'; x.fillStyle = r.frags ? 'rgba(242,250,252,.85)' : '#FFB067';
+    x.font = '500 12px "Jersey 20", monospace'; x.fillStyle = r.frags ? 'rgba(242,250,252,.85)' : '#FFB067';
     x.fillText(r.frags ? txt2 : `empty · +${r.nurseryHit ? Math.floor(r.nursery / 2) : r.nursery} in autumn`, cx, ly + 34);
   }
   x.restore();
@@ -158,7 +158,7 @@ function drawAlerts(x) {
     x.fillStyle = `rgba(232,69,42,${(pulse * 0.25).toFixed(3)})`; x.fill();
     const by = cy - ISO.hh - 12 - pulse * 3;      // a red badge above the plot
     x.fillStyle = '#E8452A'; x.beginPath(); x.arc(cx, by, 11, 0, Math.PI * 2); x.fill();
-    x.fillStyle = '#FFFFFF'; x.font = '800 15px VT323, monospace'; x.textAlign = 'center'; x.fillText('!', cx, by + 5);
+    x.fillStyle = '#FFFFFF'; x.font = '800 15px "Jersey 20", monospace'; x.textAlign = 'center'; x.fillText('!', cx, by + 5);
   }
 }
 const STORM_LO = document.createElement('canvas'); STORM_LO.width = 600; STORM_LO.height = 330;
@@ -221,7 +221,7 @@ function drawMoon(x) {
     }
   });
   x.restore();
-  x.save(); x.globalAlpha = fade; x.textAlign = 'center'; x.font = '600 13px VT323, monospace'; x.fillStyle = '#F6F1D9';
+  x.save(); x.globalAlpha = fade; x.textAlign = 'center'; x.font = '600 13px "Jersey 20", monospace'; x.fillStyle = '#F6F1D9';
   const left = Math.ceil((full - t) / 1000 / mult());
   x.fillText(t < full ? `spawning in ${left} s` : 'full moon: spawning', mx, my + R + 20); x.restore();
 }
@@ -244,11 +244,11 @@ function drawFxCore(dt, x) {
       const fade = t > q.life + q.hold ? 0 : t > q.life ? 1 - (t - q.life) / q.hold : Math.min(1, t / 300);
       x.globalAlpha = 0.9 * fade; fxSpr(x, `larva_${Math.floor(t / 180 + q.r * 3) % 2}`, px, py); x.globalAlpha = 1; continue;
     }
-    if (q.txt && q.badge) { const f = clip(t / q.life, 0, 1), yy = q.y - f * 40; x.globalAlpha = f < 0.1 ? f / 0.1 : 1 - Math.max(0, (f - 0.7) / 0.3); x.font = '700 22px IBM Plex Mono, monospace'; const w = x.measureText(q.txt).width + 28; x.fillStyle = '#020A1A'; x.fillRect(q.x - w / 2 + 5, yy - 25, w, 40); x.fillRect(q.x - w / 2 - 3, yy - 33, w + 6, 46); x.fillStyle = q.badge; x.fillRect(q.x - w / 2, yy - 30, w, 40); x.fillStyle = '#FFFFFF'; x.fillRect(q.x - w / 2, yy - 30, w, 4); x.textAlign = 'center'; x.fillStyle = q.color; x.fillText(q.txt, q.x, yy - 1); x.globalAlpha = 1; continue; }
+    if (q.txt && q.badge) { const f = clip(t / q.life, 0, 1), yy = q.y - f * 40; x.globalAlpha = f < 0.1 ? f / 0.1 : 1 - Math.max(0, (f - 0.7) / 0.3); x.font = '700 22px "Jersey 20", monospace'; const w = x.measureText(q.txt).width + 28; x.fillStyle = '#020A1A'; x.fillRect(q.x - w / 2 + 5, yy - 25, w, 40); x.fillRect(q.x - w / 2 - 3, yy - 33, w + 6, 46); x.fillStyle = q.badge; x.fillRect(q.x - w / 2, yy - 30, w, 40); x.fillStyle = '#FFFFFF'; x.fillRect(q.x - w / 2, yy - 30, w, 4); x.textAlign = 'center'; x.fillStyle = q.color; x.fillText(q.txt, q.x, yy - 1); x.globalAlpha = 1; continue; }
     if (q.txt) {
       const f = clip(t / q.life, 0, 1);
       x.globalAlpha = f < 0.15 ? f / 0.15 : 1 - Math.max(0, (f - 0.55) / 0.45); x.textAlign = 'center';
-      x.font = q.small ? '700 15px VT323, monospace' : '700 26px VT323, monospace'; x.lineWidth = 4; x.strokeStyle = 'rgba(6,22,52,.85)';
+      x.font = q.small ? '700 15px "Jersey 20", monospace' : '700 26px "Jersey 20", monospace'; x.lineWidth = 4; x.strokeStyle = 'rgba(6,22,52,.85)';
       x.strokeText(q.txt, q.x, q.y - f * 50); x.fillStyle = q.color; x.fillText(q.txt, q.x, q.y - f * 50); x.globalAlpha = 1; continue;
     }
     if (q.deb) {
@@ -285,7 +285,7 @@ function drawChart(extra) {
   x.clearRect(0, 0, W, H);
   const top = Math.max(K, ...reef.hist.map((h) => h.cover)), px = (i) => 30 + (i / (YEARS - 1)) * (W - 40), py = (v) => H - 20 - (v / top) * (H - 30);
   x.fillStyle = 'rgba(232,69,42,.18)'; x.fillRect(30, py(0.08), W - 40, py(0) - py(0.08));
-  x.fillStyle = css.getPropertyValue('--muted'); x.font = '18px VT323, monospace';
+  x.fillStyle = css.getPropertyValue('--muted'); x.font = '18px "Jersey 20", monospace';
   x.fillText(ha(top), 0, py(top) + 12); x.fillText('0', 8, py(0));
   for (let i = 0; i < reef.hist.length; i++) {
     const d = feels(reef.hist[i].dhw); x.fillStyle = d >= 8 ? 'rgba(232,69,42,.7)' : d >= 4 ? 'rgba(255,138,76,.6)' : 'rgba(169,200,230,.25)';

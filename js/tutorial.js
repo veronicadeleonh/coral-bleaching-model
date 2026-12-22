@@ -113,12 +113,12 @@ function tutEnd() {
     <dialog id="tutEnd" class="dlg tutend">
       <small>Practice · done</small>
       <h1>Ready for a real reef</h1>
-      <p>You planted, cleared algae, reared larvae and protected the nursery. Your next reef is a mystery: it can be in a +1.5, +2.0 or +2.7 °C world. Thirty years.</p>
-      <button id="tutGo" class="primary" type="button">Start your reef</button>
+      <p>You planted, cleared algae, reared larvae and protected the nursery. Now pick a real one and look after it for thirty years. Its climate is a mystery: it can be a +1.5, +2.0 or +2.7 °C world.</p>
+      <button id="tutGo" class="primary" type="button">Choose your reef</button>
     </dialog>`);
   $('coachNext').onclick = () => tutDone();
   $('coachSkip').onclick = () => tutEnd();
-  $('tutGo').onclick = () => { $('tutEnd').close(); $('colony').value = 'Mystery Reef'; $('go').click(); };
+  $('tutGo').onclick = () => { $('tutEnd').close(); $('game').hidden = true; document.body.classList.remove('playing'); $('start').hidden = false; };
 
   // the first game is the practice: a fixed seed in the mildest world
   const go = $('go').onclick;

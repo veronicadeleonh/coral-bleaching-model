@@ -10,7 +10,7 @@ img{max-width:100%}
   --bg: #0E2E66; --panel: #13397A; --line: #4A76B4; --fg: #F2FAFC; --muted: #A9C8E6;
   --accent: #FF8A4C; --sun: #73E9FB; --bad: #E8452A; --good: #7FD3E8;
   --cB: #FFB067; --cM: #C9A46A; --cT: #B7A6E0; --cA: #6F9A57;
-  --display: 'Schibsted Grotesk', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --display: 'Jersey 20', ui-monospace, monospace; --mono: 'Jersey 20', ui-monospace, monospace;
   color-scheme: dark;
 }
 body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--display);

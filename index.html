@@ -6,7 +6,7 @@
 <title>Reef Keeper</title>
 <meta name="claude:search" content="A pixel-art strategy game about keeping a coral reef alive for 30 years. You plant corals, clear algae and protect the reef from heatwaves on an isometric board with retro panels. Similar to small farming or city-builder games, in a 16-bit style.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Jersey+10&family=Press+Start+2P&family=Silkscreen&family=VT323&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=Jersey+10&family=Jersey+20&display=swap">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/pixel.css">
 <link rel="stylesheet" href="css/intro.css">
@@ -26,6 +26,18 @@
       <div class="istage" id="istage">
         <canvas id="ican" width="160" height="100" aria-hidden="true"></canvas>
         <div class="iseasons" id="iseasons" hidden></div>
+      </div>
+      <div class="world" id="world" hidden>
+        <fieldset class="wm"><legend class="sr">Choose a reef on the map</legend>
+          <canvas id="wmap" aria-hidden="true"></canvas>
+          <div id="wpins"></div>
+        </fieldset>
+        <div class="wcard" aria-live="polite">
+          <canvas id="wprev" width="160" height="100" aria-hidden="true"></canvas>
+          <div class="wtxt"><h3><span id="wname"></span> <small id="wmood"></small></h3><p id="wwhere" class="wwhere"></p><p id="wline"></p></div>
+          <ul id="wstats"></ul>
+          <p id="wsrc" class="wsrc"></p>
+        </div>
       </div>
       <h2 class="ihead" id="ihead" aria-live="polite"></h2>
       <p class="isub" id="isub"></p>
@@ -98,7 +110,7 @@
     </div>
   </section>
 
-  <dialog id="guideDlg" class="dlg"><button class="x" data-close type="button" aria-label="Cerrar">✕</button>
+  <dialog id="guideDlg" class="dlg"><button class="x" data-close type="button" aria-label="Close">✕</button>
           <div class="legend" style="margin-bottom:8px">
             <span><i class="sw" style="background:var(--cB)"></i>branching (fast, fragile)</span>
             <span><i class="sw" style="background:var(--cM)"></i>massive (slow, tough)</span>
@@ -136,7 +148,7 @@
     </div>
   </details>
   </dialog>
-  <dialog id="diaryDlg" class="dlg"><button class="x" data-close type="button" aria-label="Cerrar">✕</button>
+  <dialog id="diaryDlg" class="dlg"><button class="x" data-close type="button" aria-label="Close">✕</button>
           <h2>Live coral and heat by year</h2>
           <canvas id="chart" width="900" height="240" aria-label="Coral cover and heat stress by year"></canvas>
           <p class="small" style="margin:4px 0 0">Line: hectares of live coral. Bars: summer heat (sustained water temperature). Red band: collapse.</p>
@@ -160,6 +172,8 @@
 <script src="js/pixel.js"></script>
 <script src="js/pixel-ui.js"></script>
 <script src="js/hud.js"></script>
+<script src="js/world-land.js"></script>
+<script src="js/world.js"></script>
 <script src="js/intro.js"></script>
 <script src="js/tutorial.js"></script>
 </body>

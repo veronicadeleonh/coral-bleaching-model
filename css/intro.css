@@ -2,7 +2,7 @@
 body:has(#start:not([hidden])) header.top { display: none; }
 #start { position: fixed; inset: 0; z-index: 20; overflow: hidden auto; display: grid; place-items: center;
   padding: max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
-  background: repeating-linear-gradient(105deg, rgba(191,244,255,.06) 0 60px, transparent 60px 220px), linear-gradient(180deg, #2C6FD6, #17438C 55%, #0E2E66); }
+  background: repeating-linear-gradient(105deg, rgba(191,244,255,.06) 0 60px, transparent 60px 220px), linear-gradient(180deg, var(--w0, #2C6FD6), var(--w1, #17438C) 55%, var(--w2, #0E2E66)); }
 .intro { position: relative; width: min(680px, 100%); display: grid; justify-items: center; gap: 18px; text-align: center; }
 .idots { display: flex; gap: 8px; }
 .idots i { width: 12px; height: 12px; background: #0B2347; border: 3px solid #020A1A; }
@@ -13,14 +13,14 @@ body:has(#start:not([hidden])) header.top { display: none; }
 .iseasons { position: absolute; inset: 3px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 18px; align-items: center; }
 .iseasons div { display: grid; justify-items: center; gap: 10px; padding: 16px 4px; border: 3px solid #020A1A; background: #102E5C; opacity: .45; transition: opacity .25s, transform .25s; }
 .iseasons div.on { opacity: 1; transform: translateY(-6px); background: #163E74; box-shadow: inset 3px 3px 0 #5FA2E6, inset -3px -3px 0 #0A2850; }
-.iseasons b { font: 11px var(--label); color: #F2F6E8; } .iseasons span { font: 20px/1 var(--display); color: #8DB4D9; }
+.iseasons b { font: 15px var(--label); color: #F2F6E8; } .iseasons span { font: 20px/1 var(--display); color: #8DB4D9; }
 .iseasons div.on span { color: #F2F6E8; }
 .ihead { margin: 6px 0 -10px; min-height: 2.1em; display: flex; align-items: flex-end; justify-content: center; font: clamp(30px, 5.6vw, 46px)/1.05 var(--head); color: #F2F6E8; letter-spacing: 0; text-transform: none; text-shadow: 4px 4px 0 #020A1A; }
 .ihead .cur { display: inline-block; width: .6em; height: 1em; margin-left: 4px; vertical-align: -0.1em; background: #73E9FB; animation: blink .8s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.isub { margin: 0; max-width: 34ch; min-height: 2.4em; font: 26px/1.15 var(--display); color: #A9C8E6; opacity: 0; transition: opacity .5s; }
+.isub { margin: 0; max-width: 34ch; min-height: 2.4em; font: 21px/1.3 var(--read); color: #A9C8E6; opacity: 0; transition: opacity .5s; }
 .isub.on { opacity: 1; }
-.isub b { color: #73E9FB; font-weight: 400; }
+.isub b { color: #73E9FB; font-weight: 600; }
 .inav { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; min-height: 52px; }
 .inav button { font-size: 14px; padding: 12px 18px; }
 .inav #go { font-size: 15px; padding: 14px 24px; animation: goIn .35s steps(4); }
@@ -33,6 +33,46 @@ body:has(#start:not([hidden])) header.top { display: none; }
 .ibub i:nth-child(7) { left: 88%; animation-delay: 2s; } .ibub i:nth-child(8) { left: 95%; animation-delay: 5.5s; width: 4px; height: 4px; }
 @keyframes rise { to { transform: translateY(-110vh); } }
 @media (prefers-reduced-motion: reduce) { .ibub { display: none; } .ihead .cur { animation: none; } .iseasons div { transition: none; } }
-@media (max-width: 600px) { .isub { font-size: 22px; } .iseasons { gap: 6px; padding: 10px; } .iseasons div { padding: 10px 2px; gap: 6px; } .iseasons span { font-size: 16px; } }
+@media (max-width: 600px) { .isub { font-size: 18px; } .iseasons { gap: 6px; padding: 10px; } .iseasons div { padding: 10px 2px; gap: 6px; } .iseasons span { font-size: 16px; } }
 #start #firstNote { display: none !important; }
 button.primary:hover:not(:disabled) { background: #FF9478; }
+
+/* ───────── world map: pick a reef ───────── */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* the map fills the screen: title over the Pacific, the chosen reef in a bar at the bottom */
+#start.picking { padding: 0; background: #12376F; } .picking .ibub, .picking .idots { display: none; }
+.picking .intro { --bar: 196px; width: 100%; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto; gap: 0; align-items: center; align-content: stretch; justify-items: stretch; }
+.world { display: contents; } .world[hidden] { display: none; }
+.wm { grid-area: 1 / 1 / 2 / 3; justify-self: center; position: relative; margin: 0; padding: 0; border: 0; min-width: 0; width: min(100vw, calc((100dvh - var(--bar)) * 360 / 132)); }
+.picking .ihead { position: absolute; left: 3vw; top: calc((100dvh - var(--bar)) * .55); width: 19vw; min-height: 0; margin: 0; justify-content: flex-start; text-align: left; font-size: clamp(34px, 4vw, 64px); line-height: .95; z-index: 1; pointer-events: none; }
+.picking .isub { position: absolute; left: 3vw; top: calc((100dvh - var(--bar)) * .55 + clamp(34px, 4vw, 64px) * 2 + 10px); width: 19vw; max-width: none; min-height: 0; text-align: left; font-size: clamp(16px, 1.3vw, 21px); color: #F2F6E8; z-index: 1; pointer-events: none; } .picking .isub b { color: inherit; }
+.picking .inav { grid-area: 2 / 2; align-self: stretch; flex-direction: column-reverse; flex-wrap: nowrap; gap: 6px; padding: 14px 24px 14px 8px; background: #0B2347; border-top: 3px solid #020A1A; }
+.picking .ilink { color: #C9DDF0 !important; padding: 6px 12px; }
+.wcard { grid-area: 2 / 1; align-self: stretch; margin: 0; min-width: 0; background: #0B2347; border-top: 3px solid #020A1A; }
+.wcard, .picking .inav { box-shadow: inset 0 5px 0 var(--place); }
+#wmap { display: block; width: 100%; height: auto !important; aspect-ratio: 360 / 132; image-rendering: pixelated; }
+#wpins { position: absolute; inset: 0; }
+.wpin { position: absolute; width: 0; height: 0; cursor: pointer; }
+.wpin input { position: absolute; width: 48px; height: 48px; left: -24px; top: -40px; margin: 0; opacity: 0; cursor: pointer; }
+.wpin svg { position: absolute; left: -12px; top: -30px; width: 24px; height: 30px; pointer-events: none; }
+.wpin span { position: absolute; top: 6px; left: 0; transform: translateX(-50%); white-space: nowrap; padding: 3px 8px 4px; font: 20px/1 var(--display); color: #F2F6E8; background: #0B2347; border: 3px solid #020A1A; }
+.wpin.left span { left: 24px; transform: translateX(-100%); }
+.wpin:hover span { background: #1E4F8E; }
+.wpin:has(:checked) { z-index: 1; } .wpin:has(:checked) span { background: var(--place); color: #020A1A; } .wpin:has(:checked) svg { width: 32px; height: 40px; left: -16px; top: -40px; }
+.wpin:has(:focus-visible) span { outline: 3px solid #F2F6E8; outline-offset: 2px; }
+.wcard { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 4px 24px; padding: 18px 16px 16px 24px; text-align: left; align-items: center; }
+#wprev { grid-row: span 2; width: 200px; height: 125px; border: 3px solid #020A1A; image-rendering: pixelated; }
+.wtxt h3 { margin: 0; font: 400 32px/1 var(--head); color: #F2F6E8; text-transform: none; letter-spacing: 0; } .wtxt small { font: 20px/1 var(--display); color: #020A1A; padding: 1px 8px 3px; vertical-align: 4px; }
+/* difficulty has its own scale, never the colour of the place */
+.wtxt .hard1 { background: #7FD3A0; } .wtxt .hard2 { background: #FFC94D; } .wtxt .hard3 { background: #FF7A59; }
+.wtxt p { margin: 6px 0 0; font: 18px/1.3 var(--read); color: #C9DDF0; } .wtxt .wwhere { color: var(--place); font: 20px/1.1 var(--display); margin-top: 4px; }
+#wstats { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font: 20px/1 var(--display); color: #F2F6E8; }
+#wstats li { display: grid; grid-template-columns: 24px minmax(76px, 1fr) auto; gap: 10px; align-items: center; } #wstats svg { width: 22px; height: 22px; }
+.pips { display: flex; gap: 4px; } .pips b { width: 14px; height: 12px; background: #071631; border: 2px solid #4C6E98; } .pips b.on { background: #FF7A59; border-color: #FF7A59; }
+.wsrc { grid-column: 2 / -1; margin: 0; font: 15px/1.3 var(--read); color: #8DB4D9; }
+@media (max-width: 900px) {
+  .picking .intro { display: flex; flex-direction: column; min-height: 0; align-items: stretch; } .wm { width: 100%; }
+  .picking .ihead, .picking .isub { position: static; order: -1; width: auto; padding: 0 16px; } .picking .ihead { margin-top: 20px; } .picking .isub { margin: 8px 0 14px; }
+  .wcard { grid-template-columns: 1fr; padding: 20px 16px 8px; } #wprev { grid-row: auto; } .wsrc { grid-column: 1; }
+  .picking .inav { box-shadow: none; border: 0; padding: 10px 16px 24px; } .wpin span { font-size: 16px; padding: 2px 4px; }
+}
