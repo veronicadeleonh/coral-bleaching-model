@@ -30,7 +30,7 @@ function updateLiveChart() {
   for (let i = 0; i < YEARS; i++) {
     const x = i * CW, h = hist[i];
     if (h) { const v = h.cover * PLOTS; s += `<rect x="${x}" y="${y(v)}" width="${CW}" height="${H0 - y(v)}" fill="#73E9FB" fill-opacity=".25"/><rect x="${x}" y="${y(v) - 1}" width="${CW}" height="3" fill="#73E9FB"/>`;
-      const d = h.dhw, c = d >= 8 ? '#FF7A59' : d >= 4 ? '#FFB067' : '#163E74'; s += `<rect x="${x + 1}" y="${H0 + 6}" width="${CW - 2}" height="10" fill="${c}"/>`; }
+      const d = feels(h.dhw), c = d >= 8 ? '#FF7A59' : d >= 4 ? '#FFB067' : '#163E74'; s += `<rect x="${x + 1}" y="${H0 + 6}" width="${CW - 2}" height="10" fill="${c}"/>`; }
     else if (i === hist.length) { s += `<rect x="${x}" y="${y(now)}" width="${CW}" height="${H0 - y(now)}" fill="#F2F6E8" fill-opacity=".2"/><rect x="${x}" y="${y(now) - 1}" width="${CW}" height="3" fill="#F2F6E8" class="blink"/>`; }
     else s += `<rect x="${x + 4}" y="${H0 - 1}" width="2" height="2" fill="#163E74"/>`;
   }
@@ -49,8 +49,8 @@ function endChartSVG(r, passive) {
   pas.forEach((v, i) => { s += `<rect x="${X0 + i * CW + 4}" y="${y(v) - 1}" width="${CW - 12}" height="3" fill="#C9D6E4"/>`; });
   const HS = Y0 + PH + 22, worst = dhw.indexOf(Math.max(...dhw)), pk = cov.indexOf(Math.max(...cov));
   s += `<text x="${X0 - 10}" y="${HS + 18}" text-anchor="end" font-family="Silkscreen" font-size="11" fill="#8DB4D9">HEAT</text>`;
-  dhw.forEach((h, i) => { s += `<rect x="${X0 + i * CW + 2}" y="${HS}" width="${CW - 4}" height="24" fill="${h >= 8 ? '#FF7A59' : h >= 4 ? '#FFB067' : '#163E74'}"/>`; });
-  if (dhw[worst] >= 8) s += `<rect x="${X0 + worst * CW}" y="${HS - 3}" width="${CW}" height="30" fill="none" stroke="#F2F6E8" stroke-width="3"/><text x="${clip(X0 + worst * CW + CW / 2, X0 + 90, X0 + YEARS * CW - 90)}" y="${HS - 14}" text-anchor="middle" font-family="Silkscreen" font-size="12" fill="#FF9C80">${2027 + worst} · WORST HEATWAVE</text>`;
+  dhw.forEach((h, i) => { s += `<rect x="${X0 + i * CW + 2}" y="${HS}" width="${CW - 4}" height="24" fill="${feels(h) >= 8 ? '#FF7A59' : feels(h) >= 4 ? '#FFB067' : '#163E74'}"/>`; });
+  if (feels(dhw[worst]) >= 8) s += `<rect x="${X0 + worst * CW}" y="${HS - 3}" width="${CW}" height="30" fill="none" stroke="#F2F6E8" stroke-width="3"/><text x="${clip(X0 + worst * CW + CW / 2, X0 + 90, X0 + YEARS * CW - 90)}" y="${HS - 14}" text-anchor="middle" font-family="Silkscreen" font-size="12" fill="#FF9C80">${2027 + worst} · WORST HEATWAVE</text>`;
   for (const [i, yr] of [[0, 2027], [8, 2035], [18, 2045], [29, 2056]]) s += `<text x="${X0 + i * CW + CW / 2}" y="${HS + 52}" text-anchor="middle" font-family="VT323" font-size="22" fill="#8DB4D9">${yr}</text>`;
   s += `<rect x="${X0 + pk * CW + CW / 2 - 1}" y="${y(cov[pk]) - 34}" width="3" height="26" fill="#F2F6E8"/><text x="${clip(X0 + pk * CW + CW / 2, X0 + 80, X0 + YEARS * CW - 80)}" y="${y(cov[pk]) - 42}" text-anchor="middle" font-family="Silkscreen" font-size="13" fill="#F2F6E8">PEAK ${cov[pk].toFixed(1)} HA · ${2027 + pk}</text>`;
   s += `<text x="${X0 + YEARS * CW + 10}" y="${y(cov.at(-1)) + 5}" font-family="Silkscreen" font-size="13" fill="#73E9FB">YOU</text><text x="${X0 + YEARS * CW + 10}" y="${y(pas.at(-1)) + 2 + (Math.abs(y(pas.at(-1)) - y(cov.at(-1))) < 22 ? 20 : 0)}" font-family="Silkscreen" font-size="11" fill="#C9D6E4">DOING</text><text x="${X0 + YEARS * CW + 10}" y="${y(pas.at(-1)) + 16 + (Math.abs(y(pas.at(-1)) - y(cov.at(-1))) < 22 ? 20 : 0)}" font-family="Silkscreen" font-size="11" fill="#C9D6E4">NOTHING</text>`;

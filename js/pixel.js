@@ -34,10 +34,10 @@ function spr(x, key, sx, sy) {                             // bottom-centre anch
   const a = ATLAS[key]; if (!a || !ATL.complete) return;
   x.drawImage(ATL, a[0], a[1], a[2], a[3], Math.round(sx - a[2] / 2), Math.round(sy - a[3] + 2), a[2], a[3]);
 }
-const VIS = { B: ['branch', 'branch', 'table'], M: ['brain'], T: ['finger'] }, PALE_K = { B: 1, M: 0.6, T: 0.45 };
+const VISOF = (L, k) => (k === 'B' ? L.branch : k === 'M' ? ['brain'] : ['finger']), PALE_K = { B: 1, M: 0.6, T: 0.45 };
 // what grows on plot p: colonies of three sizes, fresh fragments on plugs, bleached ones in white
 function colonies(r, cc, p) {
-  const dh = clock.phase === 'summer' && !clock.shown && heatShown !== null ? heatShown : (r.lastDhw ?? 0), out = [], pale = clip((dh - 3) / 8, 0, 0.85);
+  const dh = clock.phase === 'summer' && !clock.shown && heatShown !== null ? heatShown : (r.lastDhw ?? 0), out = [], pale = clip((feels(dh) - 3) / 8, 0, 0.85), L = lookOf(r.level);
   for (const k of 'BMT') {
     const cov = cc[k][p], fr = (!r.view && r.fresh && r.fresh[k]) ? (r.fresh[k][p] || 0) : 0;
     const nF = Math.min(3, Math.round(fr / 0.03)), rest = Math.max(0, cov - fr);
@@ -48,17 +48,18 @@ function colonies(r, cc, p) {
   }
   out.sort((a, b) => b.st - a.st);
   return out.slice(0, 9).map((c, i) => {
-    const h = hrnd(700 + p, i, 3), vis = VIS[c.k][Math.floor(hrnd(710 + p, i, 4) * VIS[c.k].length)];
+    const h = hrnd(700 + p, i, 3), kinds = VISOF(L, c.k), vis = kinds[Math.floor(hrnd(710 + p, i, 4) * kinds.length)];
     const v = Math.floor(h * (vis === 'table' ? 2 : 3)), bl = c.st > 0 && hrnd(720 + p, i, 5) < pale * PALE_K[c.k] * 1.25;
     return { ...c, key: `${vis}_${c.st}_${v}${bl ? '_b' : ''}` };
   });
 }
 const SLOTS = [[-0.55, -0.55], [0.55, -0.55], [0, -0.1], [-0.55, 0.45], [0.5, 0.5], [0, 0.6], [-0.05, -0.75], [0.7, 0], [-0.7, 0]];
 function drawSeabed() {
-  const cv = $('seabed'), X = cv.getContext('2d'), W = cv.width, H = cv.height, r = reef, cc = r.view || r.c;
+  const cv = $('seabed'), X = cv.getContext('2d'), W = cv.width, H = cv.height, r = reef, cc = r.view || r.c, L = lookOf(r.level);
   const x = LO.getContext('2d'), full = document.body.classList.contains('playing');
   x.clearRect(0, 0, LO.width, LO.height);
   if (!full) { const g = x.createLinearGradient(0, 0, 0, LO.height); g.addColorStop(0, '#2C6FD6'); g.addColorStop(0.5, '#17438C'); g.addColorStop(1, '#0E2E66'); x.fillStyle = g; x.fillRect(0, 0, LO.width, LO.height); }
+  if (full) drawAround(x, L);
   const C = GRID.cols, Rr = GRID.rows, R = (p, i, k) => rnd(r.seed, 500 + p, k, i);
   const tiles = []; for (let c = 0; c < C; c++) for (let rr = 0; rr < Rr; rr++) tiles.push([c, rr]);
   tiles.sort((a, b) => a[0] + a[1] - (b[0] + b[1]) || a[0] - b[0]);
@@ -66,14 +67,14 @@ function drawSeabed() {
   for (const [c, rr] of tiles) {
     const p = r.plotAt(c, rr), isSel = selected.t !== 'nursery' && selected.c === c && selected.r === rr, dt = depthT(c, rr);
     const raised = p >= 0, [fx0, fy0] = tileXY(c, rr, raised), cx = lo(fx0), cy = lo(fy0), hw = raised ? 38 : 40, bottom = lo(floorY(c, rr));
-    const top = raised ? mixHex(mixHex('#a89270', '#b6a27c', 1 - dt), '#1e3c6e', dt * 0.55) : mixHex('#6a707c', '#1e3c6e', dt * 0.6);
+    const top = raised ? mixHex(mixHex(L.sand[0], L.sand[1], 1 - dt), L.deep, dt * 0.55) : mixHex(L.rubble, L.deep, dt * 0.6);
     pxColumn(x, cx, cy, hw, bottom - cy, mixHex(top, '#06142e', 0.35), mixHex(top, '#06142e', 0.55), mixHex(top, '#020a1a', 0.7));
     pxDiamond(x, cx, cy, hw, top, mixHex(top, '#ffffff', 0.22), mixHex(top, '#020a1a', 0.35));
     // texture: specks of sand, or broken bits of old coral on the rubble
     for (let i = 0; i < (raised ? 22 : 9); i++) {
       const [px, py] = iso(fx0, fy0, R(c * 9 + rr, i, 1) * 1.5 - 0.75, R(c * 9 + rr, i, 2) * 1.5 - 0.75), qx = lo(px), qy = lo(py);
       if (raised) { x.fillStyle = mixHex(top, i % 2 ? '#ffffff' : '#000000', 0.12); x.fillRect(qx, qy, 1, 1); }
-      else { const rk = mixHex('#b8b2a6', '#1e3c6e', dt * 0.5); x.fillStyle = mixHex(rk, '#020a1a', 0.45); x.fillRect(qx - 1, qy, 4, 2); x.fillStyle = rk; x.fillRect(qx - 1, qy - 1, 3, 2); x.fillStyle = mixHex(rk, '#ffffff', 0.3); x.fillRect(qx - 1, qy - 1, 1, 1); }
+      else { const rk = mixHex(L.bits, L.deep, dt * 0.5); x.fillStyle = mixHex(rk, '#020a1a', 0.45); x.fillRect(qx - 1, qy, 4, 2); x.fillStyle = rk; x.fillRect(qx - 1, qy - 1, 3, 2); x.fillStyle = mixHex(rk, '#ffffff', 0.3); x.fillRect(qx - 1, qy - 1, 1, 1); }
     }
     if (inCurrent(c, rr)) pxDiamond(x, cx, cy, hw, 'rgba(115,233,251,.16)');
     if (!raised) {
@@ -97,10 +98,10 @@ function drawSeabed() {
     marks.push([fx0, fy0, p]);
   }
   // a few fish, more when the reef is healthy
-  const nf = Math.min(18, Math.round(r.cover() / 0.06));
+  const nf = Math.min(18, Math.round(r.cover() / 0.06 * (L.fishN || 1)));
   for (let i = 0; i < nf; i++) {
-    const px = 20 + rnd(r.seed, 600 + r.y, 1, i) * 400, py = 100 + rnd(r.seed, 600 + r.y, 2, i) * 150, c1 = i % 3 ? '#FFB067' : '#73E9FB';
-    x.fillStyle = '#06142e'; x.fillRect(px - 1, py - 1, 8, 4); x.fillStyle = c1; x.fillRect(px, py, 5, 2); x.fillRect(px + 5, py - 1, 1, 4); x.fillStyle = '#06142e'; x.fillRect(px + 1, py, 1, 1);
+    const px = 20 + rnd(r.seed, 600 + r.y, 1, i) * 400, py = 100 + rnd(r.seed, 600 + r.y, 2, i) * 150, cols = L.fish[1];
+    FISH[L.fish[0]](x, Math.round(px), Math.round(py), L === BASE_LOOK ? cols[i % 3 ? 0 : 1] : cols[i % cols.length]);
   }
   // up ×2, crisp
   X.clearRect(0, 0, W, H); X.imageSmoothingEnabled = false; X.drawImage(LO, 0, 0, W, H);

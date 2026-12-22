@@ -48,6 +48,7 @@
           <canvas id="seabed" width="1200" height="660" role="img" aria-label="Reef map: your plots in the middle, rubble around them. Click a plot to see what you can do."></canvas>
           <div class="hud hud-l">
             <b id="reefName" class="rname"></b>
+            <span id="reefWhere" class="rwhere" hidden></span>
             <span><span class="num" id="year">2027</span> · <span id="yn"></span></span>
             <div class="years" id="years" aria-hidden="true" hidden></div>
             <div class="trow"><div class="tl" aria-hidden="true"><i data-s="winter">winter</i><i data-s="spring">spring</i><i data-s="summer">summer</i><i data-s="autumn">autumn</i><b id="tlMark"></b><span id="tlMoon" title="spawning">●</span></div>
@@ -72,7 +73,7 @@
           <div class="thermo" id="thermo" aria-live="polite">
             <span class="small">Water temperature</span>
             <div class="tube"><div class="fill" id="thFill"></div>
-              <i style="bottom:34%"><b>29.2°</b> bleaching</i><i style="bottom:55%"><b>29.9°</b> die-off</i><i style="bottom:76%"><b>30.7°</b> extreme</i></div>
+              <span id="thMarks" style="display:contents"></span></div>
             <b class="num" id="thVal">—</b>
             <span id="thTxt" class="small">no summer yet</span>
           </div>
@@ -149,11 +150,13 @@
 
 </main>
 
+<script src="js/levels.js"></script>
 <script src="js/model.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/clock.js"></script>
 <script src="js/map.js"></script>
 <script src="js/sprites.js"></script>
+<script src="js/places.js"></script>
 <script src="js/pixel.js"></script>
 <script src="js/pixel-ui.js"></script>
 <script src="js/hud.js"></script>

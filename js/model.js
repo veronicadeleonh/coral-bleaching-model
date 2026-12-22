@@ -7,6 +7,10 @@ const WORLDS = {
   '2.7': { p: [0.28, 0.75], dhw: [8.0, 14.0] },
 };
 const GROW = { B: 0.35, M: 0.10, T: 0.25 }, TOL = { B: 0, M: 0, T: 3 };
+// A level is a real reef: its data bends the base game (js/levels.js). BASE_LEVEL is the average reef, and the practice.
+const BASE_LEVEL = { name: '', heatP: 1, heatDhw: 1, tol: 0, coral: 1, algae: 1, algaeGrow: 1, base: 28.5, storm: 0.07, cots: 0.05 };
+let LEVEL = BASE_LEVEL;                       // the reef being played, for temperatures and texts
+const feels = (d) => d - LEVEL.tol;           // heat as these corals feel it
 const clip = (v, a, b) => Math.min(b, Math.max(a, v));
 function mortality(k, d) { d -= TOL[k]; return k === 'M' ? clip((d - 6) / 19.6, 0, 0.85) : clip((d - 4) / 14, 0, 0.95); }
 // the map: plots and rubble on a 5×4 grid. The back of the map is deeper and stays cooler; the front is a shallow lagoon.
@@ -45,9 +49,9 @@ function depthChip(off) {
   return off <= -1 ? ['good', `${depthName(off)}: water ${dC(off)} °C cooler`] : off >= 1 ? ['warn', `${depthName(off)}: water ${dC(off)} °C warmer`] : ['', 'mid-depth'];
 }
 const key = (c, r) => `${c},${r}`;
-// Peak summer water temperature, approximated from heat stress: a typical reef's warmest normal month is ~28.5 °C,
+// Peak summer water temperature, approximated from heat stress: an average reef's warmest normal month is ~28.5 °C (each level has its own),
 // and ~8 DHW needs the water ~1.5 °C above that for weeks.
-const toC = (d) => 28.5 + 0.18 * d, fmtC = (t) => `${t.toFixed(1)} °C`, dC = (d) => (Math.abs(d) * 0.18).toFixed(1);
+const toC = (d) => LEVEL.base + 0.18 * d, tempSpan = () => 3.5 + 0.18 * Math.max(0, LEVEL.tol), fmtC = (t) => `${t.toFixed(1)} °C`, dC = (d) => (Math.abs(d) * 0.18).toFixed(1);
 
 // Deterministic random streams per (seed, year, channel), so the same seed gives the same weather luck in every world
 function hash(...xs) { let h = 2166136261; for (const x of xs) { h ^= x; h = Math.imul(h, 16777619); h ^= h >>> 13; } return h >>> 0; }
@@ -55,15 +59,15 @@ function rnd(seed, year, ch, i = 0) { let t = hash(seed, year, ch, i) + 0x6D2B79
 function normal(seed, year, ch) { const u = Math.max(1e-9, rnd(seed, year, ch, 1)), v = rnd(seed, year, ch, 2); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
 class Reef {
-  constructor(seed, world, colonyName) {
-    makeTerrain(seed);
+  constructor(seed, world, colonyName, level = BASE_LEVEL) {
+    makeTerrain(seed); LEVEL = this.level = level;
     this.seed = seed; this.world = world; this.y = 0;
     this.c = { B: [], M: [], T: [], A: [] }; this.tiles = CORE.map(([c, r]) => ({ c, r })); this.expandOpen = false;
     for (let i = 0; i < PLOTS; i++) {
-      this.c.B[i] = 0.10 + 0.10 * rnd(seed, 99, 1, i);
-      this.c.M[i] = 0.06 + 0.08 * rnd(seed, 99, 2, i);
+      this.c.B[i] = (0.10 + 0.10 * rnd(seed, 99, 1, i)) * level.coral;
+      this.c.M[i] = (0.06 + 0.08 * rnd(seed, 99, 2, i)) * level.coral;
       this.c.T[i] = 0;
-      this.c.A[i] = 0.03 + 0.05 * rnd(seed, 99, 3, i);
+      this.c.A[i] = (0.03 + 0.05 * rnd(seed, 99, 3, i)) * level.algae;
     }
     this.nursery = 4; this.frags = 10; this.volunteers = 0; this.season = 'winter'; this.tolerant = false; this.cots = false; this.nurseryHit = false;
     this.colony = { name: colonyName, alive: true, bleached: false };
@@ -91,11 +95,11 @@ class Reef {
   // this year's summer heat (fixed by the seed, so it can be forecast)
   heatOf(y) {
     const s = this.seed, w = WORLDS[this.world], f = y / (YEARS - 1), p = w.p[0] + (w.p[1] - w.p[0]) * f;
-    if (rnd(s, y, 10) < p) { const m = w.dhw[0] + (w.dhw[1] - w.dhw[0]) * f; return Math.max(0, m + m * 0.3 * normal(s, y, 11)); }
+    if (rnd(s, y, 10) < Math.min(0.9, p * this.level.heatP)) { const m = (w.dhw[0] + (w.dhw[1] - w.dhw[0]) * f) * this.level.heatDhw; return Math.max(0, m + m * 0.3 * normal(s, y, 11)); }
     return 3 * rnd(s, y, 12);
   }
   // NOAA's seasonal outlook: right most of the time, with some false alarms and some misses
-  forecast() { const d = this.heatOf(this.y), u = rnd(this.seed, this.y, 50); return d > 8 ? u < 0.8 : d > 4 ? u < 0.3 : u < 0.08; }
+  forecast() { const d = this.heatOf(this.y) - this.level.tol, u = rnd(this.seed, this.y, 50); return d > 8 ? u < 0.8 : d > 4 ? u < 0.3 : u < 0.08; }
   harvest() { const n = Math.floor(this.nursery / (this.nurseryHit ? 2 : 1)); this.frags += n; this.harvested = n; this.nurseryHit = false; return n; }
   // what an action is worth right now, for the hints on the buttons
   plantFragile() { return this.season === 'spring'; }
@@ -159,25 +163,25 @@ class Reef {
     const s = this.seed, y = this.y, ev = [], L = this._L;
     let c0;
     // summer heat
-    const dhw = this.heatOf(y);
+    const dhw = this.heatOf(y), felt = dhw - this.level.tol;      // felt: what these corals make of it
     const before = this.cover(), bt = { B: this.tot('B'), M: this.tot('M'), T: this.tot('T') };
-    for (let i = 0; i < this.n; i++) for (const k of 'BMT') this.c[k][i] *= 1 - mortality(k, Math.max(0, dhw + this.heatOff(i)));
+    for (let i = 0; i < this.n; i++) for (const k of 'BMT') this.c[k][i] *= 1 - mortality(k, Math.max(0, felt + this.heatOff(i)));
     let freshLost = 0;
-    for (let i = 0; i < this.n; i++) for (const k of 'BMT') { const f = this.fresh[k][i] * (1 - mortality(k, Math.max(0, dhw + this.heatOff(i)))) * FRESH_LOSS; const l = Math.min(this.c[k][i], f); this.c[k][i] -= l; freshLost += l / PLOTS; this.fresh[k][i] = 0; }
-    if (dhw > 8 && !this.deep) this.nurseryHit = true;
-    L.deepSaved = dhw > 8 && this.deep;
+    for (let i = 0; i < this.n; i++) for (const k of 'BMT') { const f = this.fresh[k][i] * (1 - mortality(k, Math.max(0, felt + this.heatOff(i)))) * FRESH_LOSS; const l = Math.min(this.c[k][i], f); this.c[k][i] -= l; freshLost += l / PLOTS; this.fresh[k][i] = 0; }
+    if (felt > 8 && !this.deep) this.nurseryHit = true;
+    L.deepSaved = felt > 8 && this.deep;
     ev.push({ t: 'heat', dhw, lost: before - this.cover() });
     L.dhw = dhw; L.freshLost = freshLost; L.heat = before - this.cover() - freshLost; L.heatBy = { B: bt.B - this.tot('B'), M: bt.M - this.tot('M'), T: bt.T - this.tot('T') };
     L.hadM = bt.M; L.hadB = bt.B;
     c0 = this.cover();
     const col = this.colony;
     if (col.alive) {
-      col.bleached = dhw >= 4;
-      if (rnd(s, y, 20) < mortality('B', dhw)) { col.alive = false; ev.push({ t: 'colonyDied', why: 'heat' }); }
+      col.bleached = felt >= 4;
+      if (rnd(s, y, 20) < mortality('B', felt)) { col.alive = false; ev.push({ t: 'colonyDied', why: 'heat' }); }
       else if (col.bleached) ev.push({ t: 'colonyBleached' });
     }
     // cyclone
-    if (rnd(s, y, 30) < 0.07) {
+    if (rnd(s, y, 30) < this.level.storm) {
       const i = pickExposed(this, rnd(s, y, 31)), sm = stormMul(this.off(i)), pieces = Math.floor(this.c.B[i] * 10 * Math.min(1, sm));
       this.frags += pieces; this.c.B[i] *= 1 - 0.5 * sm; this.c.T[i] *= 1 - 0.5 * sm; this.c.M[i] *= 1 - 0.1 * sm;
       ev.push({ t: 'cyclone', p: i, pieces });
@@ -185,12 +189,12 @@ class Reef {
       if (i === 0 && col.alive && rnd(s, y, 32) < 0.5) { col.alive = false; ev.push({ t: 'colonyDied', why: 'cyclone' }); }
     }
     // crown-of-thorns
-    if (!this.cots && rnd(s, y, 40) < 0.05) { this.cots = true; ev.push({ t: 'cotsStart' }); }
+    if (!this.cots && rnd(s, y, 40) < this.level.cots) { this.cots = true; ev.push({ t: 'cotsStart' }); }
     this.lastDhw = dhw;
     return ev;
   }
   autumn() {
-    const ev = [], L = this._L, dhw = this.lastDhw, col = this.colony;
+    const ev = [], L = this._L, dhw = this.lastDhw - this.level.tol, col = this.colony;
     this.season = 'autumn'; this.deep = false;
     if (this.cots) {
       const cc = this.cover();
@@ -207,14 +211,14 @@ class Reef {
         brake += g * (this.c.A[i] / K) / PLOTS;   // growth the algae took away
         this.c[k][i] += g * (1 - this.c.A[i] / K);
       }
-      this.c.A[i] += 0.6 * (this.c.A[i] + 0.03) * this.bare(i) / K - 0.2 * this.c.A[i];
+      this.c.A[i] += 0.6 * this.level.algaeGrow * (this.c.A[i] + 0.03) * this.bare(i) / K - 0.2 * this.c.A[i];
       for (const k of 'BMTA') this.c[k][i] = clip(this.c[k][i], 0, K);
     }
     if (col.alive && col.bleached && dhw < 8) ev.push({ t: 'colonyRecovered' });
     L.released = this.released || 0; this.released = 0; L.growth = this.cover() - cg; L.brake = brake; L.algae = this.tot('A') * PLOTS / this.n; L.end = this.cover(); L.cotsActive = this.cots; L.fragsLeft = this.frags;
     if (!this.expandOpen && this.cover() >= EXPAND_AT) { this.expandOpen = true; ev.push({ t: 'expandOpen' }); }
     ev.push({ t: 'ledger', L });
-    this.hist.push({ cover: this.cover(), dhw });
+    this.hist.push({ cover: this.cover(), dhw: this.lastDhw });
     if (this.larvae) { ev.push({ t: 'larvaeLost', n: this.larvae }); this.larvae = 0; }
     ev.push({ t: 'harvest', n: this.harvest() });
     return ev;
@@ -231,8 +235,8 @@ class Reef {
 }
 
 // replay the player's exact decisions in another world (same seed = same luck)
-function replay(seed, world, actions, name) {
-  const r = new Reef(seed, world, name);
+function replay(seed, world, actions, name, level) {
+  const r = new Reef(seed, world, name, level);
   for (let y = 0; y < YEARS; y++) r.runYear(actions.filter((x) => x.y === y));
   return r;
 }

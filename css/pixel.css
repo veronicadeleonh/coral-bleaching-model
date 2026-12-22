@@ -74,7 +74,7 @@ h2 { font: 12px var(--label); letter-spacing: 0; color: var(--muted); }
 #log { font-size: 19px; } #log .yr { font: 12px var(--label); }
 td, th { border-bottom: 2px solid var(--px-sh); }
 #plotHeat span { font: 22px var(--display); border-radius: 0; border: 2px solid var(--px-lo); }
-body.playing #game { border: none !important; box-shadow: none !important; padding: 0 !important; background: linear-gradient(180deg, #2C6FD6, #17438C 55%, #0E2E66) !important; }
+body.playing #game { border: none !important; box-shadow: none !important; padding: 0 !important; background: linear-gradient(180deg, var(--w0, #2C6FD6), var(--w1, #17438C) 55%, var(--w2, #0E2E66)) !important; }
 body.playing .scenewrap { border: none !important; box-shadow: none !important; background: none !important; padding: 0 !important; }
 .tl, .years { width: 236px; }
 .tctl { gap: 3px; } .tctl .ic { width: 30px; }
@@ -220,3 +220,9 @@ h1, h3, .rname, .big, .cmd h3, #end .eh h1, #end .ek b, #end .ew b, #coach h3, .
 .pstat > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .chip.tagi svg { flex: 0 0 auto; }
 @media (max-width: 1400px) { .side { width: 272px !important; } .gbtns .act .t { font-size: 20px; } .gbtns .act .cost { padding: 3px 4px; } }
+/* where the reef is */
+.rwhere { display: flex; align-items: center; gap: 6px; color: var(--place, var(--sun)); font-size: 18px; }
+.rwhere[hidden] { display: none; }
+.rwhere svg { width: 12px; height: 16px; flex: none; }
+#lw .lwt { color: var(--fg); }
+body.placed .hud-l { box-shadow: inset 0 5px 0 var(--place), inset 3px 3px 0 var(--px-hi), inset -3px -3px 0 var(--px-sh), 4px 4px 0 rgba(2,10,26,.55) !important; }

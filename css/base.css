@@ -21,7 +21,7 @@ main { max-width: 1600px; margin: 0 auto; padding-block: 10px 20px; display: gri
 body.playing main { padding: 0; max-width: none; }
 body.playing header.top { display: none; }
 /* the scene keeps its shape and is as big as the window allows, never taller than the screen */
-body.playing #game { position: fixed; inset: 0; background: linear-gradient(180deg, #2C6FD6, #17438C 55%, #0E2E66); display: grid !important; place-items: center; }
+body.playing #game { position: fixed; inset: 0; background: linear-gradient(180deg, var(--w0, #2C6FD6), var(--w1, #17438C) 55%, var(--w2, #0E2E66)); display: grid !important; place-items: center; }
 body.playing .scenewrap { width: min(100vw, calc(100dvh * 1200 / 660)); border: none; border-radius: 0; background: none; overflow: visible; }
 body.playing .scene canvas { border-radius: 0; }
 /* sun rays and summer heat cover the whole window, not just the map */

@@ -8,10 +8,11 @@ const KIND = { B: 'branching', M: 'massive', T: 'tolerant' };
 const pct = (v) => `${Math.round(v * 100)} %`;
 const ha = (v) => `${(v * PLOTS).toFixed(1)} ha`;   // cover is measured against six hectares
 function heatText(d) {
-  if (d < 2) return ['A calm summer.', 'good'];
-  if (d < 4) return [`A warm summer, water at ${fmtC(toC(d))}. The coral holds on.`, ''];
-  if (d < 8) return [`Heatwave: water at ${fmtC(toC(d))} for weeks. Sensitive corals bleach.`, 'bad'];
-  if (d < 12) return [`Strong heatwave: water at ${fmtC(toC(d))} for weeks. Many branching corals die; the nursery suffers too.`, 'bad'];
+  const f = feels(d);
+  if (f < 2) return d < 4 ? ['A calm summer.', 'good'] : [`Water at ${fmtC(toC(d))} for weeks, but these corals are used to it.`, 'good'];
+  if (f < 4) return [`A warm summer, water at ${fmtC(toC(d))}. The coral holds on.`, ''];
+  if (f < 8) return [`Heatwave: water at ${fmtC(toC(d))} for weeks. Sensitive corals bleach.`, 'bad'];
+  if (f < 12) return [`Strong heatwave: water at ${fmtC(toC(d))} for weeks. Many branching corals die; the nursery suffers too.`, 'bad'];
   return [`Extreme heatwave: water at ${fmtC(toC(d))} for weeks. Almost every species dies back.`, 'bad'];
 }
 function soundOf(c) {
@@ -47,13 +48,14 @@ $('go').onclick = () => {
   const forced = $('dbgWorld').value, seedIn = parseInt($('dbgSeed').value, 10);
   const world = forced || (played.get() === 0 ? '1.5' : ['1.5', '2.0', '2.7'][Math.floor(Math.random() * 3)]);
   const seed = Number.isFinite(seedIn) ? seedIn : Math.floor(Math.random() * 1e6);
-  const name = $('colony').value.trim() || 'Marea';
+  const lv = (played.get() > 0 && LEVELS[new URLSearchParams(location.search).get('reef')]) || BASE_LEVEL;   // until the world map exists: ?reef=red-sea | jamaica | great-barrier-reef
+  const name = lv.name || $('colony').value.trim() || 'Marea';
   $('thFill').style.height = '0'; $('thVal').textContent = '—'; $('thTxt').textContent = 'no summer yet'; $('thermo').classList.remove('hot');
   fx.storm = null; fx.parts = []; $('seabed').style.transform = '';
-  reef = new Reef(seed, world, name); actions = []; selected = { t: 'plot', c: 1, r: 1 }; logEl.innerHTML = ''; clearCaptions(); lastTip = '';
+  reef = new Reef(seed, world, name, lv); dressPlace(lv); actions = []; selected = { t: 'plot', c: 1, r: 1 }; logEl.innerHTML = ''; clearCaptions(); lastTip = '';
   newBlock('── 2027 ──');
   $('start').hidden = true; if ($('end').open) $('end').close(); $('game').hidden = false;
-  say(`2026. You take over ${name}, a reef of six plots surrounded by rubble. Click a plot to see what you can do.`, 'news');
+  say(`2026. You take over ${lv.name ? 'the ' : ''}${name}, a reef of six plots surrounded by rubble. Click a plot to see what you can do.`, 'news');
   reef.startYear(); render(); startClock();
   seasonTip('winter');
 };
@@ -62,7 +64,8 @@ function render() {
   const r = reef;
   updateLiveChart();
   $('reefName').textContent = r.colony.name;
-  $('years').innerHTML = Array.from({ length: YEARS }, (_, i) => { const h = r.hist[i]; return `<i class="${h ? (h.dhw >= 8 ? 'y2' : h.dhw >= 4 ? 'y1' : 'y0') : i === r.y ? 'now' : ''}" title="${2027 + i}${h ? ` · water at ${fmtC(toC(h.dhw))}` : ''}"></i>`; }).join('');
+  { const w = lookOf(r.level).where; $('reefWhere').hidden = !w; $('reefWhere').innerHTML = w && `<svg viewBox="0 0 6 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FF7A59" d="M1 0h4v1h1v3H5v1H4v2H2V5H1V4H0V1h1z"/><path fill="#F2F6E8" d="M2 2h2v1H2z"/></svg><span>${w}</span>`; }
+  $('years').innerHTML = Array.from({ length: YEARS }, (_, i) => { const h = r.hist[i]; return `<i class="${h ? (feels(h.dhw) >= 8 ? 'y2' : feels(h.dhw) >= 4 ? 'y1' : 'y0') : i === r.y ? 'now' : ''}" title="${2027 + i}${h ? ` · water at ${fmtC(toC(h.dhw))}` : ''}"></i>`; }).join('');
   $('year').textContent = 2027 + r.y; $('yn').textContent = `year ${r.y + 1} of ${YEARS}`;
   $('cov').textContent = ha(r.cover());
   $('apDots').innerHTML = teamHTML(r); $('apDots').setAttribute('aria-label', teamLabel(r)); $('apDots').title = teamLabel(r);

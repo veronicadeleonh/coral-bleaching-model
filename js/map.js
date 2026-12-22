@@ -95,17 +95,17 @@ function drawNursery(x, r) {
   }
   x.restore();
 }
-const HEAT_SHORT = (d) => (d < 2 ? 'calm summer' : d < 4 ? 'warm summer: the coral holds' : d < 8 ? 'weeks of heat: bleaching' : d < 12 ? 'strong heatwave: many branching corals die' : 'extreme heatwave: widespread die-off');
+const HEAT_SHORT = (d, f = feels(d)) => (f < 2 ? 'calm summer' : f < 4 ? 'warm summer: the coral holds' : f < 8 ? 'weeks of heat: bleaching' : f < 12 ? 'strong heatwave: many branching corals die' : 'extreme heatwave: widespread die-off');
 function thermo(d, final = null, lost = 0) {
-  $('thFill').style.height = `${clip((toC(d) - 28) / 3.5, 0, 1) * 100}%`;
+  $('thFill').style.height = `${clip((toC(d) - LEVEL.base + 0.5) / tempSpan(), 0, 1) * 100}%`;
   $('thVal').textContent = fmtC(toC(d)); $('thVal').title = `${d.toFixed(1)} DHW of accumulated heat stress`;
-  $('thermo').classList.toggle('hot', d >= 8);
+  $('thermo').classList.toggle('hot', feels(d) >= 8);
   $('thTxt').textContent = final === null ? 'the water is warming…' : `${HEAT_SHORT(final)}${lost > 0.01 ? ` · −${ha(lost)}` : ''}`;
 }
 function plotHeat(d) {
   const box = $('plotHeat');
   if (d === null) { box.innerHTML = ''; return; }
-  box.innerHTML = reef.tiles.map((_, i) => { const [px, py] = plotXY(i), v = Math.max(0, d + reef.heatOff(i) * Math.min(1, d / 4)); return `<span style="left:${(px / 1200) * 100}%;top:${((py - 50) / 660) * 100}%;color:${v >= 8 ? '#FF8A6A' : v >= 4 ? '#FFB067' : '#9FE3B0'}">${toC(v).toFixed(1)}°</span>`; }).join('');
+  box.innerHTML = reef.tiles.map((_, i) => { const [px, py] = plotXY(i), v = Math.max(0, d + reef.heatOff(i) * Math.min(1, d / 4)), f = feels(v); return `<span style="left:${(px / 1200) * 100}%;top:${((py - 50) / 660) * 100}%;color:${f >= 8 ? '#FF8A6A' : f >= 4 ? '#FFB067' : '#9FE3B0'}">${toC(v).toFixed(1)}°</span>`; }).join('');
 }
 // planting: fragments travel from the nursery to the plot
 function flyFragments(p) {
@@ -288,7 +288,7 @@ function drawChart(extra) {
   x.fillStyle = css.getPropertyValue('--muted'); x.font = '18px VT323, monospace';
   x.fillText(ha(top), 0, py(top) + 12); x.fillText('0', 8, py(0));
   for (let i = 0; i < reef.hist.length; i++) {
-    const d = reef.hist[i].dhw; x.fillStyle = d >= 8 ? 'rgba(232,69,42,.7)' : d >= 4 ? 'rgba(255,138,76,.6)' : 'rgba(169,200,230,.25)';
+    const d = feels(reef.hist[i].dhw); x.fillStyle = d >= 8 ? 'rgba(232,69,42,.7)' : d >= 4 ? 'rgba(255,138,76,.6)' : 'rgba(169,200,230,.25)';
     const h = Math.min(1, d / 16) * (H - 40); x.fillRect(px(i) - 8, H - 20 - h, 16, h);
   }
   const line = (pts, col, w) => { x.strokeStyle = col; x.lineWidth = w; x.beginPath(); pts.forEach((v, i) => (i ? x.lineTo(px(i), py(v)) : x.moveTo(px(i), py(v)))); x.stroke(); };
@@ -299,8 +299,8 @@ function drawChart(extra) {
 function finish() {
   const r = reef, fin = r.cover();
   const n = r.colony.name, label = fin >= 0.25 ? [`${n} thrives`, 'good'] : fin >= 0.08 ? [`${n} survives, wounded`, ''] : [`${n} has collapsed`, 'bad'];
-  const others = Object.keys(WORLDS).map((w) => [w, w === r.world ? r : replay(r.seed, w, actions, r.colony.name)]);
-  const passive = replay(r.seed, r.world, [], r.colony.name);
+  const others = Object.keys(WORLDS).map((w) => [w, w === r.world ? r : replay(r.seed, w, actions, r.colony.name, r.level)]);
+  const passive = replay(r.seed, r.world, [], r.colony.name, r.level);
   const wl = (w) => `+${w} °C`;
   const practice = played.get() === 0 && !$('dbgWorld').value; played.add(); firstNote();
   const fall = (x) => { const h = x.hist.map((v) => v.cover); let last = -1; h.forEach((c, i) => { if (c >= 0.08) last = i; }); return last === h.length - 1 ? null : 2027 + last + 1; };
