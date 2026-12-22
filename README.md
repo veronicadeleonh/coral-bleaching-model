@@ -1,98 +1,42 @@
-# Coral Bleaching Monitor
+# Reef Keeper
 
-Coral bleaching is one of the most visible consequences of ocean warming — but the data behind it is rarely accessible to non-scientists. This project turns 40 years of global observations into an interactive web app where anyone can explore how rising temperatures affect coral reefs around the world.
+A pixel-art strategy game about keeping a coral reef alive for 30 years. You plant corals, clear algae, train volunteer divers and protect the reef from heatwaves, cyclones and starfish. At the end you see what your choices would have done in a +1.5, +2.0 and +2.7 °C world.
 
-![Screenshot](screenshot.png)
+Illustrative model, not a forecast. Heat thresholds follow NOAA Coral Reef Watch (degree heating weeks).
 
----
+## Play
 
-## What it does
+Open `index.html` in a browser. No build step, no dependencies.
 
-Select a reef on the Equal Earth world map, adjust environmental conditions with the sliders, and see the predicted bleaching outcome in real time — powered by a two-stage XGBoost model trained on 40 years of observations.
+## Structure
 
-| Page | Description |
-|------|-------------|
-| Explore Reefs | Interactive world map + sliders to ask *what if* — what happens if the ocean warms by 2°C? If thermal stress doubles? |
-| Data & Science | 40 years of bleaching trends, an interactive historical timeline, and how the prediction model works. |
+| Path | What it holds |
+| --- | --- |
+| `index.html` | Markup: HUD, map canvases, panels, dialogs, intro |
+| `css/base.css` | Layout, tokens and the original UI |
+| `css/pixel.css` | Retro skin (direction F): panels, buttons, feed, live chart, end screen |
+| `css/intro.css` | The five-beat intro |
+| `js/model.js` | Simulation: rules, worlds, terrain, the `Reef` class, `replay` |
+| `js/ui.js` | Text, diary, panel and popover, actions |
+| `js/clock.js` | Seasons running on their own, larvae and nursery timers |
+| `js/map.js` | Iso projection, nursery, effects, chart, end of game |
+| `js/sprites.js` | Sprite coordinates in `sprites/atlas.png` |
+| `js/pixel.js` | Pixel renderer: half-resolution map, sprites per plot state |
+| `js/pixel-ui.js` | Pixel icons, short feed, season counter, larvae buttons, dive team, currents |
+| `js/hud.js` | HUD layout, live coral chart, end screen |
+| `js/intro.js` | Intro beats and their small scenes |
+| `js/tutorial.js` | The practice: a 3-year guided tutorial before the first real reef |
+| `sprites/atlas.png` | All sprites. Effect sprites (nursery, larvae, debris) come from `tools/fx_sprites.py` |
+| `tools/` | `fx_sprites.py` adds effect sprites to the atlas · `bundle.py` makes a one-file preview in `dist/` |
+| `data/` | Reef Check bleaching data, source for the world-map levels |
+| `models/`, `dev-notebooks/` | Risk models and notebooks from the earlier Reef Pulse dashboard |
 
----
+Scripts are plain classic scripts loaded in order and share global scope; keep the order in `index.html`.
 
-## Stack
+## Tests
 
-| Layer | Tech |
-|-------|------|
-| Frontend | React 18, D3-geo (Equal Earth projection), Recharts |
-| Backend | Flask, Flask-CORS |
-| ML | XGBoost, scikit-learn, SHAP, joblib |
-| Data | pandas, numpy |
-
----
-
-## Run locally
-
-```bash
-# Install root dependencies (only needed once)
+```
 npm install
-
-# Start API + frontend together
-npm run dev
+npm run balance     # careful bot vs doing nothing, 40 seeds per world
+npm test            # serves the folder, plays a full 30-year game and the practice in Chromium
 ```
-
-- Flask API → `http://localhost:5001`
-- React app → `http://localhost:3000`
-
-The React app proxies all `/api/*` requests to Flask via the `proxy` field in `client/package.json`.
-
-**Python dependencies** (also only once):
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## Project structure
-
-```
-├── api/
-│   ├── app.py               Flask REST API
-│   └── requirements.txt     Python dependencies
-│
-├── client/
-│   └── src/
-│       ├── App.js
-│       ├── index.css        Design tokens + global styles
-│       └── reefpulse/       All frontend components
-│
-├── data/
-│   └── coral_clean.csv      23,203 cleaned observations (1980–2020)
-│
-├── models/                  Serialized XGBoost pipelines + SHAP explainer
-│
-├── dev-notebooks/           Data cleaning, EDA, model training (01–04)
-│
-├── scripts/
-│   └── build_app_data.py    Regenerates client data from models + raw surveys
-│
-└── package.json             Root dev script (concurrently)
-```
-
----
-
-## How the model works
-
-**Data:** 23,203 coral bleaching observations across 5 ocean basins, sourced from the [Global Coral Reef Monitoring Network](https://www.kaggle.com/datasets/mehrdat/coral-reef-global-bleaching).
-
-**Two-stage pipeline:**
-1. **Classifier** — predicts whether bleaching occurs (yes/no)
-2. **Regressor** — if yes, estimates severity (0–100%)
-
-Nearly 40% of observations show 0% bleaching, so a single model would be biased toward predicting "not much." The two-stage approach avoids this.
-
-**Strongest predictors:** Degree Heating Weeks (DHW) and sea surface temperature anomaly (SSTA) — consistent with decades of marine biology research.
-
-Trained on pre-2016 data, evaluated on 2016–2020. SHAP values are computed at inference time to explain each individual prediction.
-
----
-
-*Built to make climate science accessible — you don't need to be a marine biologist to understand what's happening to coral reefs.*

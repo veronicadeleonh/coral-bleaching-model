@@ -1,5 +1,4 @@
 node_modules/
-client/node_modules/
-.venv/
+tests/
 dev-notebooks/
-client/build/
+models/

@@ -1,86 +1,29 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
+# macOS
+.DS_Store
 
 # Node
 node_modules/
-client/node_modules/
-client/build/
 
-# Virtual environments
+# Test output
+tests/*.png
+
+# Python (notebooks and models)
+__pycache__/
+*.py[cod]
 .venv/
-env/
 venv/
-ENV/
-
-# Jupyter Notebook checkpoints
 .ipynb_checkpoints
 
-# VS Code settings
+# Editors
 .vscode/
-
-# macOS metadata
-.DS_Store
-
-# Test and coverage reports
-htmlcov/
-.tox/
-.nox/
-coverage.xml
-*.cover
-*.py,cover
-.cache
-nosetests.xml
-pytest_cache/
-coverage/
-
-# Distribution / packaging
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Data files and logs
-*.log
-*.sqlite3
-# *.csv  — data files are tracked intentionally
-*.tsv
-*.parquet
-*.h5
-*.db
-*.pkl
-# *.joblib  — models are tracked intentionally
+.idea/
 
 # Environment and credentials
 .env
 .env.*
-*.env
-secrets.yaml
-credentials.json
 
-# MyPy, Pyre, Pytype
-.mypy_cache/
-.pyre/
-.pytype/
-
-# Spyder
-.spyderproject
-.spyproject
-
-# PyCharm
-.idea/
-
-# Bandit security reports
-bandit.json
+# Vercel
 .vercel
+
+# Bundled preview
+dist/

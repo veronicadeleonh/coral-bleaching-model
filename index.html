@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reef Keeper</title>
+<meta name="claude:search" content="A pixel-art strategy game about keeping a coral reef alive for 30 years. You plant corals, clear algae and protect the reef from heatwaves on an isometric board with retro panels. Similar to small farming or city-builder games, in a 16-bit style.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Jersey+10&family=Press+Start+2P&family=Silkscreen&family=VT323&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pixel.css">
+<link rel="stylesheet" href="css/intro.css">
+</head>
+<body>
+<main>
+  <header class="bar top">
+    <h1>Reef Keeper <span class="small">pixel</span></h1>
+    <span class="btns" id="topBtns"><button id="openGuide" type="button">Guide</button><button id="openDiary" type="button" hidden>Diary &amp; chart</button></span>
+  </header>
+
+  <!-- start: a short story in five beats, one at a time -->
+  <section id="start" aria-label="Introduction">
+    <div class="ibub" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="intro">
+      <div class="idots" id="idots" aria-hidden="true"></div>
+      <div class="istage" id="istage">
+        <canvas id="ican" width="160" height="100" aria-hidden="true"></canvas>
+        <div class="iseasons" id="iseasons" hidden></div>
+      </div>
+      <h2 class="ihead" id="ihead" aria-live="polite"></h2>
+      <p class="isub" id="isub"></p>
+      <p id="firstNote" hidden></p>
+      <input id="colony" type="hidden" value="Practice Reef">
+      <div class="inav">
+        <button id="iskip" type="button" class="ilink">Skip intro</button>
+        <button id="iback" type="button" class="ilink" hidden>Back</button>
+        <button id="inext" type="button">Next ▸</button>
+        <button id="go" class="primary" type="button" hidden>Dive in · 2027</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- game -->
+  <section id="game" hidden style="display:grid;gap:16px">
+    <div class="scenewrap box">
+      <div class="scenein">
+        <div class="scene">
+          <canvas id="seabed" width="1200" height="660" role="img" aria-label="Reef map: your plots in the middle, rubble around them. Click a plot to see what you can do."></canvas>
+          <div class="hud hud-l">
+            <b id="reefName" class="rname"></b>
+            <span><span class="num" id="year">2027</span> · <span id="yn"></span></span>
+            <div class="years" id="years" aria-hidden="true" hidden></div>
+            <div class="trow"><div class="tl" aria-hidden="true"><i data-s="winter">winter</i><i data-s="spring">spring</i><i data-s="summer">summer</i><i data-s="autumn">autumn</i><b id="tlMark"></b><span id="tlMoon" title="spawning">●</span></div>
+            <div class="tctl">
+              <button id="pause" class="ic" aria-pressed="false" aria-label="Pause" title="Pause (space)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M4 2.5v11l9-5.5z"/></svg></button>
+              <button id="speed" class="ic" aria-pressed="false" aria-label="Speed ×2" title="Speed ×2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3v10l7-5zM8 3v10l7-5z"/></svg></button>
+              <button id="hudGuide" class="ic" type="button" aria-label="Guide" title="Guide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm.9 11H7.1v-1.8h1.8zm1.6-5.4c-.3.5-.8.8-1.2 1.1-.4.3-.4.5-.4 1.1H7.2c0-.9.2-1.4.8-1.9.4-.3.9-.6.9-1.1 0-.4-.4-.8-.9-.8-.6 0-1 .4-1 1H5.2C5.2 4.6 6.4 3.6 8 3.6c1.7 0 2.8 1 2.8 2.2 0 .3-.1.6-.3.8z"/></svg></button>
+              <button id="hudDiary" class="ic" type="button" aria-label="Diary and chart" title="Diary and chart"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h3v12H2zM6 7h3v7H6zM10 4h3v10h-3z"/></svg></button>
+              <button id="endWinter" class="ic" aria-label="Skip to the next season" title="Skip to the next season"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5v11l8-5.5zM11 3h3v10h-3z"/></svg></button>
+            </div></div>
+            <span class="res"><span class="small">Team</span> <span id="apDots" class="team" role="img" aria-label=""></span> <b class="num" id="teamNote"></b></span>
+            <span class="res" hidden><span class="small">Fragments</span> <b class="num" id="frags"></b></span>
+            <span class="res" hidden><span class="small">Live coral</span> <b class="num" id="cov"></b> <b class="num delta" id="covDelta"></b> <span class="small" id="parc"></span></span>
+          </div>
+          <canvas id="fx" width="1200" height="660" aria-hidden="true"></canvas>
+          <div class="heat" id="heat"></div>
+          <div class="side">
+            <div class="gbtns" id="globalBtns"></div>
+            <aside class="cmd" id="panel"></aside>
+            <ol class="feed" id="feed" aria-live="polite" aria-label="Latest events"></ol>
+          </div>
+          <div class="thermo" id="thermo" aria-live="polite">
+            <span class="small">Water temperature</span>
+            <div class="tube"><div class="fill" id="thFill"></div>
+              <i style="bottom:34%"><b>29.2°</b> bleaching</i><i style="bottom:55%"><b>29.9°</b> die-off</i><i style="bottom:76%"><b>30.7°</b> extreme</i></div>
+            <b class="num" id="thVal">—</b>
+            <span id="thTxt" class="small">no summer yet</span>
+          </div>
+          <div id="heatRead" hidden></div>
+          <div class="pop" id="pop" hidden></div>
+          <div class="lw nw" id="nw">
+            <button id="nwBtn" type="button"><span class="ring" id="nwRing"></span>
+              <svg id="nwDown" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 21h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <svg id="nwDone" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M5 12l5 5 9-10" fill="none" stroke="#9FE3B0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span class="lwCost"><i></i></span>
+          </div>
+          <div class="lw" id="lw" hidden>
+            <button id="lwBtn" type="button"><span class="ring" id="lwRing"></span>
+              <svg id="icNet" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18l-3 9a6 6 0 0 1-12 0z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 6l2 13M12 6v14M17 6l-2 13M4.5 10.5h15M5.8 14.5h12.4" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+              <svg id="icLarva" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="8" cy="8" r="2.4"/><circle cx="15" cy="7" r="2"/><circle cx="12" cy="13" r="2.6"/><circle cx="6.5" cy="15" r="1.8"/><circle cx="17" cy="14" r="2.2"/><circle cx="11" cy="19" r="1.6"/></g></svg>
+              <b id="lwNum"></b></button>
+            <span class="lwCost" id="lwCost" aria-hidden="true"></span>
+          </div>
+          <div id="plotHeat" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="guideDlg" class="dlg"><button class="x" data-close type="button" aria-label="Cerrar">✕</button>
+          <div class="legend" style="margin-bottom:8px">
+            <span><i class="sw" style="background:var(--cB)"></i>branching (fast, fragile)</span>
+            <span><i class="sw" style="background:var(--cM)"></i>massive (slow, tough)</span>
+            <span><i class="sw" style="background:var(--cT)"></i>heat-tolerant</span>
+            <span><i class="sw" style="background:var(--cA)"></i>algae</span>
+            <span>the bar on each plot: orange = coral, green = algae, dark = free rock</span>
+            <span>each plot is 1 ha; a full bar = 60 % of the plot, the most coral can cover</span>
+          </div>
+          <h2 style="margin-top:12px">What helps coral and what harms it</h2>
+            <ul class="small" style="margin:6px 0 0;padding-left:18px;display:grid;gap:4px;max-width:70ch">
+              <li><b>Heat kills the most.</b> When the water stays above ~29 °C for a few weeks, corals bleach; near 30 °C many die. It is not one hot day but weeks in a row: scientists measure it in DHW, degree heating weeks. You don’t control the heat, only how ready your reef is.</li>
+              <li><b>Branching</b> corals grow fast and fill space, but they are the first to die in heat and cyclones. <b>Massive</b> corals grow slowly but take much more heat. Mixing both spreads the risk.</li>
+              <li><b>Tolerant</b> corals (after research): branching corals that take water ~0.5 °C warmer.</li>
+              <li><b>Algae</b> take the place of dead coral and slow its growth. Clearing them makes room for coral to come back.</li>
+              <li><b>Crown-of-thorns starfish</b> eat 15 % of the coral every year until you remove them.</li>
+              <li><b>The nursery</b> is a floating frame where pieces of coral grow. Every autumn it gives you fragments to plant. A very hot summer damages it and it gives half.</li>
+              <li><b>When to plant</b>: in autumn and winter the water is cool and a fragment has months to take hold. What you plant in spring reaches summer fragile, and almost half dies.</li>
+              <li><b>Spawning</b> happens on a full-moon night in spring. Larvae only settle on clean rock: clear algae in winter or spring, before the spawning.</li>
+              <li><b>Bleaching alert</b>: some springs NOAA warns of a very hot summer (sometimes wrongly). You can lower the nursery into deep water so it isn’t damaged.</li>
+              <li><b>Larval seeding</b>: in spring, before the full moon, you can set nets to collect spawn. You release the reared larvae wherever you want, until the end of summer.</li>
+              <li><b>Not every plot heats up the same.</b> Deep plots and plots in the current warm up less: refuges for sensitive corals. Shallow plots warm up more and take cyclones harder. Click a plot to see its depth.</li>
+              <li><b>Rubble</b> is broken coral that shifts with the waves and buries any larva. Once your reef has 2.1 ha of live coral, you can stabilize the rubble next to your plots and add new plots.</li>
+              <li><b>In summer</b> you can only remove starfish and release larvae. The rest is holding on.</li>
+              <li><b>Volunteers</b>: training them gives you more dives every year. A healthy reef also attracts divers who help.</li>
+            </ul>
+  <details id="dbg">
+    <summary>Testing (prototype only)</summary>
+    <div class="btns" style="margin-top:8px">
+      <label for="dbgWorld" class="small">Force world</label>
+      <select id="dbgWorld"><option value="">random</option><option>1.5</option><option>2.0</option><option>2.7</option></select>
+      <button id="dbgForget" type="button">Forget games played</button>
+      <label for="dbgSeed" class="small">Seed</label>
+      <input id="dbgSeed" class="mono" size="8" placeholder="random">
+      <label class="small"><input type="checkbox" id="dbgFast"> time ×20</label>
+    </div>
+  </details>
+  </dialog>
+  <dialog id="diaryDlg" class="dlg"><button class="x" data-close type="button" aria-label="Cerrar">✕</button>
+          <h2>Live coral and heat by year</h2>
+          <canvas id="chart" width="900" height="240" aria-label="Coral cover and heat stress by year"></canvas>
+          <p class="small" style="margin:4px 0 0">Line: hectares of live coral. Bars: summer heat (sustained water temperature). Red band: collapse.</p>
+    <h2 style="margin-top:14px">Reef diary</h2>
+    <div id="log"></div>
+  </dialog>
+  <p id="hint" hidden></p>
+
+  <!-- end -->
+  <dialog id="end" class="dlg"></dialog>
+
+</main>
+
+<script src="js/model.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/clock.js"></script>
+<script src="js/map.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/pixel.js"></script>
+<script src="js/pixel-ui.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/tutorial.js"></script>
+</body>
+</html>

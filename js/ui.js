@@ -1,0 +1,239 @@
+// ───────── text ─────────
+const NEWS = {
+  '1.5': ['Global emissions have been falling for five years. Renewables beat coal almost everywhere.', 'Warming levels off near +1.5 °C. Marine summers are still hard, but no longer getting worse.'],
+  '2.0': ['Emissions stall. Countries keep only half their promises.', 'The world stays above +1.5 °C. Scientists talk of a "lost decade".'],
+  '2.7': ['Record CO₂ emissions, for the third year in a row.', 'Marine heatwaves are now almost yearly in the tropics. The Great Barrier Reef has its worst decade.'],
+};
+const KIND = { B: 'branching', M: 'massive', T: 'tolerant' };
+const pct = (v) => `${Math.round(v * 100)} %`;
+const ha = (v) => `${(v * PLOTS).toFixed(1)} ha`;   // cover is measured against six hectares
+function heatText(d) {
+  if (d < 2) return ['A calm summer.', 'good'];
+  if (d < 4) return [`A warm summer, water at ${fmtC(toC(d))}. The coral holds on.`, ''];
+  if (d < 8) return [`Heatwave: water at ${fmtC(toC(d))} for weeks. Sensitive corals bleach.`, 'bad'];
+  if (d < 12) return [`Strong heatwave: water at ${fmtC(toC(d))} for weeks. Many branching corals die; the nursery suffers too.`, 'bad'];
+  return [`Extreme heatwave: water at ${fmtC(toC(d))} for weeks. Almost every species dies back.`, 'bad'];
+}
+function soundOf(c) {
+  if (c >= 0.35) return 'The reef crackles and pops: it is full of life.';
+  if (c >= 0.2) return 'You can hear fish and shrimp.';
+  if (c >= 0.08) return 'The sound of the reef has grown faint.';
+  return 'Silence. Almost no fish are left.';
+}
+
+// ───────── UI ─────────
+const $ = (id) => document.getElementById(id);
+let reef, actions = [], selected = { t: 'plot', c: 1, r: 1 };
+const logEl = $('log');
+// The diary: one block per year, newest year on top, events in order inside each block
+let block = null, lastTip = '';
+function newBlock(label) { block = document.createElement('div'); block.style.display = 'grid'; block.style.gap = '6px'; const h = document.createElement('p'); h.className = 'yr'; h.textContent = label; block.appendChild(h); logEl.prepend(block); }
+function clearCaptions() { $('feed').innerHTML = ''; }
+function say(text, cls = '', now = false, quiet = false) { if (cls !== 'sum' && !quiet) feed(text, cls); const p = document.createElement('p'); p.textContent = text; if (cls) p.className = cls; (block || logEl).appendChild(p); }
+
+// the first game is a practice run in the gentlest world; from the second on, the world is a mystery
+const played = { get() { try { return +localStorage.getItem('rk-played') || 0; } catch { return 0; } }, add() { try { localStorage.setItem('rk-played', String(this.get() + 1)); } catch {} }, reset() { try { localStorage.removeItem('rk-played'); } catch {} } };
+function firstNote() { $('firstNote').textContent = played.get() === 0 ? 'Your first game is a practice run, in the mildest climate. From the second game on, the world is a mystery.' : ''; $('firstNote').hidden = played.get() !== 0; }
+firstNote();
+$('dbgForget').onclick = () => { played.reset(); firstNote(); };
+let wasPaused = false;
+for (const [btn, dlg] of [['openGuide', 'guideDlg'], ['openDiary', 'diaryDlg'], ['hudGuide', 'guideDlg'], ['hudDiary', 'diaryDlg']]) {
+  $(btn).onclick = () => { wasPaused = clock.paused; if (!clock.paused && reef && clock.phase !== 'over') $('pause').click(); $(dlg).showModal(); };
+  $(dlg).addEventListener('close', () => { if (!wasPaused && clock.paused && clock.phase !== 'over') $('pause').click(); });
+}
+for (const b of document.querySelectorAll('[data-close]')) b.onclick = () => b.closest('dialog').close();
+$('go').onclick = () => {
+  document.body.classList.add('playing'); $('openDiary').hidden = false;
+  const forced = $('dbgWorld').value, seedIn = parseInt($('dbgSeed').value, 10);
+  const world = forced || (played.get() === 0 ? '1.5' : ['1.5', '2.0', '2.7'][Math.floor(Math.random() * 3)]);
+  const seed = Number.isFinite(seedIn) ? seedIn : Math.floor(Math.random() * 1e6);
+  const name = $('colony').value.trim() || 'Marea';
+  $('thFill').style.height = '0'; $('thVal').textContent = '—'; $('thTxt').textContent = 'no summer yet'; $('thermo').classList.remove('hot');
+  fx.storm = null; fx.parts = []; $('seabed').style.transform = '';
+  reef = new Reef(seed, world, name); actions = []; selected = { t: 'plot', c: 1, r: 1 }; logEl.innerHTML = ''; clearCaptions(); lastTip = '';
+  newBlock('── 2027 ──');
+  $('start').hidden = true; if ($('end').open) $('end').close(); $('game').hidden = false;
+  say(`2026. You take over ${name}, a reef of six plots surrounded by rubble. Click a plot to see what you can do.`, 'news');
+  reef.startYear(); render(); startClock();
+  seasonTip('winter');
+};
+
+function render() {
+  const r = reef;
+  updateLiveChart();
+  $('reefName').textContent = r.colony.name;
+  $('years').innerHTML = Array.from({ length: YEARS }, (_, i) => { const h = r.hist[i]; return `<i class="${h ? (h.dhw >= 8 ? 'y2' : h.dhw >= 4 ? 'y1' : 'y0') : i === r.y ? 'now' : ''}" title="${2027 + i}${h ? ` · water at ${fmtC(toC(h.dhw))}` : ''}"></i>`; }).join('');
+  $('year').textContent = 2027 + r.y; $('yn').textContent = `year ${r.y + 1} of ${YEARS}`;
+  $('cov').textContent = ha(r.cover());
+  $('apDots').innerHTML = teamHTML(r); $('apDots').setAttribute('aria-label', teamLabel(r)); $('apDots').title = teamLabel(r);
+  $('teamNote').textContent = `${r.ap}/${r.apMax}`; $('teamNote').title = teamLabel(r);
+  $('frags').textContent = r.frags;
+  $('parc').textContent = `· ${r.n} plots`;
+  const gi = (n) => (n.length === 1 ? ICON[n] : pxIcon(n, 22));
+  $('globalBtns').innerHTML = `<span class="gh">Projects</span>
+    ${r.volunteers >= VOL_MAX ? `<div class="gdone">${diverSVG(TEAM_COL.vol, 22)}<span>Volunteers trained · ${VOL_MAX}/${VOL_MAX}</span></div>`
+      : `<button data-a="volunteers" class="act" title="Each group of volunteers adds 1 dive every year, from next year">${diverSVG(TEAM_COL.vol, 24)}<span class="t">Train volunteers<small>+1 dive every year · ${r.volunteers}/${VOL_MAX} trained</small></span><span class="cost">2 dives</span></button>`}
+    ${r.tolerant ? `<div class="gdone">${gi('T')}<span>Tolerant corals ready</span></div>`
+      : `<button data-a="research" class="act" title="Branching corals that take water ~0.5 °C warmer"${r.y < 3 ? ' disabled' : ''}>${gi('T')}<span class="t">Tolerant corals<small>take ~0.5 °C more heat</small></span><span class="cost">${r.y < 3 ? 'from 2030' : '2 dives'}</span></button>`}
+    ${r.cots ? `<button data-a="cots" class="act alert">${gi('star')}<span class="t">Remove starfish${clock.phase === 'summer' ? '<small>you can do this in summer</small>' : '<small>they eat coral every year</small>'}</span><span class="cost">1 dive</span></button>` : ''}`;
+  $('panel').innerHTML = panelHTML(r);
+  placePop(r);
+  for (const b of document.querySelectorAll('[data-a]')) {
+    const a = { y: r.y, st: clock.step, t: b.dataset.a, k: b.dataset.k };
+    if (b.dataset.tc !== undefined) { a.tc = +b.dataset.tc; a.tr = +b.dataset.tr; }
+    const probe = Object.assign(Object.create(Reef.prototype), JSON.parse(JSON.stringify(r)));
+    b.disabled = !probe.act({ ...a });
+    b.onclick = () => doAct(a);
+  }
+  drawChart();
+  drawSeabed();
+}
+function doAct(a) {
+  const c0 = reef.cover(), ap0 = reef.ap;
+  { const done = reef.act(a); if (done) { pxDive(a, ap0); flashDelta(reef.cover() - c0); if (a.t === 'release' && reef.recruits) reef.recruits[a.p] = (reef.recruits[a.p] || 0) + reef.lastRelease.n / LARVA; actions.push(a); describe(a); render(); } }
+}
+let deltaT = 0;
+function flashDelta(v) {
+  if (Math.abs(v) < 0.0002) return;
+  const el = $('covDelta'); el.textContent = `${v > 0 ? '+' : ''}${(v * PLOTS).toFixed(2)} ha`; el.classList.add('on');
+  clearTimeout(deltaT); deltaT = setTimeout(() => el.classList.remove('on'), 2200);
+}
+// what the selected thing on the map is, and what you can do with it
+// the action menu that pops up over the plot, rubble or nursery you clicked
+const ICON = {
+  B: '<svg viewBox="0 0 24 24"><path d="M12 21v-8M12 13l-5-5M12 13l5-6M7 8l-2-4M7 8l3-4M17 7l-1-4M17 7l3-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  M: '<svg viewBox="0 0 24 24"><path d="M3 19a9 8 0 0 1 18 0z" fill="currentColor"/><path d="M7 16c2-2 8-2 10 0M9 13c2-1 4-1 6 0" stroke="rgba(0,0,0,.35)" stroke-width="1.4" fill="none"/></svg>',
+  T: '<svg viewBox="0 0 24 24"><path d="M12 21v-8M12 13l-5-5M12 13l5-6M7 8l-2-4M7 8l3-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.5" cy="5" r="2.6" fill="#FFB067"/></svg>',
+  A: '<svg viewBox="0 0 24 24"><path d="M6 20c0-5 3-6 2-12M11 20c0-6-2-8 0-14M16 20c0-4 2-6 1-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 4l18 16" stroke="#FF8A6A" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  S: '<svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 21 12 17.2 6.5 21 8 13.4 3 9l6.4-.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  P: '<svg viewBox="0 0 24 24"><path d="M12 19v-7M12 12l-4-4M12 12l4-5M8 8l-1-3M16 7l1-3" fill="none" stroke="#FFB067" stroke-width="2" stroke-linecap="round"/><path d="M4 20h16" stroke="#C9A46A" stroke-width="2.2" stroke-linecap="round"/><path d="M19 3v6M16 6h6" stroke="#9FE3B0" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  N: '<svg viewBox="0 0 24 24"><path d="M3 4h18M7 4v13M12 4v13M17 4v13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 15v6M16 18h6" stroke="#9FE3B0" stroke-width="2.4" stroke-linecap="round"/></svg>',
+};
+let popOpen = false, popLevel = 'main';
+function popBtn(attrs, icon, color, label, cost, hint, title) {
+  return `<button ${attrs} style="--ic:${color}" class="${hint ? 'h-' + hint : ''}" title="${title}" aria-label="${title}">
+    <span class="ico">${icon}</span><span class="lbl">${label}</span><span class="dots">${'<i></i>'.repeat(cost)}</span></button>`;
+}
+function popHTML(r) {
+  const sel = selected;
+  if (sel.t === 'nursery') return r.nursery >= 12 ? '' : popBtn('data-a="nursery"', ICON.N, '#D9E4EC', 'Expand', 2, '', 'Expand the nursery: +2 fragments every autumn · 2 dives');
+  const i = r.plotAt(sel.c, sel.r), t = `data-tc="${sel.c}" data-tr="${sel.r}"`;
+  if (i < 0) return r.expandOpen && r.canStabilize(sel.c, sel.r) ? popBtn(`data-a="stabilize" ${t}`, ICON.S, '#73E9FB', 'Stabilize', STAB_COST, 'good', 'Stabilize the rubble: creates a new plot · 3 dives') : '';
+  const css = getComputedStyle(document.documentElement), c = (n) => css.getPropertyValue(n).trim();
+  const ph = clock.phase === 'summer' ? '' : r.plantFragile() ? 'warn' : 'good';
+  const pt = clock.phase === 'summer' ? '' : r.plantFragile() ? ' — fragile in its first summer' : ' — good time: cool water';
+  const ah = clock.phase === 'summer' ? '' : r.cleanHelpsSpawn() ? 'good' : '';
+  // two main actions; Plant opens the three kinds of coral
+  if (popLevel === 'plant') return `<button id="popBack" class="back" type="button" title="Back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
+    + popBtn(`data-a="plant" data-k="B" ${t}`, ICON.B, c('--cB'), 'Branching', 1, ph, `Plant branching corals: grow fast, die first in heat · 5 fragments and 1 dive${pt}`)
+    + popBtn(`data-a="plant" data-k="M" ${t}`, ICON.M, c('--cM'), 'Massive', 1, ph, `Plant massive corals: grow slowly, take more heat · 5 fragments and 1 dive${pt}`)
+    + (r.tolerant ? popBtn(`data-a="plant" data-k="T" ${t}`, ICON.T, c('--cT'), 'Tolerant', 1, ph, `Plant tolerant corals: take water ~0.5 °C warmer · 5 fragments and 1 dive${pt}`)
+      : `<button class="locked" disabled title="Tolerant corals: research them first (from 2030)" aria-label="Tolerant corals: research them first"><span class="ico" style="color:${c('--cT')}">${ICON.T}</span><span class="lbl">Tolerant</span><span class="dots"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span></button>`);
+  const canPlant = (() => { const q = Object.assign(Object.create(Reef.prototype), JSON.parse(JSON.stringify(r))); return !!q.act({ t: 'plant', k: 'M', tc: sel.c, tr: sel.r, y: r.y, st: clock.step }); })();
+  return `<button id="popPlant" type="button" class="${ph ? 'h-' + ph : ''}" ${canPlant ? '' : 'disabled'} title="Plant corals · 5 fragments and 1 dive${pt}" aria-label="Plant corals${pt}"><span class="ico">${ICON.P}</span><span class="lbl">Plant ▸</span><span class="dots"><i></i></span></button>`
+    + popBtn(`data-a="algae" ${t}`, ICON.A, c('--cA'), 'Clear algae', 1, ah, `Clear algae · 1 dive${ah ? ' — helps the spawning' : ''}`);
+}
+function placePop(r) {
+  const el = $('pop'); const html = popOpen ? popHTML(r) : '';
+  if (!html) { el.hidden = true; el.innerHTML = ''; return; }
+  let px, py;
+  if (selected.t === 'nursery') { px = NURS.cx; py = NURS.top + NURS.len + 66; el.classList.add('below'); }
+  else { const raised = r.plotAt(selected.c, selected.r) >= 0; [px, py] = tileXY(selected.c, selected.r, raised); py -= ISO.hh + (raised ? 34 : 4); el.classList.remove('below'); }
+  el.style.left = `${(px / 1200) * 100}%`; el.style.top = `${(py / 660) * 100}%`;
+  el.innerHTML = html; el.hidden = false;
+  if ($('popPlant')) $('popPlant').onclick = () => { popLevel = 'plant'; render(); };
+  if ($('popBack')) $('popBack').onclick = () => { popLevel = 'main'; render(); };
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && popOpen) { popOpen = false; render(); } });
+function panelHTML(r) {
+  const sel = selected;
+  if (sel.t === 'nursery') return `<h3>Nursery</h3>
+    <p class="small">The fragments you plant grow here. New ones arrive every autumn.</p>
+    <p class="num">${r.frags} fragments ready · +${r.nurseryHit ? Math.floor(r.nursery / 2) : r.nursery} every autumn${r.nurseryHit ? ' (heat-damaged)' : ''}</p>
+`;
+  const i = r.plotAt(sel.c, sel.r), off = depthOff(sel.c, sel.r), [dc, dt] = depthChip(off);
+  if (i < 0) {
+    const touching = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => r.plotAt(sel.c + a, sel.r + b) >= 0);
+    const why = !r.expandOpen ? `You can stabilize it once your reef has ${ha(EXPAND_AT)} of live coral (now ${ha(r.cover())}).`
+      : !touching ? 'It has to touch one of your plots.' : '';
+    return `<h3>Rubble</h3>
+      <p class="small">Broken coral that shifts with the waves and buries larvae.</p>
+      <span class="chips">${(([ic, v]) => `<i class="chip tagi ${dc}" title="${dt}" aria-label="${dt}">${pxIcon(ic, 20)}${v ? `<b>${v}</b>` : ''}</i>`)(chipIcon(dt))}</span>
+      ${why ? `<p class="lock">${why}</p>` : ''}`;
+  }
+  const seg = (k, col) => `<span style="width:${(r.c[k][i] / K) * 100}%;background:var(${col})"></span>`;
+  return `<h3>Plot ${i + 1}</h3>
+    <div class="stack">${seg('B', '--cB')}${seg('M', '--cM')}${seg('T', '--cT')}${seg('A', '--cA')}</div>
+    <span class="pstat num"><span><i style="background:var(--cB)"></i>${Math.round(r.coral(i) * 100)}% coral</span><span><i style="background:var(--cA)"></i>${Math.round(r.c.A[i] * 100)}% algae</span><span><i class="free"></i>${Math.round(r.bare(i) * 100)}% free</span></span>
+    <span class="chips">${plotChips(r, i)}</span>`;
+}
+const pp = (v) => `${(v * PLOTS).toFixed(2)} ha`;
+function yearSummary(L) {
+  const plus = [], minus = [];
+  if (L.planted > 0.001) plus.push(`+${pp(L.planted)} planted`);
+  if (L.spawn > 0.001) plus.push(`+${pp(L.spawn)} larvae`);
+  if (L.released > 0.001) plus.push(`+${pp(L.released)} reared larvae`);
+  if (L.growth > 0.001) plus.push(`+${pp(L.growth)} growth`);
+  if (L.heat > 0.001) {
+    const by = [['B', 'branching'], ['M', 'massive'], ['T', 'tolerant']].filter(([k]) => L.heatBy[k] > 0.001).map(([k, n]) => `${n} −${pp(L.heatBy[k])}`).join(', ');
+    minus.push(`−${pp(L.heat)} heat (${by})`);
+  }
+  if (L.cyclone > 0.001) minus.push(`−${pp(L.cyclone)} cyclone`);
+  if (L.freshLost > 0.001) minus.push(`−${pp(L.freshLost)} planted in spring`);
+  if (L.cots > 0.001) minus.push(`−${pp(L.cots)} starfish`);
+  const sum = `The year in live coral: ${[...plus, ...minus].join(' · ') || 'no change'}. Live coral ${ha(L.start)} → ${ha(L.end)}.`;
+  // one tip: the thing that mattered most this year
+  const rateB = L.hadB > 0 ? L.heatBy.B / L.hadB : 0, rateM = L.hadM > 0 ? L.heatBy.M / L.hadM : 0;
+  let tip = '';
+  const best = L.spawnBy ? L.spawnBy.indexOf(Math.max(...L.spawnBy)) : -1;
+  if (L.freshLost > 0.004) tip = 'Hint: what you planted in spring died more. In autumn and winter a fragment has months to take hold before the heat.';
+  else if (L.cleaned && L.cleaned.length && L.spawn > 0.004 && L.cleaned.includes(best)) tip = `Hint: the spawning took best on plot ${best + 1}, which you cleared before the full moon.`;
+  else if (L.spawn > 0.002 && L.algaePlots && L.algaePlots.length >= 3 && !(L.cleaned || []).length) tip = 'Hint: larvae don’t settle on algae. Clearing in winter or spring, before the full moon, multiplies how many take hold.';
+  else   if (L.heat > 0.01 && rateB > rateM + 0.15 && L.hadM > 0.005) tip = `Hint: the heat killed ${Math.round(rateB * 100)} % of your branching corals and only ${Math.round(rateM * 100)} % of your massive ones. Massive corals hold up better.`;
+  else if (L.heat > 0.01 && L.hadM <= 0.005) tip = 'Hint: you have almost no massive corals, which take much more heat than branching ones.';
+  else if (L.cotsActive) tip = 'Hint: the starfish will keep eating coral every year until you remove them.';
+  else if (L.brake > 0.004) tip = `Hint: algae (${pct(L.algae)} of the reef) cost the coral ${pp(L.brake)} of growth. Clearing them helps.`;
+  else if (L.dhw < 4 && L.growth > 0.01) tip = 'Hint: a year without strong heat. That’s when fast-growing branching corals add the most.';
+  else if (L.fragsLeft >= 10) tip = `Hint: ${L.fragsLeft} fragments are still waiting in the nursery.`;
+  return [sum, tip];
+}
+// each tag as a pixel icon; the full sentence stays in the tooltip and for screen readers
+function chipIcon(t) {
+  const deg = (t.match(/([\d.]+) °C (cooler|warmer)/) || []), v = deg[1] ? `${deg[2] === 'cooler' ? '−' : '+'}${deg[1]}°` : '';
+  if (/cooler/.test(t) && /deep/.test(t)) return ['deep', v];
+  if (/warmer/.test(t)) return ['shallow', v];
+  if (t === 'mid-depth') return ['mid', ''];
+  if (/^current/.test(t)) return ['wave', ''];
+  if (/^exposed/.test(t)) return ['storm', ''];
+  if (/^sheltered/.test(t)) return ['shield', ''];
+  if (/^algae/.test(t)) return ['A', ''];
+  if (/branching/.test(t)) return ['warn', ''];
+  if (/^mixed/.test(t)) return ['mix', ''];
+  if (/^room/.test(t)) return ['plus', ''];
+  if (t === 'full') return ['check', ''];
+  return ['empty', ''];
+}
+function plotChips(r, i) {
+  const out = [depthChip(r.off(i)), ...terrainChips(r, i)], coral = r.coral(i);
+  if (r.c.A[i] > 0.15) out.push(['bad', 'algae smothering the coral: clear them']);
+  else if (r.c.A[i] > 0.08 && r.cleanHelpsSpawn()) out.push(['bad', 'algae: larvae won’t settle here']);
+  if (coral > 0.03 && r.c.B[i] / coral > 0.7) out.push(['warn', 'almost only branching: fragile in heat']);
+  if (coral > 0.05 && r.c.M[i] / coral > 0.35 && r.c.B[i] / coral > 0.25) out.push(['good', 'mixed species']);
+  if (r.bare(i) > 0.15) out.push(['', 'room to plant']);
+  if (r.bare(i) < 0.01 && r.c.A[i] < 0.01) out.push(['good', 'full']);
+  if (coral < 0.03) out.push(['bad', 'almost no coral']);
+  return out.filter(([, t]) => t !== 'mid-depth').map(([c, t]) => { const [ic, val] = chipIcon(t); return `<i class="chip tagi ${c}" title="${t}" aria-label="${t}">${pxIcon(ic, 20)}${val ? `<b>${val}</b>` : ''}</i>`; }).join('');
+}
+function describe(a) {
+  if (a.t === 'stabilize') { say(`You stabilize the rubble with steel frames. Plot ${reef.n} is born: ${depthName(reef.off(reef.n - 1))}. You can plant on it now, and larvae will settle there when corals spawn.`, 'good', true); }
+  if (a.t === 'plant') { flyFragments(a.p); say(`You plant ${PLANT_N} ${KIND[a.k]} fragments on plot ${a.p + 1}.${reef.plantFragile() ? ' Careful: they reach summer freshly planted and fragile.' : ''}`, reef.plantFragile() ? 'bad' : '', true); }
+  if (a.t === 'algae') say(`You clear algae on plot ${a.p + 1}.${reef.cleanHelpsSpawn() ? ' Clean rock: more larvae will settle here at spawning.' : ''}`, reef.cleanHelpsSpawn() ? 'good' : '', true);
+  if (a.t === 'nursery') say(`You add a rope to the nursery. From this autumn it gives ${reef.nursery} fragments (was ${reef.nursery - 2}).`, "good", true);
+  if (a.t === 'volunteers') say(`You train a group of volunteers. From next year you’ll have ${AP + reef.volunteers} dives a year.`, "good", true);
+  if (a.t === 'research') say('You get heat-tolerant coral fragments from a reef with variable waters.', "good", true);
+  if (a.t === 'deepen') say('You lower the nursery into deeper, cooler water for the summer.', 'good', true);
+  if (a.t === 'collect') say('You set the nets. On the full-moon night you’ll collect spawn to rear larvae.', 'good', true);
+  if (a.t === 'release') { const R0 = reef.lastRelease; releaseFx(R0.p, R0.n, R0.add); say(`You release ${R0.n} reared larvae on plot ${R0.p + 1}. Those that find clean rock will become new corals.`, 'good', true); }
+  if (a.t === 'cots') say('You remove the crown-of-thorns starfish, one by one.', "good", true);
+}
+

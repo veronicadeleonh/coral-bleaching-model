@@ -1,0 +1,38 @@
+// Practice: plays the guided tutorial through the real UI, step by step, and checks it hands over to a real reef.
+// Run with the folder served on :8080: node tests/tutorial.spec.js  (SHOTS=1 saves a screenshot per step in tests/)
+const { chromium } = require('playwright');
+const URL = process.env.URL || 'http://localhost:8080/';
+(async () => {
+  const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 1440, height: 820 } });
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(URL); await page.evaluate(() => localStorage.clear()); await page.reload();
+  await page.waitForFunction(() => typeof ATL !== 'undefined' && ATL.complete);
+  await page.click('#iskip'); await page.click('#go');
+  await page.evaluate(() => { $('dbgFast').checked = true; });
+  const clickPlot = async (i) => { const [x, y] = await page.evaluate((i) => { const [X, Y] = plotXY(i), b = $('seabed').getBoundingClientRect(); return [b.left + X / 1200 * b.width, b.top + (Y - 6) / 660 * b.height]; }, i); await page.mouse.click(x, y); };
+  const step = async (n) => { await page.waitForFunction((n) => tut.step && tut.i === n, n, { timeout: 60000 }); if (process.env.SHOTS) await page.screenshot({ path: `tests/tut_${n}.png` }); };
+  const seen = [];
+  const log = async () => seen.push(await page.evaluate(() => `${tut.i + 1}. ${tut.step.h}`));
+  await step(0); await log(); await page.click('#coachNext');
+  await step(1); await log(); await page.click('#coachNext');
+  await step(2); await log(); const pp = await page.evaluate(() => tut.plant); await clickPlot(pp); await page.click('#popPlant'); await page.click('#pop [data-a="plant"][data-k="B"]');
+  await step(3); await log(); const pa = await page.evaluate(() => tut.algae); await clickPlot(pa); await page.click('#pop [data-a="algae"]');
+  await step(4); await log(); await page.click('#coachNext');
+  await step(5); await log(); await page.click('#lwBtn');
+  await step(6); await log(); await page.click('#lwRel'); await clickPlot(pa);
+  await step(7); await log(); await page.click('#coachNext');
+  await step(8); await log(); await page.click('#coachNext');
+  await step(9); await log(); await page.click('#globalBtns [data-a="volunteers"]');
+  await step(10); await log(); await page.click('#nwBtn');
+  await step(11); await log(); await page.click('#coachNext');
+  await page.waitForSelector('#tutEnd[open]', { timeout: 120000 });
+  const done = await page.evaluate(() => ({ year: reef.y, played: played.get(), acts: actions.map((a) => a.t).join(',') }));
+  if (process.env.SHOTS) await page.screenshot({ path: 'tests/tut_end.png' });
+  await page.click('#tutGo');
+  const next = await page.evaluate(() => ({ name: reef.colony.name, world: reef.world, y: reef.y, tut: tut.on, paused: clock.paused }));
+  await browser.close();
+  console.log(seen.join('\n')); console.log(JSON.stringify(done)); console.log(JSON.stringify(next));
+  if (errors.length) { console.error('ERRORS:\n' + errors.join('\n')); process.exit(1); }
+  if (next.tut || next.paused || next.y !== 0 || done.played !== 1) { console.error('handover failed'); process.exit(1); }
+  console.log('ok: practice from start to handover');
+})();

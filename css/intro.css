@@ -1,0 +1,38 @@
+/* ───────── intro: full-screen underwater scene, one beat at a time ───────── */
+body:has(#start:not([hidden])) header.top { display: none; }
+#start { position: fixed; inset: 0; z-index: 20; overflow: hidden auto; display: grid; place-items: center;
+  padding: max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: repeating-linear-gradient(105deg, rgba(191,244,255,.06) 0 60px, transparent 60px 220px), linear-gradient(180deg, #2C6FD6, #17438C 55%, #0E2E66); }
+.intro { position: relative; width: min(680px, 100%); display: grid; justify-items: center; gap: 18px; text-align: center; }
+.idots { display: flex; gap: 8px; }
+.idots i { width: 12px; height: 12px; background: #0B2347; border: 3px solid #020A1A; }
+.idots i.on { background: #73E9FB; } .idots i.done { background: #4C8FD6; }
+.istage { position: relative; width: min(560px, 100%); aspect-ratio: 16 / 10; background: #0B2347; border: 3px solid #020A1A;
+  box-shadow: inset 3px 3px 0 #4C8FD6, inset -3px -3px 0 #071631, 6px 6px 0 rgba(2,10,26,.55); }
+#ican { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); image-rendering: pixelated; }
+.iseasons { position: absolute; inset: 3px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 18px; align-items: center; }
+.iseasons div { display: grid; justify-items: center; gap: 10px; padding: 16px 4px; border: 3px solid #020A1A; background: #102E5C; opacity: .45; transition: opacity .25s, transform .25s; }
+.iseasons div.on { opacity: 1; transform: translateY(-6px); background: #163E74; box-shadow: inset 3px 3px 0 #5FA2E6, inset -3px -3px 0 #0A2850; }
+.iseasons b { font: 11px var(--label); color: #F2F6E8; } .iseasons span { font: 20px/1 var(--display); color: #8DB4D9; }
+.iseasons div.on span { color: #F2F6E8; }
+.ihead { margin: 6px 0 -10px; min-height: 2.1em; display: flex; align-items: flex-end; justify-content: center; font: clamp(30px, 5.6vw, 46px)/1.05 var(--head); color: #F2F6E8; letter-spacing: 0; text-transform: none; text-shadow: 4px 4px 0 #020A1A; }
+.ihead .cur { display: inline-block; width: .6em; height: 1em; margin-left: 4px; vertical-align: -0.1em; background: #73E9FB; animation: blink .8s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.isub { margin: 0; max-width: 34ch; min-height: 2.4em; font: 26px/1.15 var(--display); color: #A9C8E6; opacity: 0; transition: opacity .5s; }
+.isub.on { opacity: 1; }
+.isub b { color: #73E9FB; font-weight: 400; }
+.inav { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; min-height: 52px; }
+.inav button { font-size: 14px; padding: 12px 18px; }
+.inav #go { font-size: 15px; padding: 14px 24px; animation: goIn .35s steps(4); }
+@keyframes goIn { from { transform: scale(.6); opacity: 0; } }
+.ilink { background: transparent !important; border-color: transparent !important; box-shadow: none !important; color: #8DB4D9 !important; text-decoration: underline; text-underline-offset: 4px; }
+.ibub i { position: absolute; bottom: -12px; width: 6px; height: 6px; background: rgba(220,240,255,.45); animation: rise 9s linear infinite; }
+.ibub i:nth-child(1) { left: 8%; animation-delay: 0s; } .ibub i:nth-child(2) { left: 18%; animation-delay: 3s; width: 4px; height: 4px; }
+.ibub i:nth-child(3) { left: 31%; animation-delay: 6s; } .ibub i:nth-child(4) { left: 52%; animation-delay: 1.5s; width: 4px; height: 4px; }
+.ibub i:nth-child(5) { left: 67%; animation-delay: 4.5s; } .ibub i:nth-child(6) { left: 79%; animation-delay: 7s; width: 8px; height: 8px; }
+.ibub i:nth-child(7) { left: 88%; animation-delay: 2s; } .ibub i:nth-child(8) { left: 95%; animation-delay: 5.5s; width: 4px; height: 4px; }
+@keyframes rise { to { transform: translateY(-110vh); } }
+@media (prefers-reduced-motion: reduce) { .ibub { display: none; } .ihead .cur { animation: none; } .iseasons div { transition: none; } }
+@media (max-width: 600px) { .isub { font-size: 22px; } .iseasons { gap: 6px; padding: 10px; } .iseasons div { padding: 10px 2px; gap: 6px; } .iseasons span { font-size: 16px; } }
+#start #firstNote { display: none !important; }
+button.primary:hover:not(:disabled) { background: #FF9478; }
