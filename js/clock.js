@@ -1,5 +1,5 @@
 // ───────── the clock: four seasons run on their own ─────────
-const SEASONS = [['winter', 10000], ['spring', 10000], ['summer', 10000], ['autumn', 10000]];
+const SEASONS = [['winter', 15000], ['spring', 15000], ['summer', 15000], ['autumn', 15000]];
 const YEAR_MS = SEASONS.reduce((a, [, d]) => a + d, 0), MOON = 0.4;   // full moon: spawning, 60 % into spring
 const SEASON_TIP = {
   winter: 'Winter: cold water. A good time to plant and to clear algae before spawning.',
@@ -9,7 +9,7 @@ const SEASON_TIP = {
 };
 const clock = { phase: 'winter', step: 0, t: 0, paused: false, speed: 1, raf: 0, last: 0, held: [], shown: false };
 function seasonAt(t) { let acc = 0; for (const [n, d] of SEASONS) { if (t < acc + d) return [n, acc, d]; acc += d; } return ['end', YEAR_MS, 0]; }
-function startClock() { Object.assign(clock, { phase: 'winter', step: 0, t: 0, paused: false, last: performance.now() }); $('pause').setAttribute('aria-pressed', 'false'); cancelAnimationFrame(clock.raf); clock.raf = requestAnimationFrame(tick); updateClockUI(); }
+function startClock() { Object.assign(clock, { phase: 'winter', step: 0, t: 0, paused: false, last: performance.now() }); $('pause').setAttribute('aria-pressed', 'false'); for (const id of ['pause', 'speed', 'endWinter']) $(id).disabled = false; cancelAnimationFrame(clock.raf); clock.raf = requestAnimationFrame(tick); updateClockUI(); }
 const mult = () => ($('dbgFast').checked ? 20 : clock.speed);
 function tick(now) {
   const dt = Math.min(100, now - clock.last); clock.last = now;

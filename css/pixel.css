@@ -237,3 +237,12 @@ body { font-synthesis: none; }
 .inav button, #end .ef button, .tutend button { font-size: 20px !important; } .inav .ilink { font-size: 18px !important; }
 #coach .cbtns button { font-size: 18px; }
 @media (max-height: 780px) and (min-width: 900px) { #end { padding-top: 14px !important; padding-bottom: 14px !important; } #end .eh h1 { font-size: 44px; margin: 4px 0 0; } #end .eh p { font-size: 22px; } #end .ek b { font-size: 34px; } #end .ek span { font-size: 19px; } #end .ew canvas { width: 84px; height: 75px; } #end .ew span { margin: 4px 0; font-size: 23px; } #end .ef button { padding: 9px 20px; } }
+/* practice, steps that wait for the player: the rest of the screen goes dark and a tag says what to click */
+#coachRing.spot { box-shadow: 0 0 0 3px var(--px-lo), inset 0 0 0 3px var(--px-lo), 0 0 0 200vmax rgba(2,10,26,.62); border-width: 4px; }
+#coachHere { position: fixed; z-index: 62; pointer-events: none; }
+#coachHere span { position: absolute; left: 0; bottom: 12px; transform: translateX(-50%); white-space: nowrap; padding: 6px 14px 8px; font: 24px/1 var(--display); color: #020A1A; background: #FFC94D; border: 3px solid #020A1A; animation: hereHop .8s steps(4) infinite alternate; }
+#coachHere span::after { content: ''; position: absolute; left: 50%; bottom: -14px; margin-left: -11px; border: 11px solid transparent; border-top-color: #FFC94D; border-bottom: 0; }
+#coachHere.under span { bottom: auto; top: 12px; } #coachHere.under span::after { bottom: auto; top: -14px; border: 11px solid transparent; border-bottom-color: #FFC94D; border-top: 0; }
+@keyframes hereHop { to { translate: 0 -8px; } }
+#coach #coachDo { margin: -2px 0 10px; padding: 7px 10px 8px; font: 20px/1.1 var(--display); background: #FFE2A0; color: #020A1A; border-left: 5px solid #C9502F; }
+@media (prefers-reduced-motion: reduce) { #coachHere span { animation: none; } }

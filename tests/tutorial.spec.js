@@ -34,9 +34,13 @@ const URL = process.env.URL || 'http://localhost:8080/';
   if (process.env.SHOTS) await page.screenshot({ path: 'tests/world.png' });
   await page.click('#go');
   const next = await page.evaluate(() => ({ name: reef.colony.name, world: reef.world, y: reef.y, tut: tut.on, paused: clock.paused }));
+  // the time controls must work in the real game
+  const locked = await page.evaluate(() => ['pause', 'speed', 'endWinter'].filter((id) => $(id).disabled));
+  if (!locked.length) await page.click('#pause'); const stops = await page.evaluate(() => clock.paused);
   await browser.close();
   console.log(seen.join('\n')); console.log(JSON.stringify(done)); console.log(JSON.stringify(next));
   if (errors.length) { console.error('ERRORS:\n' + errors.join('\n')); process.exit(1); }
+  if (locked.length || !stops) { console.error('time controls locked: ' + locked); process.exit(1); }
   if (next.tut || next.paused || next.y !== 0 || done.played !== 1 || next.name !== 'Great Barrier Reef') { console.error('handover failed'); process.exit(1); }
   console.log('ok: practice from start to handover');
 })();

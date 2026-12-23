@@ -22,23 +22,29 @@ const TUT_STEPS = [
     h: 'Your dive team', s: 'Each year your team has 5 dives. Every action costs dives.' },
   { when: () => true, wait: (a) => a.t === 'plant', can: () => reef.ap > 0 && reef.frags > 0,
     at: () => !popOpen ? plotPt(tut.plant) : popLevel === 'plant' ? elPt('#pop [data-a="plant"][data-k="B"]') : elPt('#popPlant'),
+    go: () => (!popOpen ? 'Click this plot' : popLevel === 'plant' ? 'Now Branching' : 'Now Plant'),
     h: 'Plant coral', s: () => `Click plot ${tut.plant + 1}, then Plant ▸ Branching. Fragments come from the nursery.` },
   { when: () => true, wait: (a) => a.t === 'algae', can: () => reef.ap > 0,
     at: () => popOpen ? elPt('#pop [data-a="algae"]') : plotPt(tut.algae),
+    go: () => (popOpen ? 'Now Clear algae' : 'Click this plot'),
     h: 'Clear the algae', s: () => `Algae take the place of coral. Click plot ${tut.algae + 1} and clear them.` },
   { when: () => true, at: () => elPt('.tl'),
     h: 'Time runs again', s: 'Winter, spring, summer, autumn. Watch the bar: each season changes what you can do.' },
   { when: () => reef.y === 0 && clock.phase === 'spring' && !reef.spawned, at: () => elPt('#lwBtn'), wait: (a) => a.t === 'collect', can: () => !$('lwBtn').disabled,
+    go: () => 'Click Nets',
     h: 'Spring: spawning', s: 'Corals spawn at the full moon. Set nets now to collect larvae (2 dives).' },
   { when: () => reef.y === 0 && reef.spawned && reef.larvae > 0 && clock.t >= YEAR_MS * MOON + 3500, at: () => (armed ? reefPt() : elPt('#lwRel')), wait: (a) => a.t === 'release', can: () => reef.ap > 0,
+    go: () => (armed ? 'Pick a plot' : 'Click Release'),
     h: 'Release the larvae', s: 'You reared larvae. Press Release, then click a plot with clean rock.' },
   { when: () => reef.y === 0 && clock.phase === 'summer', at: () => elPt('#thermo'),
     h: 'Summer: the heat', s: 'Above 29 °C corals bleach; hotter, many die. You can’t stop the heat, only prepare the reef.' },
   { when: () => reef.y === 0 && clock.phase === 'autumn', at: () => { const p = mapPt(NURS.cx - 120, NURS.top - 20), q = mapPt(NURS.cx + 120, NURS.top + NURS.len + 10); return { x: p.x, y: p.y, w: q.x - p.x, h: q.y - p.y }; },
     h: 'Autumn: new fragments', s: 'The nursery gives you fragments every autumn. Cool water ahead: the best time to plant.' },
   { when: () => reef.y === 1 && clock.phase === 'winter', at: () => elPt('#globalBtns [data-a="volunteers"]'), wait: (a) => a.t === 'volunteers', can: () => reef.ap >= 2,
+    go: () => 'Click to train them',
     h: 'More hands', s: 'Train volunteers: +1 dive every year, starting next year (2 dives).' },
   { when: () => reef.y === 1 && clock.phase === 'spring' && reef.alert && !reef.deep, at: () => elPt('#nwBtn'), wait: (a) => a.t === 'deepen', can: () => reef.ap > 0,
+    go: () => 'Click to lower it',
     h: 'Heat warning', s: 'NOAA warns of a hot summer. Lower the nursery into deep water to protect it (1 dive).' },
   { when: () => true, at: reefPt,
     h: 'Your turn', s: 'Play on your own until the end of 2029. Click any plot to see what you can do.' },
@@ -52,13 +58,13 @@ function tutShow(step) {
   tut.step = step; tutHold(true);
   const box = $('coach'), s = typeof step.s === 'function' ? step.s() : step.s;
   box.querySelector('h3').textContent = step.h; box.querySelector('p').textContent = s;
-  $('coachNext').hidden = !!step.wait; $('coachN').textContent = `${tut.i + 1} / ${TUT_STEPS.length}`;
+  $('coachNext').hidden = !!step.wait; $('coachN').textContent = `${tut.i + 1} / ${TUT_STEPS.length}`; box.classList.toggle('act', !!step.wait);
   box.hidden = false; $('coachRing').hidden = false; tutPos();
   if (!step.wait) $('coachNext').focus({ preventScroll: true });
 }
 function tutDone() {   // the current step is done: hide it, let time run, and look for the next one right away
   if (popOpen) { popOpen = false; render(); }
-  tut.step = null; $('coach').hidden = true; $('coachRing').hidden = true; document.querySelectorAll('.tut-hi').forEach((e) => e.classList.remove('tut-hi')); tutHold(false); tutCheck();
+  tut.step = null; $('coach').hidden = true; $('coachRing').hidden = true; $('coachHere').hidden = true; document.querySelectorAll('.tut-hi').forEach((e) => e.classList.remove('tut-hi')); tutHold(false); tutCheck();
 }
 function tutCheck() {
   if (!tut.on || tut.step || clock.phase === 'over') return;
@@ -75,10 +81,16 @@ function tutPos() {
   const t = tut.step.at() || reefPt(), ring = $('coachRing'), box = $('coach'), pad = 6;
   const blocked = !!tut.step.wait && tut.step.can && !tut.step.can();
   $('coachNext').hidden = !!tut.step.wait && !blocked; $('coachNote').hidden = !blocked;
+  const here = $('coachHere'), go = tut.step.wait && !blocked; here.hidden = !go; ring.classList.toggle('spot', !!go); $('coachDo').hidden = !go;
   box.hidden = !!tut.step.wait && !blocked && (popOpen || armed);     // out of the way while the player is choosing in the popover or placing larvae
   const hi = tut.step.wait && !blocked && t.el; document.querySelectorAll('.tut-hi').forEach((e) => { if (e !== hi) e.classList.remove('tut-hi'); }); if (hi) hi.classList.add('tut-hi');
   Object.assign(ring.style, { left: `${t.x - pad}px`, top: `${t.y - pad}px`, width: `${t.w + pad * 2}px`, height: `${t.h + pad * 2}px` });
   ring.classList.toggle('dot', !t.w);
+  if (go) {   // a tag that says what to click, stuck to the target
+    const txt = tut.step.go(); if (here.dataset.t !== txt) { here.dataset.t = txt; here.firstElementChild.textContent = txt; }
+    const under = t.y < 70; here.classList.toggle('under', under);
+    Object.assign(here.style, { left: `${clip(t.x + t.w / 2, 90, innerWidth - 90)}px`, top: `${under ? t.y + t.h + pad + 6 : t.y - pad - 6}px` });
+  }
   const bw = box.offsetWidth, bh = box.offsetHeight, below = t.y + t.h + pad + 14 + bh < innerHeight;
   const x = clip(t.x + t.w / 2 - bw / 2, 12, innerWidth - bw - 12), y = below ? t.y + t.h + pad + 14 : t.y - pad - 14 - bh;
   Object.assign(box.style, { left: `${x}px`, top: `${clip(y, 12, innerHeight - bh - 12)}px` });
@@ -96,7 +108,7 @@ function tutStart() {
 }
 function tutEnd() {
   tut.on = false; cancelAnimationFrame(tut.raf); tut.step = null;
-  $('coach').hidden = true; $('coachRing').hidden = true; tutHold(true); clock.phase = 'over'; cancelAnimationFrame(clock.raf);
+  $('coach').hidden = true; $('coachRing').hidden = true; $('coachHere').hidden = true; tutHold(true); clock.phase = 'over'; cancelAnimationFrame(clock.raf);
   document.body.classList.remove('tutorial');
   played.add();
   $('tutEnd').showModal(); $('tutGo').focus();
@@ -106,8 +118,10 @@ function tutEnd() {
   // the coach: a retro panel with an arrow, and a ring around what it points to
   document.body.insertAdjacentHTML('beforeend', `
     <div id="coachRing" hidden aria-hidden="true"></div>
+    <div id="coachHere" hidden aria-hidden="true"><span></span></div>
     <div id="coach" role="dialog" aria-live="polite" aria-label="Practice" hidden>
       <small id="coachN"></small><h3></h3><p></p><p id="coachNote" hidden>No dives left for this now. It will be there next year.</p>
+      <p id="coachDo" hidden>Your move. Time waits for you.</p>
       <div class="cbtns"><button id="coachSkip" type="button">Skip practice</button><button id="coachNext" class="primary" type="button">Next</button></div>
     </div>
     <dialog id="tutEnd" class="dlg tutend">
