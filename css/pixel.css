@@ -55,8 +55,6 @@ h2 { font: 17px var(--label); letter-spacing: 0; color: var(--muted); }
 .pop button .lbl { font: 14px var(--label); }
 .pop button .dots i { border-radius: 0; }
 .pop button.back { width: 34px; box-shadow: none; border-color: transparent; background: transparent; }
-.pop button.h-good:not(:disabled), .pop button.h-warn:not(:disabled) { border-color: var(--px-lo); }
-.pop button.h-good:not(:disabled)::before, .pop button.h-warn:not(:disabled)::before { border-radius: 0; border: 3px solid var(--px-lo); width: 10px; height: 10px; top: -7px; right: -7px; }
 /* thermometer: a segmented tube */
 .thermo { gap: 6px; padding: 10px 12px !important; }
 .thermo .tube { border-radius: 0; border: 3px solid var(--px-lo); background: var(--px-sh); width: 20px; }
@@ -246,3 +244,33 @@ body { font-synthesis: none; }
 @keyframes hereHop { to { translate: 0 -8px; } }
 #coach #coachDo { margin: -2px 0 10px; padding: 7px 10px 8px; font: 20px/1.1 var(--display); background: #FFE2A0; color: #020A1A; border-left: 5px solid #C9502F; }
 @media (prefers-reduced-motion: reduce) { #coachHere span { animation: none; } }
+/* ───────── the season card: what is happening, what is worth doing, Continue ───────── */
+.season { position: absolute; z-index: 3; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(640px, calc(100vw - 720px)); min-width: 560px; display: flex; gap: 18px; align-items: center; padding: 12px 16px; background: var(--px-bg); border: 3px solid var(--px-lo); box-shadow: inset 3px 3px 0 var(--px-hi), inset -3px -3px 0 var(--px-sh), 4px 4px 0 rgba(2,10,26,.55); }
+.season[hidden] { display: none; }
+.stext { flex: 1; min-width: 0; }
+.season h3 { margin: 0; font: 400 26px/1 var(--title); color: var(--fg); }
+.season p { margin: 4px 0 8px; font: 500 15px/1.35 var(--read); color: var(--fg); }
+.season ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.season li { display: flex; align-items: center; gap: 8px; font: 20px/1.1 var(--display); color: #FFE2A0; }
+.season li svg { flex: none; width: 22px; height: 22px; }
+.sgo { flex: none; width: 158px; display: grid; gap: 8px; }
+.sgo button { font-size: 22px; padding: 9px 6px; white-space: nowrap; }
+.sgo button[hidden] { display: none; }
+.sgo button:disabled { background: var(--px-sh); color: var(--muted); box-shadow: none; opacity: 1; font-size: 18px; }
+.sgo label { display: flex; gap: 6px; align-items: flex-start; font: 16px/1.1 var(--label); color: var(--muted); cursor: pointer; }
+.sgo input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--sun); }
+/* ───────── the plot menu: a list, each action says in words if it is a good moment ───────── */
+.pop { flex-direction: column; gap: 6px; width: 330px; }
+.pop button { width: 100%; padding: 7px 10px; grid-template-columns: 32px 1fr auto; column-gap: 10px; row-gap: 1px; justify-items: start; align-items: center; text-align: left; }
+.pop button .ico { grid-row: 1 / 3; }
+.pop button .lbl { font: 20px/1.1 var(--label); }
+.pop button .dots { justify-self: end; }
+.pop button .dots i { width: 9px; height: 9px; }
+.pop button .why { grid-column: 2 / 4; font: 500 14px/1.25 var(--read); color: #C4D8EE; }
+.pop button .why b { font-weight: 600; }
+.v-good, .pop button .why.v-good { color: #9FE3B0; } .pop button .why.v-warn { color: #FFB067; } .pop button .why.v-no { color: #A9C3DF; }
+.pop button:disabled { opacity: 1; background: var(--px-sh); box-shadow: none; } .pop button:disabled .ico { opacity: .45; } .pop button:disabled .lbl { color: var(--muted); }
+.pop button.back { width: auto; justify-self: start; display: block; padding: 2px 6px; font: 18px/1.1 var(--label); color: var(--fg); }
+#lw .lwn { font: 16px/1 var(--label); color: var(--muted); min-height: 16px; } #lw .lwn.v-good { color: #9FE3B0; }
+.tut-hi.primary { background-color: #FF7A59 !important; animation: none; }
+@media (max-width: 1240px) { .season { position: fixed; left: 356px; right: 76px; transform: none; width: auto; min-width: 0; } }

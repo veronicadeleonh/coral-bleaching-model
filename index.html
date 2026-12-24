@@ -63,7 +63,7 @@
             <span id="reefWhere" class="rwhere" hidden></span>
             <span><span class="num" id="year">2027</span> · <span id="yn"></span></span>
             <div class="years" id="years" aria-hidden="true" hidden></div>
-            <div class="trow"><div class="tl" aria-hidden="true"><i data-s="winter">winter</i><i data-s="spring">spring</i><i data-s="summer">summer</i><i data-s="autumn">autumn</i><b id="tlMark"></b><span id="tlMoon" title="spawning">●</span></div>
+            <div class="trow"><div class="tl" aria-hidden="true"><i data-s="winter">winter</i><i data-s="spring">spring</i><i data-s="summer">summer</i><i data-s="autumn">autumn</i><b id="tlMark"></b><span id="tlMoon" title="full moon">●</span></div>
             <div class="tctl">
               <button id="pause" class="ic" aria-pressed="false" aria-label="Pause" title="Pause (space)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M4 2.5v11l9-5.5z"/></svg></button>
               <button id="speed" class="ic" aria-pressed="false" aria-label="Speed ×2" title="Speed ×2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3v10l7-5zM8 3v10l7-5z"/></svg></button>
@@ -90,6 +90,11 @@
             <span id="thTxt" class="small">no summer yet</span>
           </div>
           <div id="heatRead" hidden></div>
+          <section class="season" id="season" aria-label="This season" hidden>
+            <div class="stext"><h3 id="seasonT"></h3><p id="seasonW" aria-live="polite"></p><ul id="seasonDo"></ul></div>
+            <div class="sgo"><button id="seasonGo" class="primary" type="button">Continue ▸</button>
+              <label><input type="checkbox" id="seasonAuto"> Auto-continue</label></div>
+          </section>
           <div class="pop" id="pop" hidden></div>
           <div class="lw nw" id="nw">
             <button id="nwBtn" type="button"><span class="ring" id="nwRing"></span>
@@ -124,16 +129,16 @@
               <li><b>Heat kills the most.</b> When the water stays above ~29 °C for a few weeks, corals bleach; near 30 °C many die. It is not one hot day but weeks in a row: scientists measure it in DHW, degree heating weeks. You don’t control the heat, only how ready your reef is.</li>
               <li><b>Branching</b> corals grow fast and fill space, but they are the first to die in heat and cyclones. <b>Massive</b> corals grow slowly but take much more heat. Mixing both spreads the risk.</li>
               <li><b>Tolerant</b> corals (after research): branching corals that take water ~0.5 °C warmer.</li>
-              <li><b>Algae</b> take the place of dead coral and slow its growth. Clearing them makes room for coral to come back.</li>
+              <li><b>Algae</b> take the place of dead coral and slow its growth. Clearing them makes room for coral to come back. Think of them as weeds.</li>
               <li><b>Crown-of-thorns starfish</b> eat 15 % of the coral every year until you remove them.</li>
-              <li><b>The nursery</b> is a floating frame where pieces of coral grow. Every autumn it gives you fragments to plant. A very hot summer damages it and it gives half.</li>
-              <li><b>When to plant</b>: in autumn and winter the water is cool and a fragment has months to take hold. What you plant in spring reaches summer fragile, and almost half dies.</li>
-              <li><b>Spawning</b> happens on a full-moon night in spring. Larvae only settle on clean rock: clear algae in winter or spring, before the spawning.</li>
+              <li><b>The nursery</b> is a floating frame where pieces of coral grow. Every autumn it gives you cuttings (coral fragments) to plant. A very hot summer damages it and it gives half.</li>
+              <li><b>When to plant</b>: in autumn and winter the water is cool and a cutting has months to take root. What you plant in spring reaches summer fragile, and almost half dies.</li>
+              <li><b>Baby corals</b> are called larvae. Corals release them on a full-moon night in spring: this is the spawning. They only settle on clean rock, so clear algae in winter or spring, before the full moon.</li>
               <li><b>Bleaching alert</b>: some springs NOAA warns of a very hot summer (sometimes wrongly). You can lower the nursery into deep water so it isn’t damaged.</li>
-              <li><b>Larval seeding</b>: in spring, before the full moon, you can set nets to collect spawn. You release the reared larvae wherever you want, until the end of summer.</li>
+              <li><b>Catch and place</b> (scientists call it larval seeding): in spring, before the full moon, you can set nets to catch baby corals. You place them wherever you want, until the end of summer.</li>
               <li><b>Not every plot heats up the same.</b> Deep plots and plots in the current warm up less: refuges for sensitive corals. Shallow plots warm up more and take cyclones harder. Click a plot to see its depth.</li>
-              <li><b>Rubble</b> is broken coral that shifts with the waves and buries any larva. Once your reef has 2.1 ha of live coral, you can stabilize the rubble next to your plots and add new plots.</li>
-              <li><b>In summer</b> you can only remove starfish and release larvae. The rest is holding on.</li>
+              <li><b>Rubble</b> is broken coral that shifts with the waves and buries any baby coral. Once your reef has 2.1 ha of live coral, you can stabilize the rubble next to your plots and add new plots.</li>
+              <li><b>In summer</b> you can only remove starfish and place baby corals. The rest is holding on.</li>
               <li><b>Volunteers</b>: training them gives you more dives every year. A healthy reef also attracts divers who help.</li>
             </ul>
   <details id="dbg">
@@ -171,6 +176,7 @@
 <script src="js/places.js"></script>
 <script src="js/pixel.js"></script>
 <script src="js/pixel-ui.js"></script>
+<script src="js/season.js"></script>
 <script src="js/hud.js"></script>
 <script src="js/world-land.js"></script>
 <script src="js/world.js"></script>

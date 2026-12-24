@@ -40,30 +40,25 @@ Object.assign(ICON, { B: pxIcon('B'), M: pxIcon('M'), T: pxIcon('T'), A: pxIcon(
 const SHORT = [
   [/^\d{4}\. You take over/, 'reef', () => 'Your reef: 6 plots'],
   [/stabilize the rubble/, 'plus', () => 'New plot added'],
-  [/^You plant (\d+) (\w+) fragments on plot (\d+)\.( Careful)?/, (m) => (m[4] ? 'warn' : 'P'), (m) => m[4] ? `Plot ${m[3]}: fragile fragments` : `+${m[1]} ${m[2]} · plot ${m[3]}`],
-  [/^You clear algae on plot (\d+)\.( Clean rock)?/, 'A', (m) => m[2] ? `Plot ${m[1]} clean for spawn` : `Plot ${m[1]} cleared`],
+  [/^You plant (\d+) (\w+) cuttings on plot (\d+)\.( Careful)?/, (m) => (m[4] ? 'warn' : 'P'), (m) => m[4] ? `Plot ${m[3]}: new and fragile` : `+${m[1]} ${m[2]} · plot ${m[3]}`],
+  [/^You clear algae on plot (\d+)\.( Clean rock)?/, 'A', (m) => m[2] ? `Plot ${m[1]} ready for babies` : `Plot ${m[1]} cleared`],
   [/rope to the nursery/, 'N', () => 'Nursery +2 a year'],
   [/train a group of volunteers/, 'diver', () => '+1 dive every year'],
-  [/heat-tolerant coral fragments/, 'T', () => 'Tolerant corals ready'],
+  [/heat-tolerant coral cuttings/, 'T', () => 'Tolerant corals ready'],
   [/lower the nursery/, 'N', () => 'Nursery lowered'],
-  [/set the nets/, 'net', () => 'Nets set for spawn'],
-  [/^You release (\d+) reared larvae on plot (\d+)/, 'larva', (m) => `+${m[1]} larvae · plot ${m[2]}`],
+  [/set the nets/, 'net', () => 'Nets ready'],
+  [/^You place (\d+) baby corals on plot (\d+)/, 'larva', (m) => `+${m[1]} babies · plot ${m[2]}`],
   [/remove the crown-of-thorns/, 'star', () => 'Starfish removed'],
-  [/^Winter:/, 'tip', () => 'Winter: plant, clear algae'],
-  [/^Spring: the full-moon/, 'moon', () => 'Spring: keep rock clean'],
-  [/^Summer: the water warms/, 'heat', () => 'Summer: hold on'],
-  [/^Autumn: the water cools/, 'N', () => 'Autumn: best to plant'],
-  [/^Full moon: spawning \((\d+) larvae/, 'moon', (m) => `Spawn: ${m[1]} larvae settle`],
+  [/^Full moon: (\d+) baby corals/, 'moon', (m) => `${m[1]} baby corals settled`],
   [/^Summer: (.*?)(?:[.:]|$)/, 'heat', (m) => `Summer: ${m[1].split(' ').slice(0, 4).join(' ')}`],
   [/cyclone hits plot (\d+)/, 'storm', (m) => `Cyclone hits plot ${m[1]}`],
   [/starfish outbreak/, 'star', () => 'Starfish outbreak!'],
-  [/^Fragments planted in spring/, 'warn', () => 'Spring fragments died'],
+  [/^Coral planted in spring/, 'warn', () => 'Spring planting died'],
   [/^NOAA bleaching alert/, 'warn', () => 'Heat alert: lower nursery'],
-  [/^Spawning is coming and there are algae on plots? ([\d, ]+)/, 'A', (m) => `Clean ${m[1].trim()} before spawn`],
   [/starfish eat part/, 'star', () => 'Starfish ate coral'],
-  [/larvae you didn’t release/, 'larva', () => 'Unused larvae lost'],
+  [/baby corals you didn’t place/, 'larva', () => 'Unplaced babies lost'],
   [/passes .* of live coral/, 'S', () => 'Expand: click grey tiles'],
-  [/^The nursery gives you (\d+)/, 'N', (m) => `+${m[1]} fragments`],
+  [/^The nursery gives you (\d+)/, 'N', (m) => `+${m[1]} cuttings`],
   [/^News from (\d{4})/, 'news', (m) => `News from ${m[1]}`],
   [/healthy reef attracts volunteer/, 'diver', () => '+1 dive: healthy reef'],
 ];
@@ -76,18 +71,18 @@ function feed(text, cls) {
 }
 
 (function pixelInit() {
-  const ah = document.createElement('div'); ah.id = 'armHint'; ah.setAttribute('role', 'status'); ah.innerHTML = '▼ Now click a plot<small>to release the larvae · Esc cancels</small>'; $('lw').appendChild(ah);
+  const ah = document.createElement('div'); ah.id = 'armHint'; ah.setAttribute('role', 'status'); ah.innerHTML = '▼ Now click a plot<small>to place the baby corals · Esc cancels</small>'; $('lw').appendChild(ah);
   if (document.fonts) document.fonts.ready.then(() => { if (reef) render(); });
 })();
 
-// ───────── larvae: two grouped buttons (nets before the full moon · release after it) ─────────
+// ───────── baby corals (larvae): catch them before the full moon · place them after it ─────────
 const ICN_NET = pxIcon('net', 26), ICN_LARVA = pxIcon('larva', 26);
 (function larvaGroup() {
   const lw = $('lw'), hint = $('armHint');
   lw.innerHTML = `<div class="lwrow">
-      <div class="lwb"><button id="lwBtn" type="button">${ICN_NET}<span class="ring" id="lwRing"></span><i class="ok" aria-hidden="true">✓</i></button><span class="lwl">Nets</span><span class="lwCost" id="lwCost" aria-hidden="true"><i></i><i></i></span></div>
-      <div class="lwb"><button id="lwRel" type="button">${ICN_LARVA}<b id="lwNum"></b><span class="ring" id="lwRing2"></span></button><span class="lwl">Release</span><span class="lwCost" aria-hidden="true"><i></i></span></div>
-    </div><span class="lwt">Larvae</span>`;
+      <div class="lwb"><button id="lwBtn" type="button">${ICN_NET}<span class="ring" id="lwRing"></span><i class="ok" aria-hidden="true">✓</i></button><span class="lwl">Catch</span><span class="lwCost" id="lwCost" aria-hidden="true"><i></i><i></i></span></div>
+      <div class="lwb"><button id="lwRel" type="button">${ICN_LARVA}<b id="lwNum"></b><span class="ring" id="lwRing2"></span></button><span class="lwl">Place</span><span class="lwCost" aria-hidden="true"><i></i></span></div>
+    </div><span class="lwt">Baby corals</span><span class="lwn" id="lwNote"></span>`;
   if (hint) lw.appendChild(hint);
   const closePop = () => { if (popOpen) { popOpen = false; popLevel = 'main'; placePop(reef); } };
   $('lwBtn').onclick = () => { closePop(); if (lwMode === 'collect') doAct({ y: reef.y, st: clock.step, t: 'collect' }); };
@@ -107,8 +102,10 @@ function updateLarvaWidget() {
   $('lwBtn').classList.toggle('done', netOn && !!r.collecting);
   $('lwRel').disabled = !relOn || r.ap < 1;
   $('lwNum').textContent = relOn ? r.larvae : '';
-  const ln = !netOn ? 'Nets: in spring, before the full moon' : r.collecting ? 'Nets set for the full moon' : 'Set nets to collect spawn: 2 dives, until the full moon';
-  const lr = relOn ? `Release ${r.larvae} reared larvae: press, then click a plot. 1 dive, until the end of summer` : 'Release: after the full moon, when you have larvae';
+  const ln = !netOn ? 'Catch baby corals: in spring, before the full moon' : r.collecting ? 'Nets set for the full moon' : 'Catch baby corals with nets: 2 dives, until the full moon';
+  const lr = relOn ? `Place ${r.larvae} baby corals: press, then click a plot. 1 dive, until the end of summer` : 'Place baby corals: after the full moon, if you caught some';
+  const note = armed ? '' : relOn ? 'Place them now' : r.collecting && netOn ? 'Nets are ready' : netOn ? 'Good time to catch' : clock.phase === 'winter' ? 'In spring' : 'Next spring';
+  if ($('lwNote').textContent !== note) { $('lwNote').textContent = note; $('lwNote').classList.toggle('v-good', relOn || netOn); }
   if ($('lwBtn').title !== ln) { $('lwBtn').title = ln; $('lwBtn').setAttribute('aria-label', ln); }
   if ($('lwRel').title !== lr) { $('lwRel').title = lr; $('lwRel').setAttribute('aria-label', lr); }
 }

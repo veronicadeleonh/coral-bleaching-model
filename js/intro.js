@@ -1,7 +1,7 @@
 // ───────── intro: five beats, each with a small pixel scene ─────────
 (function intro() {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SEAS = [['WINTER', 'A', 'clean algae'], ['SPRING', 'moon', 'full-moon spawn'], ['SUMMER', 'heat', 'hold on'], ['AUTUMN', 'P', 'plant']];
+  const SEAS = [['WINTER', 'A', 'clear algae'], ['SPRING', 'moon', 'baby corals'], ['SUMMER', 'heat', 'hold on'], ['AUTUMN', 'P', 'plant']];
   const beats = () => {
     const first = played.get() === 0;
     return [

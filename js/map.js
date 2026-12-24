@@ -115,7 +115,7 @@ function flyFragments(p) {
 // spawning: pink-white eggs rise from every block, more where there is more coral
 const fx = { parts: [] };
 // spawning: eggs rise from every coral, drift, then larvae settle where the rock is clean — more on cleaned plots
-function startSpawn(by, algae) {
+function startSpawn(by, algae, cleaned = []) {
   fx.parts = [];
   const max = Math.max(1e-6, ...by);
   reef.tiles.forEach((_, p) => {
@@ -130,8 +130,8 @@ function startSpawn(by, algae) {
       const [ex, ey] = iso(tx, cy, Math.random() * 1.6 - 0.8, Math.random() * 1.6 - 0.8);
       fx.parts.push({ settle: true, x0: ex + (Math.random() - 0.5) * 160, y0: ey - 170 - Math.random() * 60, x1: ex, y1: ey, delay: 1800 + Math.random() * 1400, age: 0, life: 2200, hold: 2600, r: 1.8 + Math.random() * 1.6 });
     }
-    const nL = Math.round(by[p] * 4000), label = algae.includes(p) ? [`+${nL} · algae`, '#FF8A6A'] : nL > 0 ? [`+${nL} larvae`, '#FFC2CC'] : null;
-    if (label) fx.parts.push({ txt: label[0], color: label[1], x: tx, y: cy + 4, delay: 3600, age: 0, life: 2600, small: true });
+    const nL = Math.round(by[p] * 4000), clean = cleaned.includes(p), label = nL > 0 || algae.includes(p) ? [`+${nL}`, clean ? '#9FE3B0' : algae.includes(p) ? '#FF9C80' : '#FFC2CC', clean ? 'clean rock' : algae.includes(p) ? 'algae' : ''] : null;
+    if (label) for (const [k, txt] of [label[0], label[2]].entries()) if (txt) fx.parts.push({ txt, color: label[1], x: tx, y: cy - 8 + k * 19, delay: 2600, age: 0, life: 7000, small: k > 0, larva: !k, still: true });
   });
 }
 function releaseFx(p, n, add = 0) {
@@ -140,7 +140,7 @@ function releaseFx(p, n, add = 0) {
     const [ex, ey] = iso(tx, cy, Math.random() * 1.6 - 0.8, Math.random() * 1.6 - 0.8);
     fx.parts.push({ settle: true, x0: ex + (Math.random() - 0.5) * 60, y0: ey - 120 - Math.random() * 40, x1: ex, y1: ey, delay: Math.random() * 500, age: 0, life: 1400, hold: 1800, r: 1.8 + Math.random() * 1.6 });
   }
-  fx.parts.push({ txt: `+${n} larvae`, x: tx, y: cy - 24, color: '#020A1A', delay: 0, age: 0, life: 3400, real: true, badge: '#FFC2CC' });
+  fx.parts.push({ txt: `+${n} baby corals`, x: tx, y: cy - 24, color: '#020A1A', delay: 0, age: 0, life: 3400, real: true, badge: '#FFC2CC' });
   if (add > 0.0005) setTimeout(() => floatText(tx, cy + 22, `+${(add).toFixed(2)} ha coral`, '#9FE3B0', 3200), 700);
 }
 function floatText(x0, y0, txt, color, life = 2200) { fx.parts.push({ txt, x: x0, y: y0, color, delay: 0, age: 0, life, real: true }); }
@@ -222,8 +222,7 @@ function drawMoon(x) {
   });
   x.restore();
   x.save(); x.globalAlpha = fade; x.textAlign = 'center'; x.font = '600 13px "Jersey 20", monospace'; x.fillStyle = '#F6F1D9';
-  const left = Math.ceil((full - t) / 1000 / mult());
-  x.fillText(t < full ? `spawning in ${left} s` : 'full moon: spawning', mx, my + R + 20); x.restore();
+  x.fillText(t < full ? 'full moon soon' : 'full moon', mx, my + R + 20); x.restore();
 }
 let lastFx = 0;
 function drawFxCore(dt, x) {
@@ -248,8 +247,8 @@ function drawFxCore(dt, x) {
     if (q.txt) {
       const f = clip(t / q.life, 0, 1);
       x.globalAlpha = f < 0.15 ? f / 0.15 : 1 - Math.max(0, (f - 0.55) / 0.45); x.textAlign = 'center';
-      x.font = q.small ? '700 15px "Jersey 20", monospace' : '700 26px "Jersey 20", monospace'; x.lineWidth = 4; x.strokeStyle = 'rgba(6,22,52,.85)';
-      x.strokeText(q.txt, q.x, q.y - f * 50); x.fillStyle = q.color; x.fillText(q.txt, q.x, q.y - f * 50); x.globalAlpha = 1; continue;
+      x.font = q.small ? '700 18px "Jersey 20", monospace' : '700 26px "Jersey 20", monospace'; x.lineWidth = 4; x.strokeStyle = 'rgba(6,22,52,.85)';
+      const up = q.still ? 0 : f * 50; x.strokeText(q.txt, q.x, q.y - up); x.fillStyle = q.color; x.fillText(q.txt, q.x, q.y - up); if (q.larva) fxSpr(x, 'larva_0', q.x - x.measureText(q.txt).width / 2 - 12, q.y - up - 8); x.globalAlpha = 1; continue;
     }
     if (q.deb) {
       const s2 = t / 1000, px = q.x + q.vx * s2, py = q.y + q.vy * s2 + 260 * s2 * s2;
@@ -308,7 +307,7 @@ function finish() {
   const versus = noneY && !youY ? [`Without you, ${n} would have collapsed in ${noneY}. With you it reaches 2056 alive.`, 'good']
     : noneY && youY && youY > noneY + 1 ? [`Without you, ${n} would have collapsed in ${noneY}. With you it held on until ${youY}: ${youY - noneY} more years of living reef.`, 'good']
     : noneY && youY && r.world !== '1.5' && actions.length >= 40 ? [`Without you, ${n} would also have collapsed, in ${noneY}. In this world the heat beat your care.`, 'bad']
-    : noneY && youY ? [`${n} collapsed in ${youY}, almost the same as doing nothing (${noneY}). Try what the hints say: plant in autumn, clear before spawning, branching corals on deep plots.`, 'bad']
+    : noneY && youY ? [`${n} collapsed in ${youY}, almost the same as doing nothing (${noneY}). Try what the hints say: plant in autumn, clear algae before the full moon, branching corals on deep plots.`, 'bad']
     : you > none + 0.02 ? [`Doing nothing, ${n} would have ended with ${ha(none)} of coral. With you it has ${ha(you)}.`, 'good']
     : [`Doing nothing, ${n} would have ended the same or better (${ha(none)}). Check the hints in the diary: when to plant and where.`, ''];
   $('game').hidden = false;

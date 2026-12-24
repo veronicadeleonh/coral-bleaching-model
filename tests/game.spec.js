@@ -8,7 +8,7 @@ const URL = process.env.URL || 'http://localhost:8080/';
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)|ERR_|Failed to load resource/.test(m.text())) errors.push(m.text()); });
   await page.goto(URL);
-  await page.evaluate(() => localStorage.setItem('rk-played', '1')); await page.reload();   // past the practice
+  await page.evaluate(() => { localStorage.setItem('rk-played', '1'); localStorage.setItem('rk-auto', '1'); }); await page.reload();   // past the practice, seasons on auto-continue
   await page.waitForFunction(() => typeof ATL !== "undefined" && ATL.complete && ATL.naturalWidth > 0);
   if (await page.isVisible('#iskip')) await page.click('#iskip');
   await page.click('#go');
