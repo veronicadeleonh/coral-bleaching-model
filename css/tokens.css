@@ -42,7 +42,7 @@
   --surface-map: var(--navy-600);         /* the sea around the world map */
   --surface-panel: var(--navy-800);       /* panels, dialogs, cards */
   --surface-well: var(--navy-900);        /* sunken: tracks, inputs, disabled buttons */
-  --surface-strip: rgba(2, 10, 26, .5);   /* flat information: messages, tags, results */
+  --surface-strip: rgba(2, 10, 26, .75);  /* flat information: messages, tags, results. Dark enough to read over pale sand */
   --surface-paper: var(--paper);          /* the coach's note */
   --backdrop: rgba(4, 14, 34, .6);        /* behind a dialog */
 

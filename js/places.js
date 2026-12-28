@@ -4,13 +4,13 @@ const BASE_LOOK = { where: '', accent: '#73E9FB', water: ['#2C6FD6', '#17438C', 
 const LOOKS = {
   // clear turquoise water over desert sand, pink cauliflower corals, clouds of orange anthias, a wreck
   'red-sea': { where: 'Egypt · 28.4° N, 34.5° E', accent: '#FFB27A', water: ['#2BB3CC', '#12708F', '#0A3B5A'], deep: '#14506e', sand: ['#cf9f5e', '#e3bb7c'], rubble: '#8c6a56', bits: '#d8b08a', branch: ['cauli', 'cauli', 'branch'], fish: ['small', ['#FF8A3C', '#FF8A3C', '#FF6FA8']], fishN: 1.8,
-    around: [['mound', 205, 300, 58], ['tube', 176, 292], ['fan', 226, 290], ['mound', 440, 304, 92], ['wreck', 436, 296]] },
+    around: [['tube', 176, 292], ['fan', 226, 290], ['wreck', 436, 296]] },
   // green, cloudier water, white limestone, elkhorn and brain corals (no table corals in the Caribbean), sea fans and tube sponges
   'jamaica': { where: 'Caribbean Sea · 18.3° N, 77.4° W', accent: '#FFD84A', water: ['#3FA98C', '#1B6A5C', '#0B3C3C'], deep: '#1c5650', sand: ['#cdc6ae', '#e6e0cb'], rubble: '#5f6f5c', bits: '#a9b58f', branch: ['branch'], fish: ['tang', ['#4C7BFF', '#FFD84A']],
-    around: [['mound', 205, 300, 58], ['fan', 182, 294], ['fan', 224, 291], ['tube', 204, 299], ['mound', 440, 304, 92], ['fan', 398, 298], ['barrel', 432, 299], ['tube', 462, 296], ['fan', 492, 299]] },
+    around: [['fan', 182, 294], ['fan', 224, 291], ['tube', 204, 299], ['fan', 398, 298], ['barrel', 432, 299], ['tube', 462, 296], ['fan', 492, 299]] },
   // deep blue, table and staghorn corals, giant clams and a green turtle
   'great-barrier-reef': { where: 'Australia · 18.6° S, 146.5° E', accent: '#A9BEFF', water: ['#3D6BE6', '#1C3796', '#0D1C55'], deep: '#1c2f78', sand: ['#b9ad96', '#d0c5ad'], rubble: '#666a92', bits: '#a7abd0', branch: ['table', 'table', 'branch'], fish: ['clown', ['#FF7A2F', '#FF7A2F', '#FFE066']],
-    around: [['mound', 205, 300, 58], ['clam', 186, 296], ['stag', 222, 292], ['mound', 440, 304, 92], ['stag', 400, 297], ['clam', 436, 301], ['stag', 476, 296], ['turtle', 196, 104]] },
+    around: [['clam', 186, 296], ['stag', 222, 292], ['stag', 400, 297], ['clam', 436, 301], ['stag', 476, 296], ['turtle', 196, 104]] },
 };
 const lookOf = (level) => LOOKS[Object.keys(LEVELS).find((k) => LEVELS[k] === level)] || BASE_LOOK;
 
@@ -33,13 +33,6 @@ function placeSprite(name) {
   return (placeCache[name] = c);
 }
 const DECOR = {
-  // a low hill of sand on the sea floor, dark at the edges so it sinks into the water
-  mound(x, cx, cy, w, L) {
-    for (let dy = -7; dy <= 16; dy++) { const f = dy < 0 ? Math.sqrt(1 - (dy / 7) ** 2) * 0.8 : 1 - (dy / 17) ** 2 * 0.45, half = Math.round(w * f); if (half < 1) continue;
-      x.fillStyle = mixHex(mixHex(L.sand[0], L.deep, 0.35), L.water[2], clip((dy + 7) / 24, 0, 0.9)); x.fillRect(cx - half, cy + dy, half * 2, 1);
-      if (dy < 0) { x.fillStyle = mixHex(L.sand[1], L.deep, 0.2); x.fillRect(cx - half, cy + dy, 3, 1); x.fillRect(cx + half - 6, cy + dy, 6, 1); } }
-    for (let i = 0; i < w; i++) { x.fillStyle = mixHex(L.sand[1], L.deep, 0.25); x.fillRect(Math.round(cx - w * 0.75 + rnd(7, cx, 1, i) * w * 1.5), Math.round(cy - 4 + rnd(7, cx, 2, i) * 9), 2, 1); }
-  },
   // a sea fan: a flat purple lattice
   fan(x, cx, cy) {
     const R = 12, P = ['#2A0E3A', '#A24BC8', '#D08BEA']; x.fillStyle = P[0]; x.fillRect(cx - 1, cy - 5, 3, 6);
@@ -62,6 +55,7 @@ const DECOR = {
 };
 function drawAround(x, L) {
   for (const [what, cx, cy, w] of L.around || []) {
+    if (cy > 200) { const sw = { wreck: 46, stag: 11, fan: 8 }[what] || 14; x.fillStyle = 'rgba(4,14,34,.28)'; x.fillRect(cx - sw + 2, cy - 1, sw * 2, 3); x.fillRect(cx - sw + 6, cy + 2, sw * 2 - 6, 1); }      // it stands on the sea floor
     if (DECOR[what]) DECOR[what](x, cx, cy, w || L, L); else { const s = placeSprite(what); x.drawImage(s, Math.round(cx - s.width / 2), cy - s.height + 1); }
   }
 }

@@ -360,12 +360,12 @@ const DATA = {
   },
   {
    "name": "--surface-strip",
-   "raw": "rgba(2, 10, 26, .5)",
-   "note": "flat information: messages, tags, results",
+   "raw": "rgba(2, 10, 26, .75)",
+   "note": "flat information: messages, tags, results. Dark enough to read over pale sand",
    "group": "Surfaces",
-   "uses": 5,
+   "uses": 6,
    "files": {
-    "css/pixel.css": 5
+    "css/pixel.css": 6
    }
   },
   {
@@ -1132,6 +1132,24 @@ const DATA = {
    ]
   },
   {
+   "file": "js/floor.js",
+   "art": "the sea floor drawing",
+   "values": [
+    [
+     "rgba(4,14,34,.16)",
+     1
+    ],
+    [
+     "rgba(4,14,34,.3)",
+     1
+    ],
+    [
+     "#FFFFFF",
+     1
+    ]
+   ]
+  },
+  {
    "file": "js/hud.js",
    "art": "",
    "values": [
@@ -1830,6 +1848,10 @@ const DATA = {
      1
     ],
     [
+     "rgba(4,14,34,.28)",
+     1
+    ],
+    [
      "#F2F6E8",
      1
     ]
@@ -2057,11 +2079,11 @@ const DATA = {
   ],
   [
    "3px",
-   9
+   10
   ],
   [
    "4px",
-   27
+   28
   ],
   [
    "5px",
@@ -2085,7 +2107,7 @@ const DATA = {
   ],
   [
    "10px",
-   34
+   35
   ],
   [
    "12px",

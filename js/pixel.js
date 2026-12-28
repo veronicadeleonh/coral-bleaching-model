@@ -59,7 +59,7 @@ function drawSeabed() {
   const x = LO.getContext('2d'), full = document.body.classList.contains('playing');
   x.clearRect(0, 0, LO.width, LO.height);
   if (!full) { const g = x.createLinearGradient(0, 0, 0, LO.height); g.addColorStop(0, '#2C6FD6'); g.addColorStop(0.5, '#17438C'); g.addColorStop(1, '#0E2E66'); x.fillStyle = g; x.fillRect(0, 0, LO.width, LO.height); }
-  if (full) drawAround(x, L);
+  if (full) { drawFloor(L); drawAround(x, L); }
   const C = GRID.cols, Rr = GRID.rows, R = (p, i, k) => rnd(r.seed, 500 + p, k, i);
   const tiles = []; for (let c = 0; c < C; c++) for (let rr = 0; rr < Rr; rr++) tiles.push([c, rr]);
   tiles.sort((a, b) => a[0] + a[1] - (b[0] + b[1]) || a[0] - b[0]);

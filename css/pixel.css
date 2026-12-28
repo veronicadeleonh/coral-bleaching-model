@@ -267,3 +267,8 @@ body { font-synthesis: none; }
 #lw .lwn { font: var(--size-s)/1 var(--font-ui); color: var(--text-muted); min-height: 16px; } #lw .lwn.v-good { color: var(--good); }
 .tut-hi.primary { background-color: var(--action) !important; animation: none; }
 @media (max-width: 1240px) { .season { position: fixed; left: 356px; right: 70px; transform: none; width: auto; } .season p { min-height: calc(3 * 1.35em); } }
+/* the sea floor behind the map: same units as the scene (1200×660), see FLOOR_BOX in js/floor.js */
+#floor { position: absolute; z-index: -1; left: -50%; top: calc(-100% * 100 / 660); width: 200%; height: calc(100% * 1800 / 660); max-width: none; aspect-ratio: auto; pointer-events: none; }
+/* the two lines under Catch and Place sit straight on the water: a strip keeps them readable in every reef */
+#lw .lwt, #lw .lwn { padding: 3px 10px 4px; background: var(--surface-strip); }
+#lw .lwn { margin-top: -6px; min-width: 60px; text-align: center; }

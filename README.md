@@ -27,6 +27,7 @@ Open `index.html` in a browser. No build step, no dependencies.
 | `js/sprites.js` | Sprite coordinates in `sprites/atlas.png` |
 | `js/places.js` | How each reef looks: water, sand, corals, fish, surroundings and accent colour |
 | `js/pixel.js` | Pixel renderer: half-resolution map, sprites per plot state |
+| `js/floor.js` | The sea floor behind the reef, in each reef's own sand and water |
 | `js/pixel-ui.js` | Pixel icons, short feed, season counter, larvae buttons, dive team, currents |
 | `js/hud.js` | HUD layout, live coral chart, end screen |
 | `js/world.js` | World map: choose a reef, with its preview and threats |
