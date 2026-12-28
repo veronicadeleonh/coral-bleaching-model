@@ -23,6 +23,7 @@ function seasonText(r) {
     title = 'Winter'; what = 'The water is cold and calm. Baby corals arrive in spring, and they only grow on clean rock.';
     if (r.ap === 2 || r.ap === 3) todo.push(['net', 'Keep 2 dives to catch baby corals in spring']);
     if (dives && algae.length) todo.push(['A', `Clear the algae on ${plotList(algae)}`]);
+    if (r.y > 0 && r.y < 5 && !r.volunteers && r.ap >= 4) todo.push(['diver', 'Train volunteers: +1 dive every year']);      // the practice no longer teaches it
     if (dives && r.frags > 0) todo.push(['P', 'Plant cuttings: they have time to take root']);
   } else if (clock.phase === 'spring' && !r.spawned) {
     title = 'Spring'; what = 'At the full moon, corals release their babies. They drift down and need clean rock to grow on.';

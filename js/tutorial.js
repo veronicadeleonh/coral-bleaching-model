@@ -17,9 +17,7 @@ const elPt = (sel) => { const el = document.querySelector(sel); if (!el || !el.o
 // can: whether that action is possible now; when it isn't (no dives left), Next lets the player go on
 const TUT_STEPS = [
   { when: () => reef.y === 0 && clock.phase === 'winter', at: reefPt,
-    h: 'Your reef', s: 'Six plots of coral on a rocky seabed. You look after it like a garden, four seasons a year.' },
-  { when: () => true, at: () => elPt('#apDots'),
-    h: 'Your dive team', s: 'Each year your team has 5 dives. Every action costs dives.' },
+    h: 'Your reef', s: 'Six plots to look after like a garden. Your team has 5 dives a year, and every action uses some.' },
   { when: () => true, wait: (a) => a.t === 'algae', can: () => reef.ap > 0,
     at: () => popOpen ? elPt('#pop [data-a="algae"]') : plotPt(tut.algae),
     go: () => (popOpen ? 'Now Clear algae' : 'Click this plot'),
@@ -27,28 +25,18 @@ const TUT_STEPS = [
   { when: () => true, wait: (a) => a.t === 'plant', can: () => reef.ap > 0 && reef.frags > 0,
     at: () => !popOpen ? plotPt(tut.plant) : popLevel === 'plant' ? elPt('#pop [data-a="plant"][data-k="B"]') : elPt('#popPlant'),
     go: () => (!popOpen ? 'Click this plot' : popLevel === 'plant' ? 'Now Branching' : 'Now Plant'),
-    h: 'Plant coral', s: () => `Click plot ${tut.plant + 1}, then Plant coral ▸ Branching. You plant cuttings: small pieces of coral from the nursery.` },
+    h: 'Plant coral', s: () => `Click plot ${tut.plant + 1}, then Plant coral ▸ Branching. You plant cuttings from the nursery.` },
   { when: () => true, at: () => elPt('#seasonGo'), card: true, wait: (a) => a.t === 'continue', can: () => clock.wait,
     go: () => 'Click Continue',
-    h: 'Time waits for you', s: 'Every season stops here and tells you what is happening and what is worth doing. Continue when you are ready.' },
+    h: 'Time waits for you', s: 'Every season stops here and says what is worth doing. Continue when you are ready.' },
   { when: () => reef.y === 0 && clock.phase === 'spring' && !reef.spawned, at: () => elPt('#lwBtn'), wait: (a) => a.t === 'collect', can: () => !$('lwBtn').disabled,
     go: () => 'Click Catch',
-    h: 'Spring: baby corals', s: 'At the full moon corals release their babies, like seeds in the water. Set nets now to catch some (2 dives).' },
+    h: 'Spring: baby corals', s: 'At the full moon corals release their babies, like seeds. Set nets now to catch some (2 dives).' },
   { when: () => reef.y === 0 && reef.spawned && reef.larvae > 0 && clock.t >= YEAR_MS * MOON + 5000, at: () => (armed ? reefPt() : elPt('#lwRel')), wait: (a) => a.t === 'release', can: () => reef.ap > 0,
     go: () => (armed ? 'Pick a plot' : 'Click Place'),
-    h: 'Place your baby corals', s: 'Your nets caught some. Press Place, then click the plot you cleared: they only grow on clean rock.' },
-  { when: () => reef.y === 0 && clock.phase === 'summer', at: () => elPt('#thermo'),
-    h: 'Summer: the heat', s: 'Above 29 °C corals turn white; hotter, many die. You can’t stop the heat, only prepare the reef.' },
-  { when: () => reef.y === 0 && clock.phase === 'autumn', at: () => { const p = mapPt(NURS.cx - 120, NURS.top - 20), q = mapPt(NURS.cx + 120, NURS.top + NURS.len + 10); return { x: p.x, y: p.y, w: q.x - p.x, h: q.y - p.y }; },
-    h: 'Autumn: new cuttings', s: 'The nursery gives you cuttings every autumn. Cool water ahead: the best time to plant.' },
-  { when: () => reef.y === 1 && clock.phase === 'winter', at: () => elPt('#globalBtns [data-a="volunteers"]'), wait: (a) => a.t === 'volunteers', can: () => reef.ap >= 2,
-    go: () => 'Click to train them',
-    h: 'More hands', s: 'Train volunteers: +1 dive every year, starting next year (2 dives).' },
-  { when: () => reef.y === 1 && clock.phase === 'spring' && reef.alert && !reef.deep, at: () => elPt('#nwBtn'), wait: (a) => a.t === 'deepen', can: () => reef.ap > 0,
-    go: () => 'Click to lower it',
-    h: 'Heat warning', s: 'NOAA warns of a hot summer. Lower the nursery into deep water to protect it (1 dive).' },
+    h: 'Place your baby corals', s: 'Press Place, then click the plot you cleared: they only grow on clean rock.' },
   { when: () => true, at: reefPt,
-    h: 'Your turn', s: 'Play on your own until the end of 2029. Click any plot to see what you can do.' },
+    h: 'Your turn', s: 'Play until the end of 2029. The season card tells you what helps, one season at a time.' },
 ];
 
 function tutHold(on) {
@@ -129,7 +117,7 @@ function tutEnd(skipped) {
     <dialog id="tutEnd" class="dlg tutend">
       <small>Practice · done</small>
       <h1>Ready for a real reef</h1>
-      <p>You planted, cleared algae, placed baby corals and protected the nursery. Now choose a real one on the map and look after it for 30 years.</p>
+      <p>You cleared algae, planted and placed baby corals. Now choose a real one on the map and look after it for 30 years.</p>
       <button id="tutGo" class="primary" type="button">Back to the map</button>
     </dialog>`);
   $('coachNext').onclick = () => tutDone();

@@ -17,7 +17,7 @@ Open `index.html` (no build). `npm run balance` · `npm test` (Playwright, full 
 ## Design
 
 - Direction F: retro panels, hard edges, hand-drawn pixel sprites. Clickable = raised and bright; information = flat strips.
-- Jersey 10 for titles, Jersey 20 for UI, Chakra Petch for sentences (`--title`, `--display`/`--label`, `--read`).
+- Jersey 10 for titles, Jersey 20 for UI, Chakra Petch for sentences (`--font-title`, `--font-ui`, `--font-read`).
 - Tokens live in `css/tokens.css`: use roles, never raw colours. See them at `/design`; run `npm run tokens` after changing styles.
 - Feed: an icon + 3–4 words; the full sentence lives in the diary.
 - Roadmap and decisions: Claude doc "Reef Keeper — roadmap".

@@ -17,18 +17,13 @@ const URL = process.env.URL || 'http://localhost:8080/';
   const seen = [];
   const log = async () => seen.push(await page.evaluate(() => `${tut.i + 1}. ${tut.step.h}`));
   await step(0); await log(); await page.click('#coachNext');
-  await step(1); await log(); await page.click('#coachNext');
-  await step(2); await log(); const pa = await page.evaluate(() => tut.algae); await clickPlot(pa); await page.click('#pop [data-a="algae"]');
-  await step(3); await log(); const pp = await page.evaluate(() => tut.plant); await clickPlot(pp); await page.click('#popPlant'); await page.click('#pop [data-a="plant"][data-k="B"]');
-  await step(4); await log(); await page.click('#seasonGo');
-  await step(5); await log(); await page.click('#lwBtn'); await go();
-  await step(6); await log(); await page.click('#lwRel'); await clickPlot(pa); await go();
-  await step(7); await log(); await page.click('#coachNext'); await go();
-  await step(8); await log(); await page.click('#coachNext'); await go();
-  await step(9); await log(); await page.click('#globalBtns [data-a="volunteers"]'); await go();
-  await step(10); await log(); await page.click('#nwBtn');
-  await step(11); await log(); await page.click('#coachNext');
-  for (let k = 0; k < 60 && !(await page.isVisible('#tutEnd')); k++) { if (await page.evaluate(() => clock.wait && !tut.step)) await page.click('#seasonGo', { timeout: 1500 }).catch(() => {}); await page.waitForTimeout(400); }
+  await step(1); await log(); const pa = await page.evaluate(() => tut.algae); await clickPlot(pa); await page.click('#pop [data-a="algae"]');
+  await step(2); await log(); const pp = await page.evaluate(() => tut.plant); await clickPlot(pp); await page.click('#popPlant'); await page.click('#pop [data-a="plant"][data-k="B"]');
+  await step(3); await log(); await page.click('#seasonGo');
+  await step(4); await log(); await page.click('#lwBtn'); await go();
+  await step(5); await log(); await page.click('#lwRel'); await clickPlot(pa);
+  await step(6); await log(); await page.click('#coachNext');
+  for (let k = 0; k < 90 && !(await page.isVisible('#tutEnd')); k++) { if (await page.evaluate(() => clock.wait && !tut.step)) await page.click('#seasonGo', { timeout: 1500 }).catch(() => {}); await page.waitForTimeout(400); }
   await page.waitForSelector('#tutEnd[open]', { timeout: 5000 });
   const done = await page.evaluate(() => ({ year: reef.y, played: played.get(), acts: actions.map((a) => a.t).join(',') }));
   if (process.env.SHOTS) await page.screenshot({ path: 'tests/tut_end.png' });
