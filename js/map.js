@@ -301,7 +301,7 @@ function finish() {
   const others = Object.keys(WORLDS).map((w) => [w, w === r.world ? r : replay(r.seed, w, actions, r.colony.name, r.level)]);
   const passive = replay(r.seed, r.world, [], r.colony.name, r.level);
   const wl = (w) => `+${w} °C`;
-  const practice = played.get() === 0 && !$('dbgWorld').value; played.add(); firstNote();
+  played.add();
   const fall = (x) => { const h = x.hist.map((v) => v.cover); let last = -1; h.forEach((c, i) => { if (c >= 0.08) last = i; }); return last === h.length - 1 ? null : 2027 + last + 1; };
   const youY = fall(r), noneY = fall(passive), you = fin, none = passive.cover();
   const versus = noneY && !youY ? [`Without you, ${n} would have collapsed in ${noneY}. With you it reaches 2056 alive.`, 'good']
@@ -311,7 +311,7 @@ function finish() {
     : you > none + 0.02 ? [`Doing nothing, ${n} would have ended with ${ha(none)} of coral. With you it has ${ha(you)}.`, 'good']
     : [`Doing nothing, ${n} would have ended the same or better (${ha(none)}). Check the hints in the diary: when to plant and where.`, ''];
   $('game').hidden = false;
-  $('end').innerHTML = endScreenHTML(r, label, others, passive, practice, youY, noneY);
+  $('end').innerHTML = endScreenHTML(r, label, others, passive, youY, noneY);
   $('end').showModal(); drawEndMinis(others);
   $('endDiary').onclick = () => $('diaryDlg').showModal();
   const css = getComputedStyle(document.documentElement);

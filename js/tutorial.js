@@ -107,12 +107,13 @@ function tutStart() {
   clock.wait = true; document.body.classList.add('tutorial'); render();
   tutPlace();
 }
-function tutEnd() {
+function tutEnd(skipped) {
   tut.on = false; cancelAnimationFrame(tut.raf); tut.step = null;
   $('coach').hidden = true; $('coachRing').hidden = true; $('coachHere').hidden = true; tutHold(true); clock.phase = 'over'; cancelAnimationFrame(clock.raf);
   document.body.classList.remove('tutorial');
-  played.add();
-  $('tutEnd').showModal(); $('tutGo').focus();
+  played.add(); chosen = Object.keys(LEVELS)[0];      // the map opens on the first real reef
+  if (skipped) return $('tutGo').click();
+  practised.set(); $('tutEnd').showModal(); $('tutGo').focus();
 }
 
 (function tutorial() {
@@ -128,17 +129,17 @@ function tutEnd() {
     <dialog id="tutEnd" class="dlg tutend">
       <small>Practice · done</small>
       <h1>Ready for a real reef</h1>
-      <p>You planted, cleared algae, placed baby corals and protected the nursery. Now pick a real one and look after it for thirty years. Its climate is a mystery: it can be a +1.5, +2.0 or +2.7 °C world.</p>
-      <button id="tutGo" class="primary" type="button">Choose your reef</button>
+      <p>You planted, cleared algae, placed baby corals and protected the nursery. Now choose a real one on the map and look after it for 30 years.</p>
+      <button id="tutGo" class="primary" type="button">Back to the map</button>
     </dialog>`);
   $('coachNext').onclick = () => tutDone();
-  $('coachSkip').onclick = () => tutEnd();
+  $('coachSkip').onclick = () => tutEnd(true);
   $('tutGo').onclick = () => { $('tutEnd').close(); $('game').hidden = true; document.body.classList.remove('playing'); $('start').hidden = false; };
 
   // the first game is the practice: a fixed seed in the mildest world
   const go = $('go').onclick;
   $('go').onclick = () => {
-    const practice = played.get() === 0 && !$('dbgWorld').value;
+    const practice = chosen === PRACTICE;
     if (practice) $('dbgSeed').value = String(TUT_SEED);
     go();
     if (practice) { $('dbgSeed').value = ''; tutStart(); }

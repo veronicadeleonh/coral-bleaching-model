@@ -7,7 +7,9 @@ const URL = process.env.URL || 'http://localhost:8080/';
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(URL); await page.evaluate(() => localStorage.clear()); await page.reload();
   await page.waitForFunction(() => typeof ATL !== 'undefined' && ATL.complete);
-  await page.click('#iskip'); await page.click('#go');
+  await page.click('#play');                                    // the cover, then the map with the practice picked
+  if (process.env.SHOTS) await page.screenshot({ path: 'tests/map_first.png' });
+  await page.click('#go');
   await page.evaluate(() => { $('dbgFast').checked = true; });
   const clickPlot = async (i) => { const [x, y] = await page.evaluate((i) => { const [X, Y] = plotXY(i), b = $('seabed').getBoundingClientRect(); return [b.left + X / 1200 * b.width, b.top + (Y - 6) / 660 * b.height]; }, i); await page.mouse.click(x, y); };
   const step = async (n) => { await page.waitForFunction((n) => tut.step && tut.i === n, n, { timeout: 60000 }); if (process.env.SHOTS) await page.screenshot({ path: `tests/tut_${n}.png` }); };
@@ -31,7 +33,7 @@ const URL = process.env.URL || 'http://localhost:8080/';
   const done = await page.evaluate(() => ({ year: reef.y, played: played.get(), acts: actions.map((a) => a.t).join(',') }));
   if (process.env.SHOTS) await page.screenshot({ path: 'tests/tut_end.png' });
   await page.click('#tutGo');                                   // on to the world map: pick the third reef and dive in
-  await page.waitForSelector('#world:not([hidden])');
+  await page.waitForSelector('#mapView:not([hidden])');
   for (const id of ['jamaica', 'great-barrier-reef']) await page.check(`#wpins [value="${id}"]`, { force: true });
   if (process.env.SHOTS) await page.screenshot({ path: 'tests/world.png' });
   await page.click('#go');

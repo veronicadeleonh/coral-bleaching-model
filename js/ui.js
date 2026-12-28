@@ -33,10 +33,9 @@ function clearCaptions() { $('feed').innerHTML = ''; }
 function say(text, cls = '', now = false, quiet = false) { if (cls !== 'sum' && !quiet) feed(text, cls); const p = document.createElement('p'); p.textContent = text; if (cls) p.className = cls; (block || logEl).appendChild(p); }
 
 // the first game is a practice run in the gentlest world; from the second on, the world is a mystery
-const played = { get() { try { return +localStorage.getItem('rk-played') || 0; } catch { return 0; } }, add() { try { localStorage.setItem('rk-played', String(this.get() + 1)); } catch {} }, reset() { try { localStorage.removeItem('rk-played'); } catch {} } };
-function firstNote() { $('firstNote').textContent = played.get() === 0 ? 'Your first game is a practice run, in the mildest climate. From the second game on, the world is a mystery.' : ''; $('firstNote').hidden = played.get() !== 0; }
-firstNote();
-$('dbgForget').onclick = () => { played.reset(); firstNote(); };
+const played = { get() { try { return +localStorage.getItem('rk-played') || 0; } catch { return 0; } }, add() { try { localStorage.setItem('rk-played', String(this.get() + 1)); } catch {} }, reset() { try { localStorage.removeItem('rk-played'); localStorage.removeItem('rk-practice'); } catch {} } };
+const practised = { get() { try { return localStorage.getItem('rk-practice') === '1'; } catch { return !!this.v; } }, set() { this.v = true; try { localStorage.setItem('rk-practice', '1'); } catch {} } };
+$('dbgForget').onclick = () => played.reset();
 let wasPaused = false;
 for (const [btn, dlg] of [['openGuide', 'guideDlg'], ['openDiary', 'diaryDlg'], ['hudGuide', 'guideDlg'], ['hudDiary', 'diaryDlg']]) {
   $(btn).onclick = () => { wasPaused = clock.paused || clock.wait; if (!wasPaused && reef && clock.phase !== 'over') $('pause').click(); $(dlg).showModal(); };
@@ -46,10 +45,10 @@ for (const b of document.querySelectorAll('[data-close]')) b.onclick = () => b.c
 $('go').onclick = () => {
   document.body.classList.add('playing'); $('openDiary').hidden = false;
   const forced = $('dbgWorld').value, seedIn = parseInt($('dbgSeed').value, 10);
-  const world = forced || (played.get() === 0 ? '1.5' : ['1.5', '2.0', '2.7'][Math.floor(Math.random() * 3)]);
+  const world = forced || (chosen === PRACTICE ? '1.5' : ['1.5', '2.0', '2.7'][Math.floor(Math.random() * 3)]);
   const seed = Number.isFinite(seedIn) ? seedIn : Math.floor(Math.random() * 1e6);
   const lv = chosenLevel();
-  const name = lv.name || $('colony').value.trim() || 'Marea';
+  const name = lv.name || $('colony').value;
   $('thFill').style.height = '0'; $('thVal').textContent = '—'; $('thTxt').textContent = 'no summer yet'; $('thermo').classList.remove('hot');
   fx.storm = null; fx.parts = []; $('seabed').style.transform = '';
   reef = new Reef(seed, world, name, lv); dressPlace(lv); actions = []; selected = { t: 'plot', c: 1, r: 1 }; logEl.innerHTML = ''; clearCaptions(); lastTip = '';

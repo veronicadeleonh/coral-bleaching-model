@@ -133,7 +133,7 @@ details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 .pcol button { width: 100%; font-size: 12px; padding: 5px 6px; }
 .cmd button .hint, .hud-r button .hint { display: block; font-size: 10px; font-weight: 400; margin-top: 1px; }
 #end { display: grid; gap: 12px; } #end:not([open]) { display: none; }
-#end p.good { color: var(--good); } #end p.bad { color: #FFB49A; } #firstNote { color: var(--sun); }
+#end p.good { color: var(--good); } #end p.bad { color: #FFB49A; }
 @keyframes alertPulse { 50% { box-shadow: 0 0 0 4px rgba(232,69,42,.55); border-color: #FF6A4A; } }
 button.alert:not(:disabled) { animation: alertPulse 1.1s ease-in-out infinite; border-color: var(--bad); }
 .lw { position: absolute; left: 71.7%; top: 24%; transform: translateX(-50%); z-index: 3; display: grid; justify-items: center; gap: 3px; }

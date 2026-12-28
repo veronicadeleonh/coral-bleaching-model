@@ -1,93 +1,55 @@
-// ───────── intro: five beats, each with a small pixel scene ─────────
-(function intro() {
+// ───────── the way in: the cover, then the world map ─────────
+// Every visit opens on the cover. After a game or the practice, the player lands back on the map.
+(function wayIn() {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SEAS = [['WINTER', 'A', 'clear algae'], ['SPRING', 'moon', 'baby corals'], ['SUMMER', 'heat', 'hold on'], ['AUTUMN', 'P', 'plant']];
-  const beats = () => {
-    const first = played.get() === 0;
-    return [
-      { k: 'grow', h: 'Look after a reef for 30 years.', s: 'Everything that grows on your plots counts.' },
-      { k: 'dives', h: 'Each year you get 5 dives.', s: 'Time runs on its own. You can’t do everything: <b>choose where to help</b>.' },
-      { k: 'seasons', h: 'Every season asks for something else.', s: 'Hints on the buttons tell you when an action pays off.' },
-      { k: 'heat', h: 'Summers are getting hotter.', s: 'How hot depends on a world you’ll only <b>discover at the end</b>.' },
-      first ? { k: 'go', h: 'First, a short practice.', s: 'Three years, step by step, in the mildest climate.' }
-            : { k: 'map', h: 'Choose your reef', s: 'Three real places. The climate stays a mystery <b>until the end</b>.' },
-    ];
-  };
-  let B = beats(), i = 0, t0 = 0, typed = 0, raf = 0, previewed = false;
-  const cv = $('ican'), x = cv.getContext('2d');
-  $('iseasons').innerHTML = SEAS.map(([n, ic, w]) => `<div>${ic.length === 1 ? ICON[ic] : pxIcon(ic, 24)}<b>${n}</b><span>${w}</span></div>`).join('');
-  for (const s of $('iseasons').querySelectorAll('svg')) { s.setAttribute('width', 40); s.setAttribute('height', 40); }
-  // tiny drawing helpers on the 160×100 stage
-  const tile = (cx, cy, hw = 54) => { pxColumn(x, cx, cy, hw, 16, '#7a6a50', '#5c4f3c', '#2a2418'); pxDiamond(x, cx, cy, hw, '#b09a74', '#cbb994', '#7d6c50'); };
-  const map = (rows, ox, oy, s = 2) => rows.forEach((row, yy) => [...row].forEach((ch, xx) => { if (ch !== '.') { x.fillStyle = PXPAL[ch]; x.fillRect(ox + xx * s, oy + yy * s, s, s); } }));
-  const fish = (t, y, c, sp = 0.025, off = 0) => { const fx = ((t * sp + off) % 200) - 20; x.fillStyle = '#06142e'; x.fillRect(fx - 1, y - 1, 8, 4); x.fillStyle = c; x.fillRect(fx, y, 5, 2); x.fillRect(fx + 5, y - 1, 1, 4); };
-  const water = (tint = 0) => { const g = x.createLinearGradient(0, 0, 0, 100); g.addColorStop(0, mixHex('#1f5fb8', '#c8452e', tint)); g.addColorStop(1, mixHex('#0b2a5c', '#5a1a20', tint)); x.fillStyle = g; x.fillRect(0, 0, 160, 100);
-    x.fillStyle = 'rgba(191,244,255,.07)'; for (let k = 0; k < 4; k++) { x.beginPath(); x.moveTo(20 + k * 45, 0); x.lineTo(32 + k * 45, 0); x.lineTo(k * 45 - 10, 100); x.lineTo(k * 45 - 22, 100); x.fill(); } };
-  const SCENES = {
-    grow(t) {
-      water(); fish(t, 22, '#FFB067'); fish(t, 34, '#73E9FB', 0.018, 90);
-      tile(80, 64); const st = Math.min(2, Math.floor((still ? 9e9 : t) / 1100) % 4);
-      spr(x, `brain_${st}_1`, 60, 62); spr(x, `branch_${st}_0`, 82, 56); spr(x, `finger_${st}_2`, 101, 66); spr(x, `table_${Math.max(0, st - 1)}_0`, 78, 74);
-    },
-    dives(t) {
-      water(); tile(80, 70, 46); spr(x, 'branch_0_0', 70, 70); spr(x, 'brain_0_1', 92, 74);
-      const bob = still ? 0 : Math.round(Math.sin(t / 380) * 2), dy = still ? 0 : Math.min(18, (t % 4000) / 90);
-      map(PXI.diver, 68, 8 + dy + bob, 2);
-      if (!still && Math.floor(t / 300) % 3 === 0) { x.fillStyle = 'rgba(220,240,255,.7)'; x.fillRect(86, 4 + dy, 2, 2); }
-      const n = still ? 5 : Math.min(5, Math.floor((t % 4000) / 550));
-      for (let k = 0; k < 5; k++) { x.fillStyle = '#020A1A'; x.fillRect(46 + k * 14, 88, 12, 9); x.fillStyle = k < n ? '#73E9FB' : '#163E74'; x.fillRect(48 + k * 14, 90, 8, 5); }
-    },
-    heat(t) {
-      const lv = still ? 9 : Math.min(12, Math.floor((t % 5200) / 300)), tint = Math.max(0, lv - 5) / 14;
-      water(tint); tile(96, 66, 46);
-      spr(x, `branch_2_0${lv >= 8 ? '_b' : ''}`, 86, 62); spr(x, `brain_2_1${lv >= 11 ? '_b' : ''}`, 108, 70);
-      x.fillStyle = '#020A1A'; x.fillRect(22, 12, 16, 80); x.fillStyle = '#071631'; x.fillRect(25, 15, 10, 74);
-      for (let k = 0; k < 12; k++) { if (k < lv) { x.fillStyle = k < 5 ? '#73E9FB' : k < 8 ? '#FFB067' : '#FF7A59'; x.fillRect(26, 83 - k * 6, 8, 5); } }
-      x.fillStyle = 'rgba(242,246,232,.5)'; x.fillRect(38, 83 - 7 * 6 + 2, 6, 1);
-      if (lv >= 8 && !still && Math.floor(t / 250) % 2) map(PXI.warn, 120, 14, 2);
-    },
-    go(t) {
-      water(); fish(t, 20, '#FFB067'); fish(t, 30, '#73E9FB', 0.02, 70); fish(t, 26, '#FFB067', 0.016, 140);
-      tile(80, 62, 60);
-      [['brain_2_0', 56, 60], ['branch_2_1', 80, 52], ['finger_2_0', 104, 62], ['table_1_1', 70, 72], ['cauli_1_0', 94, 76], ['branch_1_2', 80, 82]].forEach(([k, a, b]) => spr(x, k, a, b));
-    },
-  };
-  function show(n) {
-    i = clip(n, 0, B.length - 1); t0 = performance.now(); typed = still ? 1e9 : 0;
-    const b = B[i];
-    $('idots').innerHTML = B.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'done' : ''}"></i>`).join('');
-    $('iseasons').hidden = b.k !== 'seasons'; cv.hidden = b.k === 'seasons';
-    $('isub').classList.remove('on'); $('isub').innerHTML = b.s;
-    const last = i === B.length - 1, map = b.k === 'map';
-    $('world').hidden = !map; $('istage').hidden = map; $('start').classList.toggle('picking', map); if (map) { openWorld(); typed = 1e9; }
-    $('inext').hidden = last; $('go').hidden = !last; $('iskip').hidden = last; $('iback').hidden = i === 0;
-    $('ihead').setAttribute('aria-label', b.h);
-    if (last) setTimeout(() => (map ? $('wpins').querySelector(':checked') : $('go')).focus({ preventScroll: true }), 50);
+  const cv = $('cvScene'), x = cv.getContext('2d'), L = BASE_LOOK;
+  let W = 0, H = 0, bg = null, reefRow = [], raf = 0, last = 0;
+
+  // one long reef: alive on the left, bleached on the right. It is the whole game in a picture
+  const KINDS = ['branch', 'brain', 'table', 'cauli', 'finger', 'branch', 'cauli', 'brain'], VARS = { branch: 3, brain: 3, finger: 3, table: 2, cauli: 2 };
+  const floorY = (px) => H * 0.8 + Math.sin(px / 61) * 5 + Math.sin(px / 23 + 1) * 2;
+  const health = (px) => 1 - clip((px / W - 0.5) / 0.38, 0, 1);      // 1 alive, 0 bleached
+  function build() {
+    const s = Math.max(2, Math.round(Math.max(innerWidth / 480, innerHeight / 300)));      // whole pixels only
+    W = Math.ceil(innerWidth / s); H = Math.ceil(innerHeight / s); cv.width = W; cv.height = H; cv.style.width = `${W * s}px`; cv.style.height = `${H * s}px`;
+    bg = document.createElement('canvas'); bg.width = W; bg.height = H; const g = bg.getContext('2d');
+    // water in dithered bands, a little warmer and paler over the bleached side
+    const cols = ['#2C6FD6', '#2562C2', '#1E54AC', '#184797', '#133A80', '#0F2F6A'];
+    for (let y = 0; y < H; y++) for (let c = 0; c < W; c += 1) { const v = (y / H) * (cols.length - 1), k = Math.floor(v), up = v - k > [0.2, 0.7, 0.45, 0.95][((y & 1) << 1) | (c & 1)]; g.fillStyle = cols[Math.min(cols.length - 1, k + (up ? 1 : 0))]; g.fillRect(c, y, 1, 1); }
+    g.fillStyle = 'rgba(191,244,255,.07)'; for (let k = 0; k < 6; k++) { const a = W * (0.02 + k * 0.19), w = 14 + (k % 3) * 12; g.beginPath(); g.moveTo(a, 0); g.lineTo(a + w, 0); g.lineTo(a + w - H * 0.35, H); g.lineTo(a - H * 0.35, H); g.fill(); }
+    // two far ridges
+    for (const [base, amp, col, sd] of [[0.62, 15, '#174488', 3], [0.71, 12, '#12376F', 9]]) for (let c = 0; c < W; c++) { const y = Math.round(H * base + Math.sin(c / 37 + sd) * amp * 0.6 + Math.sin(c / 13 + sd) * 3 + Math.floor(rnd(sd, 1, c >> 2) * 4)); g.fillStyle = col; g.fillRect(c, y, 1, H - y); }
+    // the sand
+    for (let c = 0; c < W; c++) { const y = Math.round(floorY(c)) - 3; g.fillStyle = '#8d7a5f'; g.fillRect(c, y, 1, H - y); g.fillStyle = '#C2AD84'; g.fillRect(c, y, 1, 2); for (let k = 0; k < 5; k++) if (rnd(4, k, c) > 0.8) { g.fillStyle = k % 2 ? '#A08C6C' : '#75644D'; g.fillRect(c, y + 4 + Math.floor(rnd(5, k, c) * (H - y)), 2, 1); } }
+    reefRow = [];
+    for (let row = 0; row < 3; row++) for (let c = -6 + row * 9; c < W + 16; c += 21 + Math.floor(rnd(1, row, c + 50) * 9)) {
+      const k = KINDS[Math.floor(rnd(2, row, c + 50) * KINDS.length)], dead = rnd(6, row, c + 50) > health(c) * 1.1 - 0.05;
+      if (dead && rnd(7, row, c + 50) > 0.8) continue;      // gaps open where coral has died
+      reefRow.push([`${k}_${dead && rnd(8, row, c) > 0.6 ? 1 : 2}_${Math.floor(rnd(3, row, c + 50) * VARS[k])}${dead ? '_b' : ''}`, c, Math.round(floorY(c)) + 2 + row * 13]);
+    }
+    for (const [key, cx, cy] of reefRow) spr(g, key, cx, cy);
   }
-  function next() { const b = B[i]; if (typed < b.h.length) { typed = 1e9; return; } show(i + 1); }
+  const FISHES = Array.from({ length: 16 }, (_, i) => ({ k: ['small', 'small', 'tang', 'clown'][i % 4], c: ['#FFB067', '#73E9FB', '#4C7BFF', '#FF8A3C'][i % 4], off: rnd(11, 1, i), y: 0.5 + rnd(11, 2, i) * 0.26, sp: 0.004 + rnd(11, 3, i) * 0.006 }));
+  function draw(t) {
+    x.drawImage(bg, 0, 0);
+    // life stays on the living side: fish cross it and leave on the left
+    const span = W * 0.62;
+    for (const f of FISHES) { const px = span - ((f.off * span + t * f.sp) % (span + 20)); FISH[f.k](x, Math.round(px), Math.round(H * f.y + Math.sin(t / 900 + f.off * 9) * 2), f.c); }
+    const tu = placeSprite('turtle'); x.drawImage(tu, Math.round(((t * 0.005 + W * 0.55) % (W * 0.85)) - 34), Math.round(H * 0.46 + Math.sin(t / 1400) * 3));
+    x.fillStyle = 'rgba(220,240,255,.45)'; for (let k = 0; k < 9; k++) { const p = (rnd(12, k) + t / (9000 + k * 700)) % 1, s = k % 3 ? 1 : 2; x.fillRect(Math.round(W * rnd(13, k) * 0.6 + Math.sin(p * 12) * 2), Math.round(H * 0.8 * (1 - p)), s, s); }
+  }
   function frame(now) {
-    if ($('start').hidden) { raf = 0; return; }
-    const t = now - t0, b = B[i];
-    if (typed < b.h.length) typed = Math.floor(t / 38);
-    const shown = b.h.slice(0, typed), done = typed >= b.h.length;
-    if ($('ihead').dataset.t !== shown + done) { $('ihead').dataset.t = shown + done; $('ihead').textContent = shown; if (!done) $('ihead').insertAdjacentHTML('beforeend', '<span class="cur"></span>'); }
-    if (done && !$('isub').classList.contains('on')) $('isub').classList.add('on');
-    if (b.k === 'seasons') { const on = still ? -1 : Math.floor(t / 1100) % 4; $('iseasons').querySelectorAll('div').forEach((d, k) => d.classList.toggle('on', still || k === on)); }
-    else if (b.k === 'map') { if (ATL.complete && !previewed) { previewed = true; drawPreview(chosen); } }
-    else if (ATL.complete) { x.clearRect(0, 0, 160, 100); SCENES[b.k](t); }
+    if ($('cover').hidden || $('start').hidden) { raf = 0; return; }
+    if (ATL.complete && ATL.naturalWidth) { if (!bg) build(); if (now - last > 40) { last = now; draw(still ? 0 : now); } if (still) { raf = 0; return; } }
     raf = requestAnimationFrame(frame);
   }
-  function open() {
-    B = beats(); $('colony').value = 'Practice Reef';
-    show(played.get() === 0 ? 0 : B.length - 1);
-    if (!raf) raf = requestAnimationFrame(frame);
-  }
-  $('inext').onclick = next; $('iback').onclick = () => show(i - 1); $('iskip').onclick = () => show(B.length - 1);
-  document.addEventListener('keydown', (e) => {
-    if ($('start').hidden || e.target.tagName === 'INPUT') return;
-    if (e.key === 'ArrowRight' || (e.key === 'Enter' && e.target === document.body)) { e.preventDefault(); if (i < B.length - 1) next(); }
-    if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); show(i - 1); }
-  });
-  new MutationObserver(() => { if (!$('start').hidden) open(); }).observe($('start'), { attributes: true, attributeFilter: ['hidden'] });
-  open();
+  const run = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener('resize', () => { bg = null; run(); });
+
+  function showCover() { $('cover').hidden = false; $('mapView').hidden = true; $('start').classList.remove('picking'); run(); }
+  function showMap() { $('cover').hidden = true; $('mapView').hidden = false; $('start').classList.add('picking'); openWorld(); $('world').querySelector(':checked').focus({ preventScroll: true }); }
+  $('play').onclick = showMap; $('iback').onclick = () => { showCover(); $('play').focus({ preventScroll: true }); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === document.body && !$('start').hidden && !$('cover').hidden) { e.preventDefault(); showMap(); } });
+  new MutationObserver(() => { if (!$('start').hidden) showMap(); }).observe($('start'), { attributes: true, attributeFilter: ['hidden'] });
+  showCover();
 })();

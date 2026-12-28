@@ -56,7 +56,7 @@ function endChartSVG(r, passive) {
   s += `<text x="${X0 + YEARS * CW + 10}" y="${y(cov.at(-1)) + 5}" font-family="Jersey 20" font-size="18" fill="#73E9FB">YOU</text><text x="${X0 + YEARS * CW + 10}" y="${y(pas.at(-1)) + 2 + (Math.abs(y(pas.at(-1)) - y(cov.at(-1))) < 22 ? 20 : 0)}" font-family="Jersey 20" font-size="15" fill="#C9D6E4">DOING</text><text x="${X0 + YEARS * CW + 10}" y="${y(pas.at(-1)) + 16 + (Math.abs(y(pas.at(-1)) - y(cov.at(-1))) < 22 ? 20 : 0)}" font-family="Jersey 20" font-size="15" fill="#C9D6E4">NOTHING</text>`;
   return `<svg viewBox="0 0 1100 530" shape-rendering="crispEdges" role="img" aria-label="Live coral year by year: yours peaks at ${cov[pk].toFixed(1)} ha in ${2027 + pk} and ends at ${cov.at(-1).toFixed(1)} ha; doing nothing ends at ${pas.at(-1).toFixed(2)} ha">${s}</svg>`;
 }
-function endScreenHTML(r, label, others, passive, practice, youY, noneY) {
+function endScreenHTML(r, label, others, passive, youY, noneY) {
   const fin = r.cover(), none = passive.cover(), verdictCol = label[1] === 'good' ? '#7FD3A0' : label[1] === 'bad' ? '#FF7A59' : '#FFB067';
   const k3 = noneY && !youY ? [String(noneY), '#FF7A59', 'the year it collapses without you']
     : noneY && youY && youY > noneY ? [`+${youY - noneY} years`, '#7FD3A0', `of living reef you added (it fell in ${youY})`]
@@ -67,7 +67,7 @@ function endScreenHTML(r, label, others, passive, practice, youY, noneY) {
   const world = ([w, x]) => { const v = x.cover(), col = v >= 0.25 ? '#7FD3A0' : v >= 0.08 ? '#FFB067' : '#FF7A59', mine = w === r.world;
     return `<div class="ew${mine ? ' mine' : ''}"><canvas data-world="${w}" width="100" height="90" aria-hidden="true"></canvas><div><b>+${w} °C${mine ? '<i>your world</i>' : ''}</b><span style="color:${col}">${ha(v)} · ${v >= 0.25 ? 'thrives' : v >= 0.08 ? 'survives' : 'collapses'}</span><u><i style="width:${Math.round(v / best * 100)}%;background:${col}"></i></u></div></div>`; };
   return `<div class="eg">
-    <header class="eh"><div><small>2056 · game over${practice ? ' · practice game' : ''}</small><h1 style="color:${verdictCol === '#7FD3A0' ? '#F2F6E8' : verdictCol}">${label[0]}</h1><p>A +${r.world} °C world · 30 years · ${r.n} plots</p></div>${pxIcon('reef', 88)}</header>
+    <header class="eh"><div><small>2056 · game over</small><h1 style="color:${verdictCol === '#7FD3A0' ? '#F2F6E8' : verdictCol}">${label[0]}</h1><p>A +${r.world} °C world · 30 years · ${r.n} plots</p></div>${pxIcon('reef', 88)}</header>
     <div class="ekpi">${kpi(ha(fin), '#73E9FB', 'live coral in 2056, with you')}${kpi(ha(none), '#C9D6E4', 'if you had done nothing')}${kpi(...k3)}</div>
     <section class="ec"><small>Live coral, year by year</small>${endChartSVG(r, passive)}</section>
     <section class="eo"><small>Your choices in other worlds</small>${others.map(world).join('')}</section>

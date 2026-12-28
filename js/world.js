@@ -1,9 +1,11 @@
-// ───────── the world map: choose a real reef before diving in ─────────
+// ───────── the world map: the base of the game. The practice reef and the real ones ─────────
 // The land mask is in js/world-land.js; rules in js/levels.js; looks in js/places.js.
-let chosen = LEVELS[new URLSearchParams(location.search).get('reef')] ? new URLSearchParams(location.search).get('reef') : Object.keys(LEVELS)[0];
-const chosenLevel = () => (played.get() > 0 ? LEVELS[chosen] : BASE_LEVEL);      // the first game is always the practice
+const PRACTICE = 'practice';      // a made-up reef: a tile beside the map, never a pin on it
+let chosen = LEVELS[new URLSearchParams(location.search).get('reef')] ? new URLSearchParams(location.search).get('reef') : played.get() === 0 ? PRACTICE : Object.keys(LEVELS)[0];
+const chosenLevel = () => LEVELS[chosen] || BASE_LEVEL, chosenLook = (id) => LOOKS[id] || BASE_LOOK;
 const WORLD = { w: 360, h: LAND.length, north: 75 };      // one degree a cell
 const REEF_CARD = {
+  practice: { mood: 'Guided', hard: 0, line: 'Three easy years to learn how to look after a reef, step by step.' },
   'red-sea': { mood: 'Gentle', hard: 1, line: 'The hottest water of the three, and the corals most used to it.' },
   'jamaica': { mood: 'Tricky', hard: 2, line: 'Little coral left and algae everywhere. Clear first, plant later.' },
   'great-barrier-reef': { mood: 'Harsh', hard: 3, line: 'Plenty of coral to lose: frequent heat, cyclones and hungry starfish.' },
@@ -25,7 +27,7 @@ function drawWorld() {
   }
 }
 function drawPreview(id) {
-  const L = LOOKS[id], x = $('wprev').getContext('2d'), g = x.createLinearGradient(0, 0, 0, 100);
+  const L = chosenLook(id), x = $('wprev').getContext('2d'), g = x.createLinearGradient(0, 0, 0, 100);
   L.water.forEach((c, i) => g.addColorStop(i / 2, c)); x.fillStyle = g; x.fillRect(0, 0, 160, 100);
   const [a, b, c] = L.branch;
   pxColumn(x, 80, 60, 58, 11, mixHex(L.sand[0], '#06142e', 0.35), mixHex(L.sand[0], '#06142e', 0.55), mixHex(L.sand[0], '#020a1a', 0.7));
@@ -35,15 +37,31 @@ function drawPreview(id) {
   for (let i = 0; i < 5; i++) FISH[L.fish[0]](x, 14 + i * 30, 12 + ((i * 11) % 19), L.fish[1][i % L.fish[1].length]);
 }
 function pickReef(id) {
-  chosen = id; const l = LEVELS[id], c = REEF_CARD[id], f = l.facts;
-  paintPlace(LOOKS[id]); drawPreview(id);
-  $('wname').textContent = l.name; $('wmood').textContent = c.mood; $('wmood').className = `hard${c.hard}`; $('wmood').title = `Difficulty ${c.hard} of 3`; $('wwhere').textContent = LOOKS[id].where; $('wline').textContent = c.line;
-  $('wstats').innerHTML = threats(l).map(([ic, t, n]) => `<li aria-label="${t}: ${n} of 3">${ic.length === 1 ? ICON[ic] : pxIcon(ic, 24)}<span>${t}</span><i class="pips">${[1, 2, 3].map((k) => `<b class="${k <= n ? 'on' : ''}"></b>`).join('')}</i></li>`).join('');
-  $('wsrc').textContent = `Heat, coral and algae from ${f.surveys} Reef Check surveys, ${f.years[0]}–${f.years[1]}`;
+  chosen = id; const l = LEVELS[id], c = REEF_CARD[id], look = chosenLook(id);
+  paintPlace(look); drawPreview(id);
+  $('wname').textContent = l ? l.name : 'Practice Reef'; $('wmood').textContent = c.mood; $('wmood').className = `hard${c.hard}`; $('wmood').title = l ? `Difficulty ${c.hard} of 3` : '';
+  $('wwhere').textContent = l ? look.where : 'A made-up reef in mild water'; $('wline').textContent = c.line;
+  $('wstats').innerHTML = l ? threats(l).map(([ic, t, n]) => `<li aria-label="${t}: ${n} of 3">${ic.length === 1 ? ICON[ic] : pxIcon(ic, 24)}<span>${t}</span><i class="pips">${[1, 2, 3].map((k) => `<b class="${k <= n ? 'on' : ''}"></b>`).join('')}</i></li>`).join('')
+    : [['P', 'Plant coral'], ['A', 'Clear algae'], ['larva', 'Raise baby corals'], ['heat', 'Get ready for the heat']].map(([ic, t]) => `<li>${ic.length === 1 ? ICON[ic] : pxIcon(ic, 24)}<span>${t}</span></li>`).join('');
+  $('wsrc').textContent = l ? `Heat, coral and algae from ${l.facts.surveys} Reef Check surveys, ${l.facts.years[0]}–${l.facts.years[1]}` : ''; $('wsrc').hidden = !l;
+  $('go').textContent = l ? 'Dive in · 2027' : 'Start practice';
 }
-function openWorld() { drawWorld(); pickReef(chosen); $('wpins').querySelector(`[value="${chosen}"]`).checked = true; }
-$('wpins').innerHTML = Object.entries(LEVELS).map(([id, l]) => {
-  const px = ((l.facts.lon + 180) / 360) * 100, py = ((WORLD.north - l.facts.lat) / WORLD.h) * 100;
-  return `<label class="wpin${px > 80 ? ' left' : ''}" style="left:${px.toFixed(1)}%;top:${py.toFixed(1)}%;--place:${LOOKS[id].accent}"><input type="radio" name="reef" value="${id}"><svg viewBox="0 0 8 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#020A1A" d="M1 0h6v1h1v5H7v1H6v2H5v1H3V9H2V7H1V6H0V1h1z"/><path fill="var(--place)" d="M2 1h4v1h1v3H6v1H5v2H3V6H2V5H1V2h1z"/><path fill="#020A1A" d="M3 3h2v1H3z"/></svg><span>${l.name}</span></label>`;
-}).join('');
-$('wpins').onchange = (e) => pickReef(e.target.value);
+// the practice tile: a tiny reef of its own, on calm water
+function drawPractice() {
+  const x = $('wpracCv').getContext('2d'), L = BASE_LOOK; x.fillStyle = L.water[0]; x.fillRect(0, 0, 64, 42); x.fillStyle = '#3B7DE0'; for (const [a, b, w] of [[4, 6, 9], [46, 4, 12], [2, 34, 8], [52, 36, 9]]) x.fillRect(a, b, w, 1);
+  pxColumn(x, 32, 25, 26, 7, '#7a6a50', '#5c4f3c', '#2a2418'); pxDiamond(x, 32, 25, 26, '#b09a74', '#cbb994', '#7d6c50');
+  for (const [k, a, b] of [['branch_1_0', 24, 25], ['brain_1_1', 40, 25], ['finger_1_0', 32, 32]]) spr(x, k, a, b);
+}
+function drawPins() {
+  const pin = (id, name, lat, lon) => {
+    const px = ((lon + 180) / 360) * 100, py = ((WORLD.north - lat) / WORLD.h) * 100;
+    return `<label class="wpin${px > 80 ? ' left' : ''}" style="left:${px.toFixed(1)}%;top:${py.toFixed(1)}%;--place:${chosenLook(id).accent}"><input type="radio" name="reef" value="${id}"><svg viewBox="0 0 8 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#020A1A" d="M1 0h6v1h1v5H7v1H6v2H5v1H3V9H2V7H1V6H0V1h1z"/><path fill="var(--place)" d="M2 1h4v1h1v3H6v1H5v2H3V6H2V5H1V2h1z"/><path fill="#020A1A" d="M3 3h2v1H3z"/></svg><span>${name}</span></label>`;
+  };
+  $('wprac').querySelector('span').textContent = `Practice Reef${practised.get() ? ' ✓' : ''}`; $('wprac').querySelector('em').hidden = played.get() !== 0;
+  $('wpins').innerHTML = Object.entries(LEVELS).map(([id, l]) => pin(id, l.name, l.facts.lat, l.facts.lon)).join('');
+}
+function openWorld() {
+  drawWorld(); drawPins(); drawPractice(); pickReef(chosen); $('world').querySelector(`[value="${chosen}"]`).checked = true;
+  $('isub').textContent = played.get() === 0 ? 'New here? Start with the practice reef.' : 'Three real places. The climate stays a mystery until the end.';
+}
+$('world').onchange = (e) => pickReef(e.target.value);

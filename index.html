@@ -18,16 +18,21 @@
     <span class="btns" id="topBtns"><button id="openGuide" type="button">Guide</button><button id="openDiary" type="button" hidden>Diary &amp; chart</button></span>
   </header>
 
-  <!-- start: a short story in five beats, one at a time -->
-  <section id="start" aria-label="Introduction">
-    <div class="ibub" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="intro">
-      <div class="idots" id="idots" aria-hidden="true"></div>
-      <div class="istage" id="istage">
-        <canvas id="ican" width="160" height="100" aria-hidden="true"></canvas>
-        <div class="iseasons" id="iseasons" hidden></div>
+  <!-- the way in: cover, then the world map -->
+  <section id="start" aria-label="Start">
+    <div class="cover" id="cover">
+      <canvas id="cvScene" aria-hidden="true"></canvas>
+      <div class="cvtxt">
+        <h2 class="cvname">Reef Keeper</h2>
+        <p>Keep a coral reef alive for 30&nbsp;years.</p>
+        <button id="play" class="primary" type="button">Play</button>
       </div>
-      <div class="world" id="world" hidden>
+    </div>
+    <div class="intro" id="mapView" hidden>
+      <h2 class="ihead">Choose your reef</h2>
+      <p class="isub" id="isub"></p>
+      <div class="world" id="world">
+        <label class="wprac" id="wprac"><input type="radio" name="reef" value="practice"><canvas id="wpracCv" width="64" height="42" aria-hidden="true"></canvas><span>Practice Reef</span><em hidden>Start here</em></label>
         <fieldset class="wm"><legend class="sr">Choose a reef on the map</legend>
           <canvas id="wmap" aria-hidden="true"></canvas>
           <div id="wpins"></div>
@@ -39,15 +44,10 @@
           <p id="wsrc" class="wsrc"></p>
         </div>
       </div>
-      <h2 class="ihead" id="ihead" aria-live="polite"></h2>
-      <p class="isub" id="isub"></p>
-      <p id="firstNote" hidden></p>
       <input id="colony" type="hidden" value="Practice Reef">
       <div class="inav">
-        <button id="iskip" type="button" class="ilink">Skip intro</button>
-        <button id="iback" type="button" class="ilink" hidden>Back</button>
-        <button id="inext" type="button">Next ▸</button>
-        <button id="go" class="primary" type="button" hidden>Dive in · 2027</button>
+        <button id="iback" type="button" class="ilink">Back</button>
+        <button id="go" class="primary" type="button">Dive in · 2027</button>
       </div>
     </div>
   </section>

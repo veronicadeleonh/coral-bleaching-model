@@ -10,7 +10,7 @@ const URL = process.env.URL || 'http://localhost:8080/';
   await page.goto(URL);
   await page.evaluate(() => { localStorage.setItem('rk-played', '1'); localStorage.setItem('rk-auto', '1'); }); await page.reload();   // past the practice, seasons on auto-continue
   await page.waitForFunction(() => typeof ATL !== "undefined" && ATL.complete && ATL.naturalWidth > 0);
-  if (await page.isVisible('#iskip')) await page.click('#iskip');
+  await page.click('#play');
   await page.click('#go');
   await page.waitForFunction(() => reef && reef.y === 0);
   await page.evaluate(() => { $('dbgFast').checked = true; });
