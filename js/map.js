@@ -193,7 +193,7 @@ function drawStorm(x, dt) {
   else $('seabed').style.transform = '';
   if (!S.hit && t > 1500) {
     S.hit = true; delete reef.view; render();
-    const col = getComputedStyle(document.documentElement).getPropertyValue('--cB').trim();
+    const col = getComputedStyle(document.documentElement).getPropertyValue('--coral-branching').trim();
     for (let i = 0; i < 34; i++) fx.parts.push({ deb: true, x: S.x + (Math.random() - 0.5) * 80, y: S.y + (Math.random() - 0.5) * 30, vx: (Math.random() - 0.3) * 260, vy: -(120 + Math.random() * 220), rot: Math.random() * 6, vr: (Math.random() - 0.5) * 12, delay: Math.random() * 300, age: 0, life: 1600, c: i % 3 ? col : '#C9C2B4' });
   }
 }
@@ -284,7 +284,7 @@ function drawChart(extra) {
   x.clearRect(0, 0, W, H);
   const top = Math.max(K, ...reef.hist.map((h) => h.cover)), px = (i) => 30 + (i / (YEARS - 1)) * (W - 40), py = (v) => H - 20 - (v / top) * (H - 30);
   x.fillStyle = 'rgba(232,69,42,.18)'; x.fillRect(30, py(0.08), W - 40, py(0) - py(0.08));
-  x.fillStyle = css.getPropertyValue('--muted'); x.font = '18px "Jersey 20", monospace';
+  x.fillStyle = css.getPropertyValue('--text-muted'); x.font = '18px "Jersey 20", monospace';
   x.fillText(ha(top), 0, py(top) + 12); x.fillText('0', 8, py(0));
   for (let i = 0; i < reef.hist.length; i++) {
     const d = feels(reef.hist[i].dhw); x.fillStyle = d >= 8 ? 'rgba(232,69,42,.7)' : d >= 4 ? 'rgba(255,138,76,.6)' : 'rgba(169,200,230,.25)';
@@ -292,7 +292,7 @@ function drawChart(extra) {
   }
   const line = (pts, col, w) => { x.strokeStyle = col; x.lineWidth = w; x.beginPath(); pts.forEach((v, i) => (i ? x.lineTo(px(i), py(v)) : x.moveTo(px(i), py(v)))); x.stroke(); };
   if (extra) for (const [pts, col, dash] of extra) { x.setLineDash(dash || []); line(pts, col, 2); x.setLineDash([]); }
-  line(reef.hist.map((h) => h.cover), css.getPropertyValue('--sun'), 4);
+  line(reef.hist.map((h) => h.cover), css.getPropertyValue('--highlight'), 4);
 }
 
 function finish() {
@@ -315,7 +315,7 @@ function finish() {
   $('end').showModal(); drawEndMinis(others);
   $('endDiary').onclick = () => $('diaryDlg').showModal();
   const css = getComputedStyle(document.documentElement);
-  drawChart([...others.filter(([w]) => w !== r.world).map(([w, x]) => [x.hist.map((h) => h.cover), w === '1.5' ? css.getPropertyValue('--good') : css.getPropertyValue('--bad')]), [passive.hist.map((h) => h.cover), css.getPropertyValue('--muted'), [8, 6]]]);
+  drawChart([...others.filter(([w]) => w !== r.world).map(([w, x]) => [x.hist.map((h) => h.cover), w === '1.5' ? css.getPropertyValue('--good') : css.getPropertyValue('--bad')]), [passive.hist.map((h) => h.cover), css.getPropertyValue('--text-muted'), [8, 6]]]);
   cancelAnimationFrame(clock.raf);
   for (const b of document.querySelectorAll('#plots button, #globalBtns button, #endWinter, #pause, #speed')) b.disabled = true;
   $('again').onclick = () => { for (const b of document.querySelectorAll('#pause, #speed')) b.disabled = false; $('heat').style.opacity = 0; $('end').close(); $('game').hidden = true; $('start').hidden = false; document.body.classList.remove('playing'); };

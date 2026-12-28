@@ -25,20 +25,20 @@ function seasonText(r) {
     if (dives && r.frags > 0) todo.push(['P', 'Plant cuttings: they have time to take root']);
   } else if (clock.phase === 'spring' && !r.spawned) {
     title = 'Spring'; what = 'At the full moon, corals release their babies. They drift down and need clean rock to grow on.';
-    if (dives && r.alert && !r.deep) todo.push(['warn', 'Very hot summer ahead: lower the nursery (↓)']);
+    if (dives && r.alert && !r.deep) todo.push(['warn', 'Hot summer ahead: lower the nursery (↓)']);
     if (dives && algae.length) todo.push(['A', `Clear the algae on ${plotList(algae)}`]);
     if (r.collecting) todo.push(['net', 'Nets are ready for the full moon']);
     else if (r.ap >= 2) todo.push(['net', 'Catch baby corals with your nets']);
   } else if (clock.phase === 'spring') {
     const by = r._L.spawnBy, best = by.indexOf(Math.max(...by));
-    title = 'Full moon'; what = `${r._L.total} baby corals settled on your reef.${by[best] > 0 ? ` Most of them on plot ${best + 1}${r._L.cleaned.includes(best) ? ', because you cleared its algae' : ''}.` : ''}`;
+    title = 'Full moon'; what = `${r._L.total} baby corals settled on your reef.${by[best] > 0 ? ` Most are on plot ${best + 1}${r._L.cleaned.includes(best) ? ', because you cleared its algae' : ''}.` : ''}`;
     if (r.larvae > 0 && dives) todo.push(['larva', `Place the ${r.larvae} you caught on a clean plot`]);
   } else if (clock.phase === 'summer') {
     title = 'Summer'; what = 'The water heats up. If it stays hot for weeks, corals turn white and some die.';
-    if (clock.shown) { const L = r._L, lost = L.heat + L.freshLost; what = `The water reached ${fmtC(toC(L.dhw))}. ${lost > 0.0015 ? `Your reef lost ${ha(lost)} of coral${L.freshLost > 0.002 ? `. What you planted in spring on ${plotList(clock.fresh.map((i) => i + 1))} was too young for the heat` : ''}.` : 'Your corals held on.'}`; }
-    if (dives && r.cots) todo.push(['star', 'Remove the starfish before they eat your coral']);
+    if (clock.shown) { const L = r._L, lost = L.heat + L.freshLost; what = `The water reached ${fmtC(toC(L.dhw))}. ${lost > 0.0015 ? `Your reef lost ${ha(lost)} of coral.${L.freshLost > 0.002 ? ' What you planted in spring was too young for the heat.' : ''}` : 'Your corals held on.'}`; }
+    if (dives && r.cots) todo.push(['star', 'Remove the starfish: they eat coral']);
     if (dives && r.larvae > 0) todo.push(['larva', `Place your ${r.larvae} baby corals before autumn`]);
-    if (!todo.length) todo.push(['heat', (clock.shown ? 'The worst is over. Autumn is next' : 'Nothing to do now. Watch how your reef holds on')]);
+    if (!todo.length) todo.push(['heat', (clock.shown ? 'The worst is over. Autumn is next' : 'Nothing to do now. Watch your reef hold on')]);
   } else {
     title = 'Autumn'; what = 'The water cools down and the nursery has new cuttings, small pieces of coral ready to plant.';
     if (dives && r.frags > 0) todo.push(['P', 'Plant now: it is the best moment of the year']);
@@ -57,7 +57,7 @@ function updateSeasonCard() {
   const s = seasonText(r), html = s.todo.map(([ic, t]) => `<li>${pxIcon(ic, 24)}<span>${t}</span></li>`).join('');
   const key = [s.title, s.what, html, clock.wait].join('|'); if (key === cardKey) return; cardKey = key;
   $('seasonT').textContent = s.title; $('seasonW').textContent = s.what; $('seasonDo').innerHTML = html;
-  const go = $('seasonGo'); go.disabled = !clock.wait; go.hidden = !waits(); go.textContent = clock.wait ? 'Continue ▸' : 'Time is passing…';
+  const go = $('seasonGo'); go.disabled = !clock.wait; go.style.visibility = waits() ? '' : 'hidden'; go.textContent = clock.wait ? 'Continue ▸' : 'Time is passing…';
 }
 $('seasonGo').onclick = () => seasonGo();
 $('seasonAuto').checked = autoRun.get();

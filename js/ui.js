@@ -140,13 +140,13 @@ function popHTML(r) {
   const css = getComputedStyle(document.documentElement), c = (n) => css.getPropertyValue(n).trim();
   // two main actions; Plant opens the three kinds of coral
   if (popLevel === 'plant') return `<button id="popBack" class="back" type="button">◂ Back</button>`
-    + popBtn(`data-a="plant" data-k="B" ${t}`, ICON.B, c('--cB'), 'Branching', 1, ['', 'Grows fast, dies first in heat'])
-    + popBtn(`data-a="plant" data-k="M" ${t}`, ICON.M, c('--cM'), 'Massive', 1, ['', 'Grows slowly, stands the heat'])
-    + (r.tolerant ? popBtn(`data-a="plant" data-k="T" ${t}`, ICON.T, c('--cT'), 'Tolerant', 1, ['', 'Grows fast, stands ~0.5 °C more'])
-      : `<button class="locked" disabled style="--ic:${c('--cT')}"><span class="ico">${ICON.T}</span><span class="lbl">Tolerant</span><span class="dots"></span><span class="why v-no">Unlock it in Projects, from 2030</span></button>`);
+    + popBtn(`data-a="plant" data-k="B" ${t}`, ICON.B, c('--coral-branching'), 'Branching', 1, ['', 'Grows fast, dies first in heat'])
+    + popBtn(`data-a="plant" data-k="M" ${t}`, ICON.M, c('--coral-massive'), 'Massive', 1, ['', 'Grows slowly, stands the heat'])
+    + (r.tolerant ? popBtn(`data-a="plant" data-k="T" ${t}`, ICON.T, c('--coral-tolerant'), 'Tolerant', 1, ['', 'Grows fast, stands ~0.5 °C more'])
+      : `<button class="locked" disabled style="--ic:${c('--coral-tolerant')}"><span class="ico">${ICON.T}</span><span class="lbl">Tolerant</span><span class="dots"></span><span class="why v-no">Unlock it in Projects, from 2030</span></button>`);
   const pv = plantVerdict(r, i);
   return popBtn(`id="popPlant" type="button"${pv[0] === 'no' ? ' disabled' : ''}`, ICON.P, '#FFB067', 'Plant coral ▸', 1, pv)
-    + popBtn(`data-a="algae" ${t}`, ICON.A, c('--cA'), 'Clear algae', 1, algaeVerdict(r, i));
+    + popBtn(`data-a="algae" ${t}`, ICON.A, c('--algae'), 'Clear algae', 1, algaeVerdict(r, i));
 }
 function placePop(r) {
   const el = $('pop'); const html = popOpen ? popHTML(r) : '';
@@ -182,8 +182,8 @@ function panelHTML(r) {
   }
   const seg = (k, col) => `<span style="width:${(r.c[k][i] / K) * 100}%;background:var(${col})"></span>`;
   return `<h3>Plot ${i + 1}</h3>
-    <div class="stack">${seg('B', '--cB')}${seg('M', '--cM')}${seg('T', '--cT')}${seg('A', '--cA')}</div>
-    <span class="pstat num"><span><i style="background:var(--cB)"></i>${Math.round(r.coral(i) * 100)}% coral</span><span><i style="background:var(--cA)"></i>${Math.round(r.c.A[i] * 100)}% algae</span><span><i class="free"></i>${Math.round(r.bare(i) * 100)}% free</span></span>
+    <div class="stack">${seg('B', '--coral-branching')}${seg('M', '--coral-massive')}${seg('T', '--coral-tolerant')}${seg('A', '--algae')}</div>
+    <span class="pstat num"><span><i style="background:var(--coral-branching)"></i>${Math.round(r.coral(i) * 100)}% coral</span><span><i style="background:var(--algae)"></i>${Math.round(r.c.A[i] * 100)}% algae</span><span><i class="free"></i>${Math.round(r.bare(i) * 100)}% free</span></span>
     <span class="chips">${plotChips(r, i)}</span>`;
 }
 const pp = (v) => `${(v * PLOTS).toFixed(2)} ha`;

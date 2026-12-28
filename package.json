@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "balance": "node tests/balance.js",
+    "tokens": "node tools/tokens.mjs",
     "serve": "npx --yes http-server -p 8080 -s .",
     "test": "npx --yes start-server-and-test serve http://localhost:8080 'node tests/game.spec.js && node tests/tutorial.spec.js'"
   },

@@ -1,0 +1,119 @@
+/* ═════════ Design tokens ═════════
+   The one place where Reef Keeper's colours, edges and type are defined. See them live at /design.
+   Two layers: the palette holds raw colours; the roles say what each one is for.
+   Everywhere else uses roles, never the palette and never a raw colour. After a change: npm run tokens */
+:root {
+  /* @group Palette */
+  --ink: #020A1A;
+  --navy-900: #071631;
+  --navy-800: #0B2347;
+  --navy-700: #0E2E66;
+  --navy-600: #12376F;
+  --blue-700: #163E74;
+  --blue-600: #1E4F8E;
+  --blue-500: #2C6CB8;
+  --blue-400: #4C8FD6;
+  --blue-300: #7FC4FF;
+  --mist-500: #8DB4D9;
+  --mist-300: #C9DDF0;
+  --foam: #F2F6E8;
+  --aqua: #73E9FB;
+  --coral: #FF7A59;
+  --coral-light: #FFB59E;
+  --coral-dark: #B8432A;
+  --salmon: #FF9C80;
+  --red: #C8452E;
+  --amber: #FFB067;
+  --yellow: #FFC94D;
+  --cream: #FFE2A0;
+  --paper: #FFF4D6;
+  --leaf: #9FE3B0;
+  --shell: #FFC2CC;
+
+  /* @group Text */
+  --text: var(--foam);                    /* anything to read: titles, numbers, sentences */
+  --text-soft: var(--mist-300);           /* a second line under a title */
+  --text-muted: var(--mist-500);          /* labels, units, sources */
+  --text-on-bright: var(--ink);           /* on coral, aqua, yellow or paper */
+  --text-on-paper-muted: #7A5A20;         /* small print on the coach note */
+
+  /* @group Surfaces */
+  --surface-page: var(--navy-700);        /* behind everything */
+  --surface-map: var(--navy-600);         /* the sea around the world map */
+  --surface-panel: var(--navy-800);       /* panels, dialogs, cards */
+  --surface-well: var(--navy-900);        /* sunken: tracks, inputs, disabled buttons */
+  --surface-strip: rgba(2, 10, 26, .5);   /* flat information: messages, tags, results */
+  --surface-paper: var(--paper);          /* the coach's note */
+  --backdrop: rgba(4, 14, 34, .6);        /* behind a dialog */
+
+  /* @group Edges */
+  --outline: var(--ink);                  /* the dark line around every object */
+  --line: #4A76B4;                        /* thin lines inside a panel */
+  --bevel-hi: var(--blue-400);            /* lit edge of a panel */
+  --bevel-lo: var(--navy-900);            /* shaded edge of a panel */
+  --drop: rgba(2, 10, 26, .55);           /* the hard shadow under raised things */
+  --edge: 3px solid var(--outline);
+  --raise-panel: inset 3px 3px 0 var(--bevel-hi), inset -3px -3px 0 var(--bevel-lo), 4px 4px 0 var(--drop);
+
+  /* @group Actions */
+  --action: var(--coral);                 /* the main thing to press: Play, Continue */
+  --action-hover: #FF9478;                /* under the pointer */
+  --action-hi: var(--coral-light);        /* lit edge */
+  --action-lo: var(--coral-dark);         /* shaded edge */
+  --button: var(--blue-700);              /* every other button */
+  --button-hover: var(--blue-600);        /* under the pointer */
+  --button-hi: #5FA2E6;                   /* lit edge */
+  --button-lo: #0A2850;                   /* shaded edge */
+  --project: var(--blue-500);             /* projects: brighter, they cost dives */
+  --project-hover: #3A7CCB;               /* under the pointer */
+  --project-hi: var(--blue-300);          /* lit edge */
+  --project-lo: #174A8C;                  /* shaded edge */
+  --urgent: var(--red);                   /* act now: the nursery before a heatwave */
+  --urgent-hover: #DA5538;                /* under the pointer */
+  --urgent-hi: var(--salmon);             /* lit edge */
+  --urgent-lo: #8A2A1A;                   /* shaded edge */
+  --focus: var(--aqua);                   /* keyboard focus ring */
+
+  /* @group Meaning */
+  --highlight: var(--aqua);               /* your reef, what is selected, the season you are in */
+  --good: var(--leaf);                    /* it helps, it grew */
+  --warn: var(--amber);                   /* careful */
+  --bad: var(--salmon);                   /* it died, it went wrong */
+  --guide: var(--yellow);                 /* the coach points here. Only in the practice, never for titles */
+  --guide-blink: #FFF0B8;                 /* its second frame */
+  --advice: var(--cream);                 /* what is worth doing this season */
+  --baby: var(--shell);                   /* baby corals */
+
+  /* @group Heat */
+  --heat-calm: var(--aqua);               /* a calm summer */
+  --heat-warm: var(--amber);              /* bleaching starts */
+  --heat-hot: var(--coral);               /* corals die, the reef falls */
+
+  /* @group Difficulty */
+  --level-guided: var(--aqua);            /* the practice */
+  --level-easy: var(--leaf);              /* 1 of 3 */
+  --level-medium: var(--yellow);          /* 2 of 3 */
+  --level-hard: var(--coral);             /* 3 of 3, and the threat marks */
+
+  /* @group Living things */
+  --coral-branching: var(--amber);        /* bars, legend, icons */
+  --coral-massive: #C9A46A;
+  --coral-tolerant: #B7A6E0;
+  --algae: #6F9A57;                       /* the green of every bar */
+  --rock-free: #5A6B80;                   /* space to plant */
+
+  /* @group Fonts */
+  --font-title: 'Jersey 10', 'Jersey 20', ui-monospace, monospace;   /* names and titles, from 26 px */
+  --font-ui: 'Jersey 20', ui-monospace, monospace;                   /* buttons, labels, numbers */
+  --font-read: 'Chakra Petch', system-ui, sans-serif;                /* anything read as a sentence */
+
+  /* @group Type sizes */
+  --size-xs: 14px;                        /* smallest allowed */
+  --size-s: 16px;
+  --size-m: 18px;
+  --size-l: 20px;                         /* the interface's base size */
+  --size-xl: 22px;
+  --title-s: 26px;                        /* cards and notes */
+  --title-m: 34px;                        /* a reef's name */
+  --title-l: 46px;                        /* dialogs and the map */
+}

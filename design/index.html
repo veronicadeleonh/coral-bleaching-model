@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reef Keeper · Design</title>
+<base href="../">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=Jersey+10&family=Jersey+20&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pixel.css">
+<link rel="stylesheet" href="design/design.css">
+</head>
+<body class="ds">
+<nav class="dnav" aria-label="Sections"><b>Reef Keeper</b><ul id="nav"></ul><a href="index.html">Open the game</a></nav>
+<main class="dmain">
+  <header><h1>Design</h1><p>What the game is drawn with, read live from <code>css/tokens.css</code>. Change any colour here to try it: nothing is saved until you copy it into the file.</p></header>
+
+  <section id="colour"><h2>Colour</h2><p>Components use roles, never the palette. The number on the right is how many times the game uses each one.</p><div id="roles"></div></section>
+  <section id="contrast"><h2>Contrast</h2><p>Text on the surfaces it really sits on. 4.5 is the minimum for text (WCAG AA), 3 for large text.</p><div id="pairs" class="pairs"></div></section>
+  <section id="reefs"><h2>Reefs</h2><p>Each place brings its own accent, water and sand. The accent marks the place only: its name, its pin, the strip on its panel.</p><div id="places" class="places"></div></section>
+  <section id="type"><h2>Type</h2><p>Jersey 10 names things, Jersey 20 runs the interface, Chakra Petch is for sentences.</p><div id="fonts"></div><div id="sizes"></div></section>
+  <section id="edges"><h2>Edges</h2><p>Raised and bright can be pressed. Flat strips only inform. Corners are always square.</p>
+    <div class="edges">
+      <figure><div class="e-raise">Panel</div><figcaption>--raise-panel<br>--edge</figcaption></figure>
+      <figure><button type="button">Button</button><figcaption>--button-hi<br>--button-lo</figcaption></figure>
+      <figure><div class="e-strip">Message</div><figcaption>--surface-strip</figcaption></figure>
+      <figure><div class="e-well">Track</div><figcaption>--surface-well</figcaption></figure>
+      <figure><div class="e-paper">Coach</div><figcaption>--surface-paper</figcaption></figure>
+      <figure><div class="e-focus">Focus</div><figcaption>--focus</figcaption></figure>
+    </div></section>
+  <section id="components"><h2>Components</h2><p>The game’s own markup and styles.</p>
+    <div class="comps">
+      <div><h3>Buttons</h3><div class="row"><button class="primary" type="button">Continue ▸</button><button type="button">Diary</button><button type="button" disabled>Disabled</button><button class="ic" type="button" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button><button class="ic" type="button" aria-pressed="true" aria-label="Play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></button></div></div>
+      <div><h3>Projects</h3><div class="gbtns" id="cProjects"></div></div>
+      <div><h3>Plot actions</h3><div class="pop below" id="cPop"></div></div>
+      <div><h3>Messages</h3><div id="cFeed"></div></div>
+      <div><h3>Plot tags</h3><div class="chips" id="cChips"></div></div>
+      <div><h3>Seasons</h3><div class="tl"><i>winter</i><i class="now">spring</i><i>summer</i><i>autumn</i></div></div>
+      <div class="wide"><h3>Season card</h3><div class="season" id="cSeason"></div></div>
+    </div></section>
+  <section id="icons"><h2>Icons</h2><p>12 × 12 pixels, shown at 24 in the game and doubled here.</p><div id="iconGrid" class="icons"></div></section>
+  <section id="pending"><h2>Not tokens yet</h2><p>Values still written by hand. This is the list for the next clean-up.</p><div id="todo"></div></section>
+</main>
+<div class="dbar" id="bar" hidden role="status"><span id="barN"></span><button id="copy" class="primary" type="button">Copy CSS</button><button id="reset" type="button">Reset</button></div>
+<script src="design/data.js"></script>
+<script src="design/design.js"></script>
+</body>
+</html>
