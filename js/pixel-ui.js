@@ -102,10 +102,10 @@ function updateLarvaWidget() {
   $('lwBtn').classList.toggle('done', netOn && !!r.collecting);
   $('lwRel').disabled = !relOn || r.ap < 1;
   $('lwNum').textContent = relOn ? r.larvae : '';
-  const ln = !netOn ? 'Catch baby corals: in spring, before the full moon' : r.collecting ? 'Nets set for the full moon' : 'Catch baby corals with nets: 2 dives, until the full moon';
+  const ln = !netOn ? 'Catch baby corals: in spring, before the full moon' : r.collecting ? 'Nets set for the full moon' : r.ap < 2 ? `Catching needs 2 dives and you have ${r.ap}. Keep 2 when you play winter` : 'Catch baby corals with nets: 2 dives, until the full moon';
   const lr = relOn ? `Place ${r.larvae} baby corals: press, then click a plot. 1 dive, until the end of summer` : 'Place baby corals: after the full moon, if you caught some';
-  const note = armed ? '' : relOn ? 'Place them now' : r.collecting && netOn ? 'Nets are ready' : netOn ? 'Good time to catch' : clock.phase === 'winter' ? 'In spring' : 'Next spring';
-  if ($('lwNote').textContent !== note) { $('lwNote').textContent = note; $('lwNote').classList.toggle('v-good', relOn || netOn); }
+  const note = armed ? '' : relOn ? 'Place them now' : r.collecting && netOn ? 'Nets are ready' : netOn ? (r.ap < 2 ? 'Needs 2 dives' : 'Good time to catch') : clock.phase === 'winter' ? 'In spring' : 'Next spring';
+  if ($('lwNote').textContent !== note) { $('lwNote').textContent = note; $('lwNote').classList.toggle('v-good', relOn || (netOn && (r.collecting || r.ap >= 2))); }
   if ($('lwBtn').title !== ln) { $('lwBtn').title = ln; $('lwBtn').setAttribute('aria-label', ln); }
   if ($('lwRel').title !== lr) { $('lwRel').title = lr; $('lwRel').setAttribute('aria-label', lr); }
 }

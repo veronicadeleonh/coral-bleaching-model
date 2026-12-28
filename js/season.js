@@ -21,6 +21,7 @@ function seasonText(r) {
   let title, what;
   if (clock.phase === 'winter') {
     title = 'Winter'; what = 'The water is cold and calm. Baby corals arrive in spring, and they only grow on clean rock.';
+    if (r.ap === 2 || r.ap === 3) todo.push(['net', 'Keep 2 dives to catch baby corals in spring']);
     if (dives && algae.length) todo.push(['A', `Clear the algae on ${plotList(algae)}`]);
     if (dives && r.frags > 0) todo.push(['P', 'Plant cuttings: they have time to take root']);
   } else if (clock.phase === 'spring' && !r.spawned) {
@@ -28,7 +29,7 @@ function seasonText(r) {
     if (dives && r.alert && !r.deep) todo.push(['warn', 'Hot summer ahead: lower the nursery (↓)']);
     if (dives && algae.length) todo.push(['A', `Clear the algae on ${plotList(algae)}`]);
     if (r.collecting) todo.push(['net', 'Nets are ready for the full moon']);
-    else if (r.ap >= 2) todo.push(['net', 'Catch baby corals with your nets']);
+    else todo.push(['net', r.ap >= 2 ? 'Catch baby corals with your nets' : `Catching needs 2 dives: you have ${r.ap}`]);
   } else if (clock.phase === 'spring') {
     const by = r._L.spawnBy, best = by.indexOf(Math.max(...by));
     title = 'Full moon'; what = `${r._L.total} baby corals settled on your reef.${by[best] > 0 ? ` Most are on plot ${best + 1}${r._L.cleaned.includes(best) ? ', because you cleared its algae' : ''}.` : ''}`;
