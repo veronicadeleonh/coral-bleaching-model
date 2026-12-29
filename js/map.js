@@ -204,7 +204,7 @@ $('seabed').addEventListener('click', (e) => {
   if (!reef) return; const h = hitTest(e); if (!h) { if (popOpen) { popOpen = false; render(); } return; }
   if (armed && h.t === 'plot' && reef.plotAt(h.c, h.r) >= 0) { armed = false; $('lw').classList.remove('armed'); selected = h; doAct({ y: reef.y, st: clock.step, t: 'release', tc: h.c, tr: h.r }); return; }
   const same = selected.t === h.t && (h.t === 'nursery' || (selected.c === h.c && selected.r === h.r));
-  popOpen = clock.phase !== 'over' && !(same && popOpen); if (!same) popLevel = 'main'; if (!popOpen) popLevel = 'main'; selected = h; render();
+  popOpen = clock.phase !== 'over' && !(same && popOpen); if (!same) popLevel = 'main'; if (!popOpen) popLevel = 'main'; selected = h; sfx('plot'); render();
 });
 $('seabed').addEventListener('mousemove', (e) => { if (reef) $('seabed').style.cursor = hitTest(e) ? 'pointer' : 'default'; });
 

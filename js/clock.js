@@ -24,6 +24,7 @@ function tick(now) {
       $('heat').style.opacity = clip(d / 14, 0, 0.85);
       thermo(d, f >= 1 ? reef.lastDhw : null);
       plotHeat(d); pxHeat(f);
+      { const h = feels(d), lv = h >= 12 ? 3 : h >= 8 ? 2 : h >= 4 ? 1 : 0; if (lv > clock.heard) { clock.heard = lv; sfx(`heat${lv}`); } }      // heard as the water crosses each line of the thermometer
       if (f >= 1 && !clock.shown) { clock.shown = true; showSummer(); }
     }
   }
@@ -34,7 +35,7 @@ function tick(now) {
 const tipsSeen = {};
 function seasonTip(name) { tipsSeen[name] = (tipsSeen[name] || 0) + 1; if (tipsSeen[name] <= 1) say(SEASON_TIP[name], 'tip', false, true); }   // in the diary; on screen, the season card says it
 function spawnNow() {
-  const r = reef; r.spring(); startSpawn(r._L.spawnBy, r._L.algaePlots, r._L.cleaned); r.recruits = r._L.spawnBy.slice(); clock.step = 2; const L = r._L;
+  const r = reef; r.spring(); sfx('moon'); startSpawn(r._L.spawnBy, r._L.algaePlots, r._L.cleaned); r.recruits = r._L.spawnBy.slice(); clock.step = 2; const L = r._L;
   const cl = L.cleaned.map((i) => i + 1), dirty = L.algaePlots.filter((i) => !L.cleaned.includes(i)).map((i) => i + 1);
   const pl = (a) => `${a.length > 1 ? 'plots' : 'plot'} ${a.join(' and ')}`;
   if (L.collected) floatText(820, 150, `+${L.collected} caught`, '#FFC2CC', 3600);
@@ -43,11 +44,11 @@ function spawnNow() {
 }
 function showSummer() {
   const cyc = clock.held.find((e) => e.t === 'cyclone');
-  if (cyc) { reef.broken = { p: cyc.p, y: reef.y }; startStorm(cyc.p); } else delete reef.view;
+  if (cyc) { reef.broken = { p: cyc.p, y: reef.y }; startStorm(cyc.p); sfx('cyclone', 0, Math.max(0.8, fx.storm.life / 1000 / fxMult())); } else delete reef.view;
   for (const e of clock.held) {
     if (e.t === 'heat') { const [t, c] = heatText(e.dhw); say(`Summer: ${t}${e.lost > 0.01 ? ` ${ha(e.lost)} of coral lost.` : ''}`, c, false, true); thermo(e.dhw, e.dhw, e.lost); }
     if (e.t === 'cyclone') say(`A cyclone hits plot ${e.p + 1}. It breaks the branching corals${e.pieces ? `, but you collect ${e.pieces} cuttings to replant` : ''}.`, 'bad');
-    if (e.t === 'cotsStart') say('A crown-of-thorns starfish outbreak appears. Remove them before autumn or they will eat coral.', 'bad');
+    if (e.t === 'cotsStart') sfx('starfish', cyc ? 3.4 / fxMult() : 0.5), say('A crown-of-thorns starfish outbreak appears. Remove them before autumn or they will eat coral.', 'bad');
   }
   if (reef._L.freshLost > 0.002) for (const i of clock.fresh) { const [x, y] = plotXY(i); for (const [k, txt] of ['new coral died', 'planted in spring'].entries()) fx.parts.push({ txt, color: '#FF9C80', x, y: y + 2 + k * 18, delay: 0, age: 0, life: 6000, small: true, still: true, real: true }); }
   if (reef._L.freshLost > 0.002) say(`Coral planted in spring doesn’t survive its first summer: ${pp(reef._L.freshLost)} of coral lost. Planting in autumn or winter gives it time to take root.`, 'tip');
@@ -58,13 +59,13 @@ function enterSeason(name) {
   if (name === 'spring') {
     clock.phase = 'spring'; clock.step = 1; r.season = 'spring'; seasonTip('spring');
     holdSeason();
-    if (r.alert) say('NOAA bleaching alert: a very hot summer is expected. You can lower the nursery into deep water.', 'bad');
+    if (r.alert) sfx('alert', 0.4), say('NOAA bleaching alert: a very hot summer is expected. You can lower the nursery into deep water.', 'bad');
     const dirty = r.c.A.map((a, i) => (a > 0.1 ? i + 1 : 0)).filter(Boolean);
     if (dirty.length && tipsSeen.spring > 2) say(`The full moon is coming and there are algae on ${dirty.length > 1 ? 'plots' : 'plot'} ${dirty.join(', ')}: baby corals won’t grow there.`, 'tip', false, true);
     render();
   } else if (name === 'summer') {
     if (!r.spawned) spawnNow();
-    clock.phase = 'summer'; clock.step = 3; clock.shown = false; r.season = 'summer'; seasonTip('summer'); holdSeason();
+    clock.phase = 'summer'; clock.step = 3; clock.shown = false; clock.heard = 0; r.season = 'summer'; seasonTip('summer'); holdSeason();
     fx.parts = fx.parts.filter((q) => !q.still);
     r.view = JSON.parse(JSON.stringify(r.c));  // the map keeps showing the reef before the damage until it is told
     clock.fresh = r.tiles.map((_, i) => i).filter((i) => 'BMT'.split('').some((k) => r.fresh[k][i] > 0.001));   // told with the damage
@@ -79,7 +80,7 @@ function enterSeason(name) {
     for (const e of r.autumn()) {
       if (e.t === 'cots') say('The crown-of-thorns starfish eat part of the coral.', 'bad');
       if (e.t === 'larvaeLost') say(`The ${e.n} baby corals you didn’t place don’t survive into autumn.`, 'bad');
-      if (e.t === 'expandOpen') say(`Your reef passes ${ha(EXPAND_AT)} of live coral. You can now stabilize the rubble next to your plots and add new ones: click a grey tile. Deeper tiles warm up less.`, 'tip');
+      if (e.t === 'expandOpen') sfx('good', 0.4), say(`Your reef passes ${ha(EXPAND_AT)} of live coral. You can now stabilize the rubble next to your plots and add new ones: click a grey tile. Deeper tiles warm up less.`, 'tip');
       if (e.t === 'ledger') { const [sum, tip] = yearSummary(e.L); say(sum, 'sum'); if (tip && tip !== lastTip) say(tip, 'tip'); lastTip = tip; }
       if (e.t === 'harvest' && e.n) floatText(NURS.cx, NURS.cy - 60, `+${e.n} cuttings`, '#9FE3B0');
       if (e.t === 'harvest') say(`The nursery gives you ${e.n} cuttings${r._L.deepSaved ? ': in deep water it escaped the heat' : r._L.dhw > 8 ? ', half the usual because of the heat' : ''}.`, e.n ? 'good' : '');

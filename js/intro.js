@@ -63,8 +63,12 @@
     $('helloDlg').show(); $('helloGo').focus({ preventScroll: true });
     let t0 = -99; const loop = (t) => { if (!$('helloDlg').open) return; if (t - t0 > 60) { t0 = t; drawHello(still ? 0 : t); } if (!still || !ATL.complete) requestAnimationFrame(loop); }; requestAnimationFrame(loop);
   }
-  $('helloGo').onclick = () => $('helloDlg').close();
-  $('helloDlg').addEventListener('close', () => { if (!$('mapView').hidden) $('world').querySelector(':checked').focus({ preventScroll: true }); });
+  // point at the one button that starts: after the welcome, and when the reef already chosen is pressed again
+  let nudged = 0;
+  function nudge() { const b = $('go'); b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); b.focus({ preventScroll: true }); clearTimeout(nudged); nudged = setTimeout(() => b.classList.remove('nudge'), 1500); }
+  $('world').addEventListener('click', (e) => { if (e.target.name === 'reef' && e.target.value === chosen) nudge(); });
+  $('helloGo').onclick = () => { $('helloDlg').close(); nudge(); };
+  $('helloDlg').addEventListener('close', () => { if (!$('mapView').hidden && document.activeElement !== $('go')) $('world').querySelector(':checked').focus({ preventScroll: true }); });
   // the map stays in use while she talks: picking a reef, diving in, going back or Escape end the talk
   $('world').addEventListener('change', () => $('helloDlg').close()); $('go').addEventListener('click', () => $('helloDlg').close());
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('helloDlg').open) $('helloDlg').close(); });

@@ -246,6 +246,7 @@ function plotChips(r, i) {
   return out.filter(([, t]) => t !== 'mid-depth').map(([c, t]) => { const [ic, val] = chipIcon(t); return `<i class="chip tagi ${c}" title="${t}" aria-label="${t}">${pxIcon(ic, 20)}${val ? `<b>${val}</b>` : ''}</i>`; }).join('');
 }
 function describe(a) {
+  { const m = { plant: 'plant', algae: 'algae', release: 'place', stabilize: 'good', nursery: 'good', volunteers: 'good', research: 'good', cots: 'good' }[a.t]; if (m) sfx(m, a.t === 'release' ? 0.15 : a.t === 'plant' || a.t === 'algae' ? 1.1 : 0.2); }      // planting and clearing wait for the diver
   if (a.t === 'stabilize') { say(`You stabilize the rubble with steel frames. Plot ${reef.n} is born: ${depthName(reef.off(reef.n - 1))}. You can plant on it now, and baby corals will land there in spring.`, 'good', true); }
   if (a.t === 'plant') { flyFragments(a.p); say(`You plant ${PLANT_N} ${KIND[a.k]} cuttings on plot ${a.p + 1}.${reef.plantFragile() ? ' Careful: they reach summer freshly planted and fragile.' : ''}`, reef.plantFragile() ? 'bad' : '', true); }
   if (a.t === 'algae') { const [x, y] = plotXY(a.p); fx.parts = fx.parts.filter((q) => q.on !== a.p); fx.parts.push({ txt: reef.cleanHelpsSpawn() ? 'clean rock' : 'more room', color: '#9FE3B0', x, y: y + 4, on: a.p, delay: 2700, age: 0, life: 3200, small: true, still: true, real: true }); }

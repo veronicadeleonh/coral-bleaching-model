@@ -7,7 +7,7 @@ const SONGS = {      // fixed: [season, live coral you hear, live coral you see]
   home: { where: 'The end, when your reef is still alive.', fixed: ['spring', 0.4, 0.42] },
   after: { where: 'The end, when the reef is lost.', fixed: ['autumn', 0.35, 0.02] },
 };
-let song = 'garden', season = 'spring', coral = 32, ctx = null, chip = null, timer = 0, n = 0, next = 0;
+let song = 'garden', season = 'spring', coral = 32, ctx = null, chip = null, bell = null, timer = 0, n = 0, next = 0;
 const now = () => SONGS[song].fixed || [season, coral / 100, coral / 100];
 
 function begin() { n = 0; next = ctx.currentTime + 0.1; if (song === 'home') { chip.flourish(next); next += 1.7; } }
@@ -15,8 +15,9 @@ function pump() {
   if (next < ctx.currentTime) next = ctx.currentTime + 0.05;
   while (next < ctx.currentTime + 0.25) { const [s, life] = now(); chip.step(song, n++, next, { season: s, life }); next += 30 / THEMES[song].bpm; }
 }
+function wake() { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); chip = makeMusic(ctx, ctx.destination); chip.out.gain.value = 0; bell = makeSfx(ctx, ctx.destination); } }
 async function play() {
-  if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); chip = makeMusic(ctx, ctx.destination); }
+  wake();
   await ctx.resume(); if (timer) return;
   chip.out.gain.setTargetAtTime(VOLUME, ctx.currentTime, 0.05); begin(); timer = setInterval(pump, 40); show();
 }
@@ -28,6 +29,8 @@ el('seasons').innerHTML = SEASONS.map((s) => `<button type="button" data-season=
 el('play').onclick = () => (timer ? stop() : play());
 el('list').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; song = b.dataset.song; show(); if (timer) begin(); else play(); };
 el('seasons').onclick = (e) => { const b = e.target.closest('button'); if (b) { season = b.dataset.season; show(); } };
+el('sounds').innerHTML = Object.entries(SFX_NAMES).map(([id, name]) => `<button type="button" data-sfx="${id}">${name}</button>`).join('');
+el('sounds').onclick = async (e) => { const b = e.target.closest('button'); if (!b) return; wake(); await ctx.resume(); bell(b.dataset.sfx); };
 el('life').oninput = (e) => { coral = +e.target.value; show(); };
 
 function show() {

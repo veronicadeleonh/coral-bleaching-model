@@ -256,11 +256,11 @@ const DATA = {
    "raw": "var(--foam)",
    "note": "anything to read: titles, numbers, sentences",
    "group": "Text",
-   "uses": 43,
+   "uses": 45,
    "files": {
     "css/base.css": 11,
-    "css/pixel.css": 15,
-    "css/intro.css": 11,
+    "css/pixel.css": 16,
+    "css/intro.css": 12,
     "js/hud.js": 6
    }
   },
@@ -269,10 +269,10 @@ const DATA = {
    "raw": "var(--mist-300)",
    "note": "a second line under a title",
    "group": "Text",
-   "uses": 13,
+   "uses": 14,
    "files": {
     "css/pixel.css": 6,
-    "css/intro.css": 3,
+    "css/intro.css": 4,
     "js/hud.js": 4
    }
   },
@@ -364,9 +364,9 @@ const DATA = {
    "raw": "rgba(2, 10, 26, .75)",
    "note": "flat information: messages, tags, results. Dark enough to read over pale sand",
    "group": "Surfaces",
-   "uses": 9,
+   "uses": 10,
    "files": {
-    "css/pixel.css": 9
+    "css/pixel.css": 10
    }
   },
   {
@@ -452,10 +452,10 @@ const DATA = {
    "raw": "3px solid var(--outline)",
    "note": "",
    "group": "Edges",
-   "uses": 25,
+   "uses": 24,
    "files": {
     "css/pixel.css": 18,
-    "css/intro.css": 7
+    "css/intro.css": 6
    }
   },
   {
@@ -703,10 +703,9 @@ const DATA = {
    "raw": "var(--yellow)",
    "note": "the coach points here. Only in the practice, never for titles",
    "group": "Meaning",
-   "uses": 6,
+   "uses": 5,
    "files": {
-    "css/pixel.css": 5,
-    "css/intro.css": 1
+    "css/pixel.css": 5
    }
   },
   {
@@ -883,10 +882,10 @@ const DATA = {
    "raw": "'Jersey 20', ui-monospace, monospace",
    "note": "buttons, labels, numbers",
    "group": "Fonts",
-   "uses": 74,
+   "uses": 75,
    "files": {
     "css/base.css": 7,
-    "css/pixel.css": 59,
+    "css/pixel.css": 60,
     "css/intro.css": 8
    }
   },
@@ -930,11 +929,11 @@ const DATA = {
    "raw": "18px",
    "note": "",
    "group": "Type sizes",
-   "uses": 17,
+   "uses": 18,
    "files": {
     "css/base.css": 2,
     "css/pixel.css": 12,
-    "css/intro.css": 3
+    "css/intro.css": 4
    }
   },
   {
@@ -945,8 +944,8 @@ const DATA = {
    "uses": 23,
    "files": {
     "css/base.css": 1,
-    "css/pixel.css": 16,
-    "css/intro.css": 6
+    "css/pixel.css": 17,
+    "css/intro.css": 5
    }
   },
   {
@@ -2211,7 +2210,7 @@ const DATA = {
   ],
   [
    "5px",
-   6
+   5
   ],
   [
    "6px",
@@ -2231,15 +2230,15 @@ const DATA = {
   ],
   [
    "10px",
-   38
+   37
   ],
   [
    "12px",
-   24
+   25
   ],
   [
    "14px",
-   19
+   20
   ],
   [
    "16px",

@@ -292,3 +292,4 @@ body { font-synthesis: none; }
 .sound .cross { display: none; fill: var(--bad); } .sound.off .cross { display: inline; } .sound.off path:first-child { opacity: .45; }
 /* the last look, after closing the results */
 .season.over label { display: none; } .scene:has(.season.over) #globalBtns { opacity: .5; pointer-events: none; }
+.soundtip { position: fixed; z-index: 30; top: 14px; right: 68px; height: 44px; display: flex; align-items: center; padding: 0 14px; font: var(--size-l)/1 var(--font-ui); color: var(--text); background: var(--surface-strip); pointer-events: none; }

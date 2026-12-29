@@ -71,7 +71,12 @@ button.primary:hover:not(:disabled) { background: var(--action-hover); }
 .wprac:hover { background: var(--button-hover); }
 .wprac:has(:checked) { background: var(--highlight); box-shadow: inset 3px 3px 0 #D6F8FF, inset -3px -3px 0 #3BA9BE, 4px 4px 0 var(--drop); } .wprac:has(:checked) span { color: var(--text-on-bright); }
 .wprac:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 2px; }
-.wprac em { position: absolute; right: -14px; top: -16px; white-space: nowrap; padding: 4px 10px 5px; font: var(--size-l)/1 var(--font-ui); color: var(--text-on-bright); background: var(--guide); border: var(--edge); pointer-events: none; } .wprac em[hidden] { display: none; }
+/* a hint, not a button: plain words under the name. The only thing to press is Start practice */
+.wprac:has(em:not([hidden])) { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; } .wprac:has(em:not([hidden])) canvas { grid-row: span 2; } .wprac:has(em:not([hidden])) span { align-self: end; }
+.wprac em { align-self: start; font: var(--size-m)/1.1 var(--font-ui); color: var(--text-soft); } .wprac:has(:checked) em { color: var(--text-on-bright); } .wprac em[hidden] { display: none; }
+/* after the welcome, or when the chosen reef is pressed again: look at the button */
+#go.nudge { outline: 4px solid var(--text); outline-offset: 3px; animation: nudge .36s steps(1) 4; } @keyframes nudge { 50% { outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { #go.nudge { animation: none; } }
 @media (max-width: 900px) { .picking .intro > *, .world > * { flex: none; } .wprac { position: relative; left: auto; bottom: auto; order: -1; align-self: flex-start; margin: 4px 16px 18px; } }
 @media (max-height: 740px) and (min-width: 901px) { .isub { display: none; } }   /* short window: the practice tile needs that room */
 
