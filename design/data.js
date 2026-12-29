@@ -256,11 +256,11 @@ const DATA = {
    "raw": "var(--foam)",
    "note": "anything to read: titles, numbers, sentences",
    "group": "Text",
-   "uses": 42,
+   "uses": 43,
    "files": {
     "css/base.css": 11,
     "css/pixel.css": 15,
-    "css/intro.css": 10,
+    "css/intro.css": 11,
     "js/hud.js": 6
    }
   },
@@ -269,10 +269,10 @@ const DATA = {
    "raw": "var(--mist-300)",
    "note": "a second line under a title",
    "group": "Text",
-   "uses": 12,
+   "uses": 13,
    "files": {
     "css/pixel.css": 6,
-    "css/intro.css": 2,
+    "css/intro.css": 3,
     "js/hud.js": 4
    }
   },
@@ -639,10 +639,11 @@ const DATA = {
    "raw": "var(--aqua)",
    "note": "keyboard focus ring",
    "group": "Actions",
-   "uses": 4,
+   "uses": 5,
    "files": {
     "css/base.css": 3,
-    "css/pixel.css": 1
+    "css/pixel.css": 1,
+    "css/intro.css": 1
    }
   },
   {
@@ -881,11 +882,11 @@ const DATA = {
    "raw": "'Jersey 20', ui-monospace, monospace",
    "note": "buttons, labels, numbers",
    "group": "Fonts",
-   "uses": 72,
+   "uses": 73,
    "files": {
     "css/base.css": 7,
     "css/pixel.css": 59,
-    "css/intro.css": 6
+    "css/intro.css": 7
    }
   },
   {
@@ -928,11 +929,11 @@ const DATA = {
    "raw": "18px",
    "note": "",
    "group": "Type sizes",
-   "uses": 15,
+   "uses": 16,
    "files": {
     "css/base.css": 2,
     "css/pixel.css": 12,
-    "css/intro.css": 1
+    "css/intro.css": 2
    }
   },
   {
@@ -2192,7 +2193,7 @@ const DATA = {
   ],
   [
    "6px",
-   50
+   52
   ],
   [
    "7px",
@@ -2200,7 +2201,7 @@ const DATA = {
   ],
   [
    "8px",
-   34
+   35
   ],
   [
    "9px",
@@ -2212,7 +2213,7 @@ const DATA = {
   ],
   [
    "12px",
-   22
+   24
   ],
   [
    "14px",
@@ -2220,7 +2221,7 @@ const DATA = {
   ],
   [
    "16px",
-   12
+   13
   ],
   [
    "18px",
@@ -2236,7 +2237,7 @@ const DATA = {
   ],
   [
    "24px",
-   6
+   7
   ],
   [
    "32px",

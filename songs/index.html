@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reef Keeper · Songs</title>
+<base href="../">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=Jersey+10&family=Jersey+20&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pixel.css">
+<link rel="stylesheet" href="songs/songs.css">
+</head>
+<body class="songs">
+<canvas id="sea" role="img" aria-label="A pixel reef that changes with the song"></canvas>
+<main>
+  <header>
+    <div><h1>Songs</h1><p>The music is written in code: there are no audio files. On the reef it follows your game.</p></div>
+    <button id="play" class="primary" type="button">Listen</button>
+  </header>
+  <div id="list" class="list" role="group" aria-label="Songs"></div>
+  <div id="ctl" class="ctl">
+    <section><h2>Season</h2><div id="seasons" class="row" role="group" aria-label="Season"></div><p>Summer has its own tune, with a heartbeat under it.</p></section>
+    <section><h2><label for="life">Live coral</label> <output id="lv" for="life"></output></h2><input type="range" id="life" min="0" max="45" value="32"><p id="hear" aria-live="polite"></p></section>
+  </div>
+  <nav aria-label="Reef Keeper"><a href="index.html">Open the game</a><a href="design/index.html">Design</a></nav>
+</main>
+<script src="js/sprites.js"></script>
+<script src="js/tunes.js"></script>
+<script src="songs/songs.js"></script>
+</body>
+</html>
