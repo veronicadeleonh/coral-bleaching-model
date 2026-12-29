@@ -54,14 +54,18 @@ function seasonText(r) {
 let cardKey = '';
 function updateSeasonCard() {
   const el = $('season'), r = reef;
-  const off = !r || clock.phase === 'over' || (typeof tut !== 'undefined' && tut.on && tut.step && !tut.step.card);
+  const over = clock.phase === 'over' && !!r.level.name && !$('end').open && $('start').hidden;      // the results are closed: the card is the way back to them
+  el.classList.toggle('over', over);
+  const off = !r || (clock.phase === 'over' && !over) || (typeof tut !== 'undefined' && tut.on && tut.step && !tut.step.card);
   if (el.hidden !== off) el.hidden = off;
   if (off) return;
-  const s = seasonText(r), html = s.todo.map(([ic, t]) => `<li>${pxIcon(ic, 24)}<span>${t}</span></li>`).join('');
+  const s = over ? { title: '2056', what: 'Thirty years on this reef. Take a last look before you go.', todo: [] } : seasonText(r), html = s.todo.map(([ic, t]) => `<li>${pxIcon(ic, 24)}<span>${t}</span></li>`).join('');
   const key = [s.title, s.what, html, clock.wait].join('|'); if (key === cardKey) return; cardKey = key;
   $('seasonT').textContent = s.title; $('seasonW').textContent = s.what; $('seasonDo').innerHTML = html;
-  const go = $('seasonGo'); go.disabled = !clock.wait; go.style.visibility = waits() ? '' : 'hidden'; go.textContent = clock.wait ? 'Continue ▸' : 'Time is passing…';
+  const go = $('seasonGo'); if (over) { go.disabled = false; go.style.visibility = ''; go.textContent = 'See results ▸'; return; }
+  go.disabled = !clock.wait; go.style.visibility = waits() ? '' : 'hidden'; go.textContent = clock.wait ? 'Continue ▸' : 'Time is passing…';
 }
-$('seasonGo').onclick = () => seasonGo();
+$('seasonGo').onclick = () => { if (clock.phase === 'over') { $('end').showModal(); updateSeasonCard(); } else seasonGo(); };
+$('end').addEventListener('close', () => { updateSeasonCard(); if ($('season').classList.contains('over')) $('seasonGo').focus({ preventScroll: true }); });      // Escape too
 $('seasonAuto').checked = autoRun.get();
 $('seasonAuto').onchange = (e) => { autoRun.set(e.target.checked); if (e.target.checked) clock.wait = false; cardKey = ''; e.target.blur(); };

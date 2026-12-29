@@ -256,10 +256,10 @@ const DATA = {
    "raw": "var(--foam)",
    "note": "anything to read: titles, numbers, sentences",
    "group": "Text",
-   "uses": 41,
+   "uses": 42,
    "files": {
     "css/base.css": 11,
-    "css/pixel.css": 14,
+    "css/pixel.css": 15,
     "css/intro.css": 10,
     "js/hud.js": 6
    }
@@ -451,9 +451,9 @@ const DATA = {
    "raw": "3px solid var(--outline)",
    "note": "",
    "group": "Edges",
-   "uses": 24,
+   "uses": 25,
    "files": {
-    "css/pixel.css": 17,
+    "css/pixel.css": 18,
     "css/intro.css": 7
    }
   },
@@ -513,10 +513,10 @@ const DATA = {
    "raw": "var(--blue-700)",
    "note": "every other button",
    "group": "Actions",
-   "uses": 12,
+   "uses": 13,
    "files": {
     "css/base.css": 2,
-    "css/pixel.css": 7,
+    "css/pixel.css": 8,
     "js/hud.js": 3
    }
   },
@@ -525,9 +525,9 @@ const DATA = {
    "raw": "var(--blue-600)",
    "note": "under the pointer",
    "group": "Actions",
-   "uses": 4,
+   "uses": 5,
    "files": {
-    "css/pixel.css": 1,
+    "css/pixel.css": 2,
     "css/intro.css": 3
    }
   },
@@ -689,10 +689,10 @@ const DATA = {
    "raw": "var(--salmon)",
    "note": "it died, it went wrong",
    "group": "Meaning",
-   "uses": 9,
+   "uses": 10,
    "files": {
     "css/base.css": 7,
-    "css/pixel.css": 1,
+    "css/pixel.css": 2,
     "js/map.js": 1
    }
   },
@@ -1137,6 +1137,10 @@ const DATA = {
    "art": "the divers",
    "values": [
     [
+     "#06142E",
+     3
+    ],
+    [
      "#17577A",
      3
     ],
@@ -1165,10 +1169,6 @@ const DATA = {
      1
     ],
     [
-     "#06142E",
-     1
-    ],
-    [
      "#D3DBE1",
      1
     ],
@@ -1194,6 +1194,34 @@ const DATA = {
     ],
     [
      "#9AA6B0",
+     1
+    ],
+    [
+     "rgba(214,240,255,.13)",
+     1
+    ],
+    [
+     "rgba(235,248,255,.75)",
+     1
+    ],
+    [
+     "#FFE2A0",
+     1
+    ],
+    [
+     "#FF7A59",
+     1
+    ],
+    [
+     "#FFB59E",
+     1
+    ],
+    [
+     "#FF8DB6",
+     1
+    ],
+    [
+     "#FFD0E2",
      1
     ]
    ]

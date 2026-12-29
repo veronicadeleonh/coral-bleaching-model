@@ -31,6 +31,7 @@ Open `index.html` in a browser. No build step, no dependencies.
 | `js/pixel.js` | Pixel renderer: half-resolution map, sprites per plot state |
 | `js/floor.js` | The sea floor behind the reef, in each reef's own sand and water |
 | `js/nursery.js` | The nursery: coral trees on a sand bank, and their way down to deep water |
+| `js/music.js` | Music written in code: one tune for the map, one for the reef. Follows the season and the live coral |
 | `js/pixel-ui.js` | Pixel icons, short feed, season counter, larvae buttons, currents |
 | `js/hud.js` | HUD layout, live coral chart, end screen |
 | `js/world.js` | World map: choose a reef, with its preview and threats |

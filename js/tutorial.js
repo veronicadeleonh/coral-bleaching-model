@@ -122,7 +122,8 @@ function tutEnd(skipped) {
     </dialog>`);
   $('coachNext').onclick = () => tutDone();
   $('coachSkip').onclick = () => tutEnd(true);
-  $('tutGo').onclick = () => { $('tutEnd').close(); $('game').hidden = true; document.body.classList.remove('playing'); $('start').hidden = false; };
+  $('tutEnd').addEventListener('close', () => { if ($('start').hidden) $('tutGo').click(); });      // Escape goes to the map too
+  $('tutGo').onclick = () => { $('start').hidden = false; $('tutEnd').close(); $('game').hidden = true; document.body.classList.remove('playing'); };
 
   // the first game is the practice: a fixed seed in the mildest world
   const go = $('go').onclick;

@@ -204,7 +204,7 @@ $('seabed').addEventListener('click', (e) => {
   if (!reef) return; const h = hitTest(e); if (!h) { if (popOpen) { popOpen = false; render(); } return; }
   if (armed && h.t === 'plot' && reef.plotAt(h.c, h.r) >= 0) { armed = false; $('lw').classList.remove('armed'); selected = h; doAct({ y: reef.y, st: clock.step, t: 'release', tc: h.c, tr: h.r }); return; }
   const same = selected.t === h.t && (h.t === 'nursery' || (selected.c === h.c && selected.r === h.r));
-  popOpen = !(same && popOpen); if (!same) popLevel = 'main'; if (!popOpen) popLevel = 'main'; selected = h; render();
+  popOpen = clock.phase !== 'over' && !(same && popOpen); if (!same) popLevel = 'main'; if (!popOpen) popLevel = 'main'; selected = h; render();
 });
 $('seabed').addEventListener('mousemove', (e) => { if (reef) $('seabed').style.cursor = hitTest(e) ? 'pointer' : 'default'; });
 
@@ -242,10 +242,10 @@ function finish() {
   $('game').hidden = false;
   $('end').innerHTML = endScreenHTML(r, label, others, passive, youY, noneY);
   $('end').showModal(); drawEndMinis(others);
-  $('endDiary').onclick = () => $('diaryDlg').showModal();
+  $('endDiary').onclick = () => $('diaryDlg').showModal(); $('endLook').onclick = () => $('end').close();
   const css = getComputedStyle(document.documentElement);
   drawChart([...others.filter(([w]) => w !== r.world).map(([w, x]) => [x.hist.map((h) => h.cover), w === '1.5' ? css.getPropertyValue('--good') : css.getPropertyValue('--bad')]), [passive.hist.map((h) => h.cover), css.getPropertyValue('--text-muted'), [8, 6]]]);
-  cancelAnimationFrame(clock.raf);
+  cancelAnimationFrame(clock.raf); popOpen = false; delete r.view; render(); updateSeasonCard();      // the reef as it ended, for the last look
   for (const b of document.querySelectorAll('#plots button, #globalBtns button, #endWinter, #pause, #speed')) b.disabled = true;
   $('again').onclick = () => { for (const b of document.querySelectorAll('#pause, #speed')) b.disabled = false; $('heat').style.opacity = 0; $('end').close(); $('game').hidden = true; $('start').hidden = false; document.body.classList.remove('playing'); };
 }

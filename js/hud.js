@@ -73,7 +73,7 @@ function endScreenHTML(r, label, others, passive, youY, noneY) {
     <div class="ekpi">${kpi(ha(fin), 'var(--highlight)', 'live coral in 2056, with you')}${kpi(ha(none), 'var(--text-soft)', 'if you had done nothing')}${kpi(...k3)}</div>
     <section class="ec"><small>Live coral, year by year</small>${endChartSVG(r, passive)}</section>
     <section class="eo"><small>Your choices in other worlds</small>${others.map(world).join('')}</section>
-    <footer class="ef"><button id="again" class="primary" type="button">Play again</button><button id="endDiary" type="button">Diary</button><span>Illustrative model · heat thresholds from NOAA Coral Reef Watch · not a forecast</span></footer>
+    <footer class="ef"><button id="again" class="primary" type="button">Play again</button><button id="endLook" type="button">See your reef</button><button id="endDiary" type="button">Diary</button><span>Illustrative model · heat thresholds from NOAA Coral Reef Watch · not a forecast</span></footer>
   </div>`;
 }
 function drawEndMinis(others) {

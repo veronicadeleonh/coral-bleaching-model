@@ -65,7 +65,7 @@ function render() {
   $('reefName').textContent = r.colony.name;
   { const w = lookOf(r.level).where; $('reefWhere').hidden = !w; $('reefWhere').innerHTML = w && `<svg viewBox="0 0 6 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FF7A59" d="M1 0h4v1h1v3H5v1H4v2H2V5H1V4H0V1h1z"/><path fill="#F2F6E8" d="M2 2h2v1H2z"/></svg><span>${w}</span><i class="q" aria-hidden="true">?</i><span class="sr">. About this reef</span>`; }
   $('years').innerHTML = Array.from({ length: YEARS }, (_, i) => { const h = r.hist[i]; return `<i class="${h ? (feels(h.dhw) >= 8 ? 'y2' : feels(h.dhw) >= 4 ? 'y1' : 'y0') : i === r.y ? 'now' : ''}" title="${2027 + i}${h ? ` · water at ${fmtC(toC(h.dhw))}` : ''}"></i>`; }).join('');
-  $('year').textContent = 2027 + r.y; $('yn').textContent = `year ${r.y + 1} of ${YEARS}`;
+  { const y = Math.min(r.y, YEARS - 1); $('year').textContent = 2027 + y; $('yn').textContent = `year ${y + 1} of ${YEARS}`; }
   $('cov').textContent = ha(r.cover());
   $('apDots').innerHTML = teamHTML(r); $('apDots').setAttribute('aria-label', teamLabel(r)); $('apDots').title = teamLabel(r);
   $('teamNote').textContent = `${r.ap}/${r.apMax}`; $('teamNote').title = teamLabel(r);
@@ -91,6 +91,7 @@ function render() {
   drawSeabed();
 }
 function doAct(a) {
+  if (clock.phase === 'over') return;
   const c0 = reef.cover(), ap0 = reef.ap;
   { const done = reef.act(a); if (done) { popOpen = false; popLevel = 'main'; pxDive(a, ap0);      // the menu closes, so the diver can be seen at work
     flashDelta(reef.cover() - c0); if (a.t === 'release' && reef.recruits) reef.recruits[a.p] = (reef.recruits[a.p] || 0) + reef.lastRelease.n / LARVA; actions.push(a); describe(a); render(); } }

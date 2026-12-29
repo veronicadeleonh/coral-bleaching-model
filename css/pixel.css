@@ -286,3 +286,9 @@ body { font-synthesis: none; }
 .afacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 8px; } .afacts div { padding: 10px 12px; background: var(--surface-strip); } .afacts dt { font: var(--size-s)/1 var(--font-ui); color: var(--text-muted); } .afacts dd { margin: 6px 0 0; font: var(--title-s)/1 var(--font-ui); color: var(--text); }
 .about .anote { font-size: 15px; color: var(--text-muted); } .about .agame { margin: 18px 0; padding: 10px 14px; background: var(--surface-strip); border-left: 4px solid var(--advice); } .agame b { display: block; font: var(--size-l)/1.2 var(--font-ui); color: var(--advice); }
 .wsrc .ilink { padding: 0 0 0 8px; font: inherit; color: var(--text-soft); }
+/* music: the same corner on every screen */
+.sound, .sound[aria-pressed="true"] { position: fixed; z-index: 30; top: 14px; right: 16px; width: 44px; height: 44px; color: var(--text); background: var(--button); border: var(--edge); }
+.sound svg { width: 24px; height: 24px; } .sound:hover { background: var(--button-hover) !important; }
+.sound .cross { display: none; fill: var(--bad); } .sound.off .cross { display: inline; } .sound.off path:first-child { opacity: .45; }
+/* the last look, after closing the results */
+.season.over label { display: none; } .scene:has(.season.over) #globalBtns { opacity: .5; pointer-events: none; }

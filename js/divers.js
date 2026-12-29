@@ -52,7 +52,7 @@ function pxDive(a, ap0) {
   if (a.p != null && a.p >= 0 && r.tiles[a.p]) [tx, ty] = plotXY(a.p);
   else if (a.tc != null) [tx, ty] = tileXY(a.tc, a.tr, false);
   else if (a.t === 'nursery' || a.t === 'deepen') { [tx, ty] = nursPos(); ty -= 20; }
-  else if (a.t === 'collect') [tx, ty] = plotXY(Math.floor(r.tiles.length / 2));
+  else if (a.t === 'collect') return castNet(now);
   else if (a.t === 'cots') [tx, ty] = plotXY(Math.floor(hrnd(900, r.y, 1) * r.tiles.length));
   else return;      // training happens on land
   for (let k = 0; k < n; k++) {
@@ -60,8 +60,38 @@ function pxDive(a, ap0) {
     swimmers.push({ x0: x1 + side * 190, y0: -20, x1, y1: ty - 22, x2: x1 - side * 150, left: side > 0, t0: now + k * 260 });
   }
 }
+// the net: two divers stretch it over the whole reef, because the babies come from every plot. It fills at the full moon and goes up
+let net = null;
+function netEnds() { const q = reef.tiles.map((_, i) => plotXY(i)), xs = q.map((p) => p[0]); return { a: Math.max(300, Math.min(...xs) - 50), b: Math.min(860, Math.max(...xs) + 6), y: Math.min(...q.map((p) => p[1])) - 78 }; }
+function castNet(now) {
+  const e = netEnds(); net = { ...e, t0: now, full: 0, n: 0 };
+  for (const [x1, side] of [[e.a, -1], [e.b, 1]]) swimmers.push({ x0: x1 + side * 170, y0: -20, x1: x1 + side * 26, y1: e.y, x2: x1 + side * 190, left: side > 0, t0: now, water: true });
+}
+function drawNet(x, now) {
+  if (!net) return;
+  if (!reef.collecting && !net.full && !reef.larvae) { net = null; return; }
+  if (reef.spawned && !net.full) { net.full = now; net.n = Math.min(60, Math.round(reef.larvae / 3)); }
+  const open = clip((now - net.t0 - DIVE.down) / 900, 0, 1), up = net.full ? clip((now - net.full - 4200) / 1200, 0, 1) : 0;
+  if (up === 1) { net = null; return; } if (!open) return;
+  const a = Math.round(net.a / 2), b = Math.round(net.b / 2), w = b - a, y0 = Math.round(net.y / 2 - up * 60), H = 15, sag = (i) => Math.round(Math.sin((i / w) * Math.PI) * 11 + Math.sin(now / 700 + i / 14) * 1.2);
+  fxLo(x, () => {
+    x.globalAlpha = 1 - up;
+    for (let i = 0; i <= w; i++) {
+      if (Math.min(i, w - i) > open * w / 2) continue;      // it unrolls from both ends
+      const y = y0 + sag(i), h = Math.round(H * Math.min(1, Math.min(i, w - i) / 12 + 0.25));
+      x.fillStyle = 'rgba(214,240,255,.13)'; x.fillRect(a + i, y, 1, h);
+      x.fillStyle = 'rgba(235,248,255,.75)'; for (let j = 1; j < h; j++) if ((i + j) % 6 === 0 || (i - j + 600) % 6 === 0) x.fillRect(a + i, y + j, 1, 1);
+      x.fillStyle = '#06142E'; x.fillRect(a + i, y - 1, 1, 1); x.fillRect(a + i, y + h + 1, 1, 1); x.fillStyle = '#FFE2A0'; x.fillRect(a + i, y, 1, 1); x.fillRect(a + i, y + h, 1, 1);
+      if (i % 22 === 11) { x.fillStyle = '#06142E'; x.fillRect(a + i - 2, y - 3, 5, 5); x.fillStyle = '#FF7A59'; x.fillRect(a + i - 1, y - 2, 3, 3); x.fillStyle = '#FFB59E'; x.fillRect(a + i - 1, y - 2, 1, 1); }
+    }
+    const got = net.full ? Math.round(net.n * clip((now - net.full - 500) / 2200, 0, 1)) : 0;
+    for (let k = 0; k < got; k++) { const i = Math.round(12 + rnd(31, k) * (w - 24)), y = y0 + sag(i) + 3 + Math.floor(rnd(32, k) * (H - 6)); x.fillStyle = '#FF8DB6'; x.fillRect(a + i, y, 2, 2); x.fillStyle = '#FFD0E2'; x.fillRect(a + i, y, 1, 1); }
+    x.globalAlpha = 1;
+  });
+}
 function drawTeam(x) {
-  if (!reef || clock.phase === 'over') { swimmers.length = 0; return; }
+  if (!reef || clock.phase === 'over') { swimmers.length = 0; net = null; return; }
+  drawNet(x, performance.now());
   const now = performance.now(), ease = (f) => f * f * (3 - 2 * f), all = DIVE.down + DIVE.work + DIVE.up;
   for (let k = swimmers.length - 1; k >= 0; k--) {
     const s = swimmers[k], t = now - s.t0; if (t < 0) continue; if (t > all) { swimmers.splice(k, 1); continue; }
@@ -70,6 +100,6 @@ function drawTeam(x) {
     const pic = diverSprite(Math.floor(t / (working ? 260 : 130)) % 2, s.left);
     fxLo(x, () => { x.globalAlpha = Math.min(1, t / 200, (all - t) / 200); x.drawImage(pic, Math.round(px / 2) - DIVER_W / 2, Math.round(py / 2) - DIVER_H / 2); x.globalAlpha = 1; });
     for (let b = 0; b < 4; b++) { const bt = ((t + b * 210) % 840) / 840; fxRect(x, px + (s.left ? -32 : 32) + Math.sin(b * 2 + t / 200) * 5, py - 14 - bt * 46, b % 2 ? 2 : 1, b % 2 ? 2 : 1, `rgba(220,240,255,${(0.85 * (1 - bt)).toFixed(2)})`); }
-    if (working) for (let b = 0; b < 5; b++) { const bt = ((t + b * 130) % 650) / 650; fxRect(x, s.x1 + (s.left ? -26 : 26) + (b - 2) * 7 * (0.5 + bt), s.y1 + 20 - bt * 12, 1, 1, `rgba(214,190,150,${(0.9 * (1 - bt)).toFixed(2)})`); }      // sand stirred up by the hands
+    if (working && !s.water) for (let b = 0; b < 5; b++) { const bt = ((t + b * 130) % 650) / 650; fxRect(x, s.x1 + (s.left ? -26 : 26) + (b - 2) * 7 * (0.5 + bt), s.y1 + 20 - bt * 12, 1, 1, `rgba(214,190,150,${(0.9 * (1 - bt)).toFixed(2)})`); }      // sand stirred up by the hands
   }
 }
