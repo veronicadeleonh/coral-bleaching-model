@@ -42,7 +42,7 @@
           <canvas id="wprev" width="160" height="100" aria-hidden="true"></canvas>
           <div class="wtxt"><h3><span id="wname"></span> <small id="wmood"></small></h3><p id="wwhere" class="wwhere"></p><p id="wline"></p></div>
           <ul id="wstats"></ul>
-          <p id="wsrc" class="wsrc"></p>
+          <p class="wsrc"><span id="wsrc"></span> <button id="aboutMap" class="ilink" type="button">About this reef</button></p>
         </div>
       </div>
       <input id="colony" type="hidden" value="Practice Reef">
@@ -62,7 +62,7 @@
           <canvas id="seabed" width="1200" height="660" role="img" aria-label="Reef map: your plots in the middle, rubble around them. Click a plot to see what you can do."></canvas>
           <div class="hud hud-l">
             <b id="reefName" class="rname"></b>
-            <span id="reefWhere" class="rwhere" hidden></span>
+            <button id="reefWhere" class="rwhere" type="button" title="About this reef" hidden></button>
             <span><span class="num" id="year">2027</span> · <span id="yn"></span></span>
             <div class="years" id="years" aria-hidden="true" hidden></div>
             <div class="trow"><div class="tl" aria-hidden="true"><i data-s="winter">winter</i><i data-s="spring">spring</i><i data-s="summer">summer</i><i data-s="autumn">autumn</i><b id="tlMark"></b><span id="tlMoon" title="full moon">●</span></div>
@@ -102,14 +102,15 @@
             <button id="nwBtn" type="button"><span class="ring" id="nwRing"></span>
               <svg id="nwDown" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 21h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               <svg id="nwDone" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M5 12l5 5 9-10" fill="none" stroke="#9FE3B0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <span class="lwCost"><i></i></span>
+            <span class="nwl">Lower</span>
+            <span class="cost">1 dive</span>
           </div>
           <div class="lw" id="lw" hidden>
             <button id="lwBtn" type="button"><span class="ring" id="lwRing"></span>
               <svg id="icNet" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18l-3 9a6 6 0 0 1-12 0z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 6l2 13M12 6v14M17 6l-2 13M4.5 10.5h15M5.8 14.5h12.4" stroke="currentColor" stroke-width="1" fill="none"/></svg>
               <svg id="icLarva" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="8" cy="8" r="2.4"/><circle cx="15" cy="7" r="2"/><circle cx="12" cy="13" r="2.6"/><circle cx="6.5" cy="15" r="1.8"/><circle cx="17" cy="14" r="2.2"/><circle cx="11" cy="19" r="1.6"/></g></svg>
               <b id="lwNum"></b></button>
-            <span class="lwCost" id="lwCost" aria-hidden="true"></span>
+            
           </div>
           <div id="plotHeat" aria-hidden="true"></div>
         </div>
@@ -133,7 +134,7 @@
               <li><b>Tolerant</b> corals (after research): branching corals that take water ~0.5 °C warmer.</li>
               <li><b>Algae</b> take the place of dead coral and slow its growth. Clearing them makes room for coral to come back. Think of them as weeds.</li>
               <li><b>Crown-of-thorns starfish</b> eat 15 % of the coral every year until you remove them.</li>
-              <li><b>The nursery</b> is a floating frame where pieces of coral grow. Every autumn it gives you cuttings (coral fragments) to plant. A very hot summer damages it and it gives half.</li>
+              <li><b>The nursery</b> is a bank of sand with coral trees, where pieces of coral grow. Every autumn it gives you cuttings (coral fragments) to plant. A very hot summer damages it and it gives half.</li>
               <li><b>When to plant</b>: in autumn and winter the water is cool and a cutting has months to take root. What you plant in spring reaches summer fragile, and almost half dies.</li>
               <li><b>Baby corals</b> are called larvae. Corals release them on a full-moon night in spring: this is the spawning. They only settle on clean rock, so clear algae in winter or spring, before the full moon.</li>
               <li><b>Bleaching alert</b>: some springs NOAA warns of a very hot summer (sometimes wrongly). You can lower the nursery into deep water so it isn’t damaged.</li>
@@ -155,6 +156,7 @@
     </div>
   </details>
   </dialog>
+  <dialog id="aboutDlg" class="dlg about" aria-labelledby="aboutT"><button class="x" data-close type="button" aria-label="Close">✕</button><div id="aboutBody"></div></dialog>
   <dialog id="diaryDlg" class="dlg"><button class="x" data-close type="button" aria-label="Close">✕</button>
           <h2>Live coral and heat by year</h2>
           <canvas id="chart" width="900" height="240" aria-label="Coral cover and heat stress by year"></canvas>
@@ -178,11 +180,14 @@
 <script src="js/places.js"></script>
 <script src="js/pixel.js"></script>
 <script src="js/floor.js"></script>
+<script src="js/nursery.js"></script>
 <script src="js/pixel-ui.js"></script>
+<script src="js/divers.js"></script>
 <script src="js/season.js"></script>
 <script src="js/hud.js"></script>
 <script src="js/world-land.js"></script>
 <script src="js/world.js"></script>
+<script src="js/about.js"></script>
 <script src="js/intro.js"></script>
 <script src="js/tutorial.js"></script>
 </body>

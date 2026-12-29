@@ -32,7 +32,6 @@ h2 { font: 17px var(--font-ui); letter-spacing: 0; color: var(--text-muted); }
 .ic { width: 34px; height: 30px; background: var(--button); border: var(--edge); box-shadow: inset 2px 2px 0 var(--button-hi), inset -2px -2px 0 var(--button-lo); }
 .ic svg { width: 14px; height: 14px; }
 .ic[aria-pressed="true"] { background: var(--action); border-color: var(--outline); color: var(--text-on-bright); }
-.dots i { width: 12px; height: 12px; border: 2px solid var(--highlight); }
 .res .small { font: 15px var(--font-ui); color: var(--text-muted); }
 /* feed: icon + a few words */
 .feed li { display: flex; align-items: center; gap: 10px; padding: 8px 10px !important; font: var(--size-l)/1.05 var(--font-ui); border-left-width: 3px !important; animation: none; }
@@ -83,7 +82,7 @@ body.playing .scenewrap { border: none !important; box-shadow: none !important; 
 .gbtns .act:disabled { background: var(--button); box-shadow: none; opacity: .55; cursor: not-allowed; }
 .gbtns .act.alert { background: var(--urgent); box-shadow: inset 3px 3px 0 var(--urgent-hi), inset -3px -3px 0 var(--urgent-lo), 4px 4px 0 var(--outline); }
 .gbtns .act.alert:hover:not(:disabled) { background: var(--urgent-hover); }
-.gdone { display: flex; align-items: center; gap: 8px; width: 300px; padding: 4px 10px; font: var(--size-m) var(--font-ui); color: var(--good); background: var(--surface-strip); }
+.gdone { display: flex; align-items: center; gap: 8px; padding: 4px 10px; font: var(--size-m) var(--font-ui); color: var(--good); background: var(--surface-strip); }
 .feed li { background: var(--surface-strip) !important; box-shadow: none !important; border: none !important; border-left: 4px solid var(--bevel-hi) !important; padding: 6px 10px !important; }
 .feed li.good { border-left-color: var(--good) !important; } .feed li.bad { border-left-color: var(--action) !important; } .feed li.tip { border-left-color: var(--highlight) !important; } .feed li.news { border-left-color: var(--warn) !important; }
 /* larvae: after pressing the button, say what to do next */
@@ -95,7 +94,9 @@ body.armed #armHint { display: block; }
 body.armed .scene, body.armed .scene canvas { cursor: crosshair; }
 @media (prefers-reduced-motion: reduce) { #armHint { animation: none; } }
 /* larvae group + nursery button: same top line */
-.lw, .nw { top: 22% !important; }
+.lw { top: 22% !important; }
+/* lowering the nursery: only there while it can be done, right where the trees will go */
+.nw { left: 55.7% !important; top: 21% !important; }
 #lw { gap: 6px; }
 #lw .lwrow { display: flex; gap: 10px; padding: 6px; background: var(--drop); border: var(--edge); }
 #lw .lwb { display: grid; justify-items: center; gap: 2px; }
@@ -212,7 +213,9 @@ h1, h3, .rname, .big, .cmd h3, #end .eh h1, #end .ek b, #end .ew b, #coach h3, .
 .chip.tagi svg { flex: 0 0 auto; }
 @media (max-width: 1400px) { .side { width: 272px !important; } .gbtns .act .t { font-size: var(--size-l); } .gbtns .act .cost { padding: 3px 4px; } }
 /* where the reef is */
-.rwhere { display: flex; align-items: center; gap: 6px; color: var(--place, var(--highlight)); font-size: var(--size-m); }
+.rwhere, .rwhere:hover:not(:disabled) { display: flex; align-items: center; gap: 6px; align-self: flex-start; padding: 0; background: none; border: 0; box-shadow: none; color: var(--place, var(--highlight)); font: var(--size-m)/1.15 var(--font-ui); text-align: left; }
+.rwhere .q { width: 16px; height: 16px; font: normal var(--size-xs)/16px var(--font-ui); text-align: center; color: var(--text-on-bright); background: var(--place, var(--highlight)); }
+.rwhere:hover span:first-of-type { text-decoration: underline; text-underline-offset: 3px; }
 .rwhere[hidden] { display: none; }
 .rwhere svg { width: 12px; height: 16px; flex: none; }
 #lw .lwt { color: var(--text); }
@@ -257,8 +260,6 @@ body { font-synthesis: none; }
 .pop button { width: 100%; padding: 7px 10px; grid-template-columns: 32px 1fr auto; column-gap: 10px; row-gap: 1px; justify-items: start; align-items: center; text-align: left; }
 .pop button .ico { grid-row: 1 / 3; }
 .pop button .lbl { font: var(--size-l)/1.1 var(--font-ui); }
-.pop button .dots { justify-self: end; }
-.pop button .dots i { width: 9px; height: 9px; }
 .pop button .why { grid-column: 2 / 4; font: 500 var(--size-xs)/1.25 var(--font-read); color: var(--text-soft); }
 .pop button .why b { font-weight: 600; }
 .v-good, .pop button .why.v-good { color: var(--good); } .pop button .why.v-warn { color: var(--warn); } .pop button .why.v-no { color: var(--text-muted); }
@@ -272,3 +273,16 @@ body { font-synthesis: none; }
 /* the two lines under Catch and Place sit straight on the water: a strip keeps them readable in every reef */
 #lw .lwt, #lw .lwn { padding: 3px 10px 4px; background: var(--surface-strip); }
 #lw .lwn { margin-top: -6px; min-width: 60px; text-align: center; }
+#nw .nwl { margin-top: 12px; padding: 2px 8px 3px; font: var(--size-s)/1 var(--font-ui); color: var(--text); background: var(--surface-strip); }
+.pop button .lbl small { margin-left: 6px; font: var(--size-s)/1 var(--font-ui); color: var(--text-muted); }
+/* what an action costs, always in words: 1 dive, 2 dives */
+.lw .cost, .pop button .cost { padding: 2px 6px 3px; font: var(--size-s)/1 var(--font-ui); color: var(--highlight); background: var(--outline); white-space: nowrap; }
+.pop button .cost { justify-self: end; } .pop button:disabled .cost { color: var(--text-muted); }
+/* the side panels follow the window, not the scene, when the window is short (--out, set in js/hud.js) */
+.hud-l { left: calc(12px - var(--out, 0px)); } .thermo { left: calc(14px - var(--out, 0px)); } .livechart { left: calc(12px - var(--out, 0px)); } .side { right: calc(10px - var(--out, 0px)); } .corner-help { right: calc(16px - var(--out, 0px)); }
+/* about this reef */
+.about { max-width: 540px; } .about h1 { margin: 6px 0 12px; font-size: var(--title-l); } .about small { font: var(--size-m)/1.2 var(--font-ui); }
+.about p { margin: 0 0 12px; font: 17px/1.45 var(--font-read); } .about a { color: var(--highlight); }
+.afacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 8px; } .afacts div { padding: 10px 12px; background: var(--surface-strip); } .afacts dt { font: var(--size-s)/1 var(--font-ui); color: var(--text-muted); } .afacts dd { margin: 6px 0 0; font: var(--title-s)/1 var(--font-ui); color: var(--text); }
+.about .anote { font-size: 15px; color: var(--text-muted); } .about .agame { margin: 18px 0; padding: 10px 14px; background: var(--surface-strip); border-left: 4px solid var(--advice); } .agame b { display: block; font: var(--size-l)/1.2 var(--font-ui); color: var(--advice); }
+.wsrc .ilink { padding: 0 0 0 8px; font: inherit; color: var(--text-soft); }

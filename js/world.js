@@ -43,7 +43,7 @@ function pickReef(id) {
   $('wwhere').textContent = l ? look.where : 'A made-up reef in mild water'; $('wline').textContent = c.line;
   $('wstats').innerHTML = l ? threats(l).map(([ic, t, n]) => `<li aria-label="${t}: ${n} of 3">${ic.length === 1 ? ICON[ic] : pxIcon(ic, 24)}<span>${t}</span><i class="pips">${[1, 2, 3].map((k) => `<b class="${k <= n ? 'on' : ''}"></b>`).join('')}</i></li>`).join('')
     : [['P', 'Plant coral'], ['A', 'Clear algae'], ['larva', 'Raise baby corals'], ['moon', 'Follow the seasons']].map(([ic, t]) => `<li>${ic.length === 1 ? ICON[ic] : pxIcon(ic, 24)}<span>${t}</span></li>`).join('');
-  $('wsrc').textContent = l ? `Heat, coral and algae from ${l.facts.surveys} Reef Check surveys, ${l.facts.years[0]}–${l.facts.years[1]}` : ''; $('wsrc').hidden = !l;
+  $('wsrc').textContent = l ? `Heat, coral and algae from ${l.facts.surveys} Reef Check surveys, ${l.facts.years[0]}–${l.facts.years[1]}` : ''; $('wsrc').parentNode.hidden = !l;
   $('go').textContent = l ? 'Dive in · 2027' : 'Start practice';
 }
 // the practice tile: a tiny reef of its own, on calm water

@@ -15,6 +15,8 @@
   const hud = document.querySelector('.hud-l');
   window.placeThermo = () => {
     const t = $('thermo'); if (!t || !hud) return;
+    // a short window leaves room at both sides of the scene: the panels move out into it
+    scene.style.setProperty('--out', `${Math.min(90, Math.max(0, Math.round(scene.getBoundingClientRect().left)))}px`);
     const gap = 16, total = hud.offsetHeight + gap + t.offsetHeight + gap + lc.offsetHeight;
     const top = Math.max(10, Math.round((scene.clientHeight - total) / 2));
     hud.style.top = top + 'px'; t.style.top = (top + hud.offsetHeight + gap) + 'px'; lc.style.top = (top + hud.offsetHeight + gap + t.offsetHeight + gap) + 'px';

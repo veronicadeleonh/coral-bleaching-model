@@ -1,16 +1,17 @@
 // ───────── how each real reef looks: water, sand, corals, fish and what stands around it ─────────
 // Only the looks live here; the rules of each level are in js/levels.js. BASE_LOOK is the practice reef.
 const BASE_LOOK = { where: '', accent: '#73E9FB', water: ['#2C6FD6', '#17438C', '#0E2E66'], deep: '#1e3c6e', sand: ['#a89270', '#b6a27c'], rubble: '#6a707c', bits: '#b8b2a6', branch: ['branch', 'branch', 'table'], fish: ['small', ['#FFB067', '#73E9FB']] };
+// around: things on the sea floor, in the two places no panel covers: left of the reef, and the bottom right corner
 const LOOKS = {
   // clear turquoise water over desert sand, pink cauliflower corals, clouds of orange anthias, a wreck
   'red-sea': { where: 'Egypt · 28.4° N, 34.5° E', accent: '#FFB27A', water: ['#2BB3CC', '#12708F', '#0A3B5A'], deep: '#14506e', sand: ['#cf9f5e', '#e3bb7c'], rubble: '#8c6a56', bits: '#d8b08a', branch: ['cauli', 'cauli', 'branch'], fish: ['small', ['#FF8A3C', '#FF8A3C', '#FF6FA8']], fishN: 1.8,
-    around: [['tube', 176, 292], ['fan', 226, 290], ['wreck', 436, 296]] },
+    around: [['fan', 108, 217], ['tube', 122, 225], ['wreck', 530, 307]] },
   // green, cloudier water, white limestone, elkhorn and brain corals (no table corals in the Caribbean), sea fans and tube sponges
   'jamaica': { where: 'Caribbean Sea · 18.3° N, 77.4° W', accent: '#FFD84A', water: ['#3FA98C', '#1B6A5C', '#0B3C3C'], deep: '#1c5650', sand: ['#cdc6ae', '#e6e0cb'], rubble: '#5f6f5c', bits: '#a9b58f', branch: ['branch'], fish: ['tang', ['#4C7BFF', '#FFD84A']],
-    around: [['fan', 182, 294], ['fan', 224, 291], ['tube', 204, 299], ['fan', 398, 298], ['barrel', 432, 299], ['tube', 462, 296], ['fan', 492, 299]] },
+    around: [['fan', 108, 217], ['tube', 122, 225], ['tube', 486, 303], ['fan', 510, 300], ['barrel', 534, 309], ['fan', 556, 303]] },
   // deep blue, table and staghorn corals, giant clams and a green turtle
   'great-barrier-reef': { where: 'Australia · 18.6° S, 146.5° E', accent: '#A9BEFF', water: ['#3D6BE6', '#1C3796', '#0D1C55'], deep: '#1c2f78', sand: ['#b9ad96', '#d0c5ad'], rubble: '#666a92', bits: '#a7abd0', branch: ['table', 'table', 'branch'], fish: ['clown', ['#FF7A2F', '#FF7A2F', '#FFE066']],
-    around: [['clam', 186, 296], ['stag', 222, 292], ['stag', 400, 297], ['clam', 436, 301], ['stag', 476, 296], ['turtle', 196, 104]] },
+    around: [['stag', 110, 217], ['clam', 126, 225], ['stag', 490, 303], ['clam', 520, 309], ['stag', 552, 304], ['turtle', 196, 104]] },
 };
 const lookOf = (level) => LOOKS[Object.keys(LEVELS).find((k) => LEVELS[k] === level)] || BASE_LOOK;
 
@@ -44,7 +45,7 @@ const DECOR = {
   // the bow of a sunken ship, tilted, with rust and a mast
   wreck(x, cx, cy) {
     const K = '#1a0f12', A = '#7d4a38', B = '#5b352e', H = '#b06a45';
-    for (let i = 0; i < 104; i++) { const px = cx - 58 + i, t = i / 104, top = Math.round(cy - 13 - t * 17 - (i > 84 ? (i - 84) * 0.25 : 0)), bot = Math.round(cy + 3 - (i > 70 ? (i - 70) * 0.62 : 0)); if (bot <= top) continue;
+    for (let i = 0; i < 122; i++) { const px = cx - 58 + i, t = i / 104, top = Math.round(cy - 13 - t * 17 - (i > 84 ? (i - 84) * 0.25 : 0)), bot = Math.round(cy + 3 - (i > 64 ? ((i - 64) / 57) ** 1.7 * 44 : 0)); if (bot <= top + 1) { x.fillStyle = K; x.fillRect(px, top - 1, 1, 3); continue; }      // the keel curves up to the tip of the bow
       x.fillStyle = B; x.fillRect(px, top, 1, bot - top); x.fillStyle = A; x.fillRect(px, top + 3, 1, Math.max(0, Math.round((bot - top) * 0.45))); x.fillStyle = H; x.fillRect(px, top, 1, 2); x.fillStyle = K; x.fillRect(px, top - 1, 1, 1); x.fillRect(px, bot, 1, 1);
       if (rnd(5, 1, i) > 0.62) { x.fillStyle = rnd(5, 2, i) > 0.5 ? H : K; x.fillRect(px, top + 4 + Math.floor(rnd(5, 3, i) * Math.max(1, bot - top - 7)), 2, 1); } }
     for (let i = 0; i < 5; i++) { const px = cx - 30 + i * 13, y = Math.round(cy - 12 - ((px - cx + 58) / 104) * 17 + 6); x.fillStyle = K; x.fillRect(px, y, 4, 4); x.fillStyle = '#2f6d80'; x.fillRect(px + 1, y + 1, 2, 2); }

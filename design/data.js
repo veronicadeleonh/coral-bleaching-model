@@ -256,10 +256,10 @@ const DATA = {
    "raw": "var(--foam)",
    "note": "anything to read: titles, numbers, sentences",
    "group": "Text",
-   "uses": 39,
+   "uses": 41,
    "files": {
     "css/base.css": 11,
-    "css/pixel.css": 12,
+    "css/pixel.css": 14,
     "css/intro.css": 10,
     "js/hud.js": 6
    }
@@ -269,9 +269,9 @@ const DATA = {
    "raw": "var(--mist-300)",
    "note": "a second line under a title",
    "group": "Text",
-   "uses": 11,
+   "uses": 12,
    "files": {
-    "css/pixel.css": 5,
+    "css/pixel.css": 6,
     "css/intro.css": 2,
     "js/hud.js": 4
    }
@@ -281,11 +281,12 @@ const DATA = {
    "raw": "var(--mist-500)",
    "note": "labels, units, sources",
    "group": "Text",
-   "uses": 34,
+   "uses": 38,
    "files": {
-    "css/base.css": 13,
-    "css/pixel.css": 14,
+    "css/base.css": 12,
+    "css/pixel.css": 18,
     "css/intro.css": 1,
+    "js/divers.js": 1,
     "js/hud.js": 4,
     "js/map.js": 2
    }
@@ -295,10 +296,10 @@ const DATA = {
    "raw": "var(--ink)",
    "note": "on coral, aqua, yellow or paper",
    "group": "Text",
-   "uses": 16,
+   "uses": 17,
    "files": {
     "css/base.css": 2,
-    "css/pixel.css": 10,
+    "css/pixel.css": 11,
     "css/intro.css": 4
    }
   },
@@ -339,9 +340,9 @@ const DATA = {
    "raw": "var(--navy-800)",
    "note": "panels, dialogs, cards",
    "group": "Surfaces",
-   "uses": 10,
+   "uses": 11,
    "files": {
-    "css/base.css": 2,
+    "css/base.css": 3,
     "css/pixel.css": 5,
     "css/intro.css": 3
    }
@@ -363,9 +364,9 @@ const DATA = {
    "raw": "rgba(2, 10, 26, .75)",
    "note": "flat information: messages, tags, results. Dark enough to read over pale sand",
    "group": "Surfaces",
-   "uses": 6,
+   "uses": 9,
    "files": {
-    "css/pixel.css": 6
+    "css/pixel.css": 9
    }
   },
   {
@@ -393,9 +394,9 @@ const DATA = {
    "raw": "var(--ink)",
    "note": "the dark line around every object",
    "group": "Edges",
-   "uses": 29,
+   "uses": 30,
    "files": {
-    "css/pixel.css": 25,
+    "css/pixel.css": 26,
     "css/intro.css": 3,
     "css/tokens.css": 1
    }
@@ -649,10 +650,10 @@ const DATA = {
    "raw": "var(--aqua)",
    "note": "your reef, what is selected, the season you are in",
    "group": "Meaning",
-   "uses": 31,
+   "uses": 29,
    "files": {
-    "css/base.css": 10,
-    "css/pixel.css": 12,
+    "css/base.css": 6,
+    "css/pixel.css": 14,
     "css/intro.css": 1,
     "js/hud.js": 7,
     "js/map.js": 1
@@ -721,9 +722,9 @@ const DATA = {
    "raw": "var(--cream)",
    "note": "what is worth doing this season",
    "group": "Meaning",
-   "uses": 2,
+   "uses": 4,
    "files": {
-    "css/pixel.css": 2
+    "css/pixel.css": 4
    }
   },
   {
@@ -880,10 +881,10 @@ const DATA = {
    "raw": "'Jersey 20', ui-monospace, monospace",
    "note": "buttons, labels, numbers",
    "group": "Fonts",
-   "uses": 63,
+   "uses": 72,
    "files": {
     "css/base.css": 7,
-    "css/pixel.css": 50,
+    "css/pixel.css": 59,
     "css/intro.css": 6
    }
   },
@@ -892,9 +893,9 @@ const DATA = {
    "raw": "'Chakra Petch', system-ui, sans-serif",
    "note": "anything read as a sentence",
    "group": "Fonts",
-   "uses": 10,
+   "uses": 11,
    "files": {
-    "css/pixel.css": 6,
+    "css/pixel.css": 7,
     "css/intro.css": 4
    }
   },
@@ -903,10 +904,10 @@ const DATA = {
    "raw": "14px",
    "note": "smallest allowed",
    "group": "Type sizes",
-   "uses": 16,
+   "uses": 17,
    "files": {
     "css/base.css": 4,
-    "css/pixel.css": 11,
+    "css/pixel.css": 12,
     "css/intro.css": 1
    }
   },
@@ -915,10 +916,10 @@ const DATA = {
    "raw": "16px",
    "note": "",
    "group": "Type sizes",
-   "uses": 11,
+   "uses": 15,
    "files": {
     "css/base.css": 1,
-    "css/pixel.css": 9,
+    "css/pixel.css": 13,
     "css/intro.css": 1
    }
   },
@@ -927,10 +928,10 @@ const DATA = {
    "raw": "18px",
    "note": "",
    "group": "Type sizes",
-   "uses": 14,
+   "uses": 15,
    "files": {
     "css/base.css": 2,
-    "css/pixel.css": 11,
+    "css/pixel.css": 12,
     "css/intro.css": 1
    }
   },
@@ -939,10 +940,10 @@ const DATA = {
    "raw": "20px",
    "note": "the interface's base size",
    "group": "Type sizes",
-   "uses": 21,
+   "uses": 22,
    "files": {
     "css/base.css": 1,
-    "css/pixel.css": 15,
+    "css/pixel.css": 16,
     "css/intro.css": 5
    }
   },
@@ -963,9 +964,9 @@ const DATA = {
    "raw": "26px",
    "note": "cards and notes",
    "group": "Type sizes",
-   "uses": 4,
+   "uses": 5,
    "files": {
-    "css/pixel.css": 4
+    "css/pixel.css": 5
    }
   },
   {
@@ -983,9 +984,9 @@ const DATA = {
    "raw": "46px",
    "note": "dialogs and the map",
    "group": "Type sizes",
-   "uses": 2,
+   "uses": 3,
    "files": {
-    "css/pixel.css": 1,
+    "css/pixel.css": 2,
     "css/intro.css": 1
    }
   }
@@ -1127,6 +1128,72 @@ const DATA = {
     ],
     [
      "#9FE3B0",
+     1
+    ]
+   ]
+  },
+  {
+   "file": "js/divers.js",
+   "art": "the divers",
+   "values": [
+    [
+     "#17577A",
+     3
+    ],
+    [
+     "#8FA3B5",
+     3
+    ],
+    [
+     "#F0B48A",
+     2
+    ],
+    [
+     "#73E9FB",
+     1
+    ],
+    [
+     "#C4F7FF",
+     1
+    ],
+    [
+     "#3FB4D6",
+     1
+    ],
+    [
+     "#1F6E98",
+     1
+    ],
+    [
+     "#06142E",
+     1
+    ],
+    [
+     "#D3DBE1",
+     1
+    ],
+    [
+     "#F2F6E8",
+     1
+    ],
+    [
+     "#BFF4FF",
+     1
+    ],
+    [
+     "#FFFFFF",
+     1
+    ],
+    [
+     "#7FC4E0",
+     1
+    ],
+    [
+     "#2A3644",
+     1
+    ],
+    [
+     "#9AA6B0",
      1
     ]
    ]
@@ -1282,26 +1349,6 @@ const DATA = {
      3
     ],
     [
-     "#73E9FB",
-     2
-    ],
-    [
-     "rgba(220,235,245,.35)",
-     2
-    ],
-    [
-     "#F2FAFC",
-     2
-    ],
-    [
-     "rgba(6,22,52,.85)",
-     2
-    ],
-    [
-     "#FFB067",
-     2
-    ],
-    [
      "#FFC2CC",
      2
     ],
@@ -1322,39 +1369,11 @@ const DATA = {
      2
     ],
     [
-     "rgba(220,235,245,.55)",
-     1
-    ],
-    [
-     "#2A3644",
-     1
-    ],
-    [
-     "#D3DBE1",
-     1
-    ],
-    [
-     "#9AA6B0",
-     1
-    ],
-    [
-     "rgba(217,228,236,.35)",
-     1
-    ],
-    [
-     "rgba(217,228,236,.85)",
-     1
-    ],
-    [
-     "#4A76B4",
-     1
-    ],
-    [
-     "rgba(242,250,252,.85)",
-     1
-    ],
-    [
      "#FF8A6A",
+     1
+    ],
+    [
+     "#FFB067",
      1
     ],
     [
@@ -1398,6 +1417,10 @@ const DATA = {
      1
     ],
     [
+     "rgba(6,22,52,.85)",
+     1
+    ],
+    [
      "rgba(232,69,42,.18)",
      1
     ],
@@ -1416,28 +1439,66 @@ const DATA = {
    ]
   },
   {
+   "file": "js/nursery.js",
+   "art": "the nursery drawing",
+   "values": [
+    [
+     "#020A1A",
+     4
+    ],
+    [
+     "#06142E",
+     2
+    ],
+    [
+     "#FFFFFF",
+     2
+    ],
+    [
+     "rgba(4,14,34,.35)",
+     1
+    ],
+    [
+     "#2A3644",
+     1
+    ],
+    [
+     "#9AA6B0",
+     1
+    ],
+    [
+     "#D3DBE1",
+     1
+    ],
+    [
+     "#F2F6E8",
+     1
+    ],
+    [
+     "rgba(4,14,34,.25)",
+     1
+    ],
+    [
+     "#000000",
+     1
+    ],
+    [
+     "#73E9FB",
+     1
+    ]
+   ]
+  },
+  {
    "file": "js/pixel-ui.js",
    "art": "icon colours",
    "values": [
     [
-     "#F2F6E8",
-     4
-    ],
-    [
      "#FF7A59",
-     3
-    ],
-    [
-     "#8DB4D9",
-     3
+     2
     ],
     [
      "#FFB067",
-     2
-    ],
-    [
-     "#73E9FB",
-     2
+     1
     ],
     [
      "#D9A55A",
@@ -1460,19 +1521,31 @@ const DATA = {
      1
     ],
     [
+     "#73E9FB",
+     1
+    ],
+    [
+     "#F2F6E8",
+     1
+    ],
+    [
      "#9FE3B0",
      1
     ],
     [
-     "#7FD3A0",
+     "#8DB4D9",
      1
     ],
     [
-     "rgba(191,244,255,.35)",
+     "#06142E",
      1
     ],
     [
-     "#020A1A",
+     "#BFF4FF",
+     1
+    ],
+    [
+     "#2E86B0",
      1
     ]
    ]
@@ -1989,15 +2062,15 @@ const DATA = {
   ],
   [
    "15px",
-   17
+   18
   ],
   [
    "16px",
-   1
+   2
   ],
   [
    "17px",
-   9
+   10
   ],
   [
    "18px",
@@ -2075,15 +2148,15 @@ const DATA = {
   ],
   [
    "2px",
-   17
+   18
   ],
   [
    "3px",
-   10
+   11
   ],
   [
    "4px",
-   28
+   27
   ],
   [
    "5px",
@@ -2091,7 +2164,7 @@ const DATA = {
   ],
   [
    "6px",
-   46
+   50
   ],
   [
    "7px",
@@ -2099,7 +2172,7 @@ const DATA = {
   ],
   [
    "8px",
-   31
+   34
   ],
   [
    "9px",
@@ -2107,15 +2180,15 @@ const DATA = {
   ],
   [
    "10px",
-   35
+   38
   ],
   [
    "12px",
-   18
+   22
   ],
   [
    "14px",
-   14
+   15
   ],
   [
    "16px",
@@ -2123,7 +2196,7 @@ const DATA = {
   ],
   [
    "18px",
-   9
+   11
   ],
   [
    "20px",
@@ -2209,14 +2282,14 @@ const DATA = {
   }
  ]
 };
-const PXPAL = { 1: '#FFB067', 2: '#D9A55A', 3: '#FF7A59', 4: '#8FBF6A', 5: '#FFC2CC', 6: '#F6F1D9', 7: '#B7A6E0', 8: '#FF7A59', 9: '#73E9FB', a: '#F2F6E8', b: '#9FE3B0', c: '#8DB4D9' };
+const PXPAL = { 1: '#FFB067', 2: '#D9A55A', 3: '#FF7A59', 4: '#8FBF6A', 5: '#FFC2CC', 6: '#F6F1D9', 7: '#B7A6E0', 8: '#FF7A59', 9: '#73E9FB', a: '#F2F6E8', b: '#9FE3B0', c: '#8DB4D9', k: '#06142E', w: '#BFF4FF', d: '#2E86B0' };
 const PXI = {
   B: ['..1.....1...', '..1..1..1.1.', '.1.1.1.1.1..', '..1.1.11.1..', '...111..1...', '....1.11....', '....111.....', '.....1......', '.....1......', '.....1......', '.....1......', '............'],
   M: ['............', '............', '............', '....2222....', '..22222222..', '.22.22.22.2.', '.2222222222.', '22.22.22.222', '222222222222', '............', '............', '............'],
   T: ['..7.....7...', '..7..7..7.7.', '.7.7.7.7.7..', '..7.7.77.7..', '...777..7...', '....7.77....', '....777.....', '.....7......', '.....7......', '.....7......', '.....7......', '............'],
   A: ['3.........3.', '.3..4..4.3..', '..3.4.4.3...', '..43.4.3....', '..4.33.4....', '..4.33.4....', '..43..3.4...', '.4.3..4.3...', '.4..3.4..3..', '.4...34...3.', '..4...4....3', '............'],
   P: ['....1..1..b.', '.1..1.1..bbb', '..1.11....b.', '...11.1.....', '....1.11....', '.....11.....', '.....1......', '.....1......', '..22222222..', '.2222222222.', '............', '............'],
-  N: ['aaaaaaaaaaaa', '.a...a...a..', '.a...a...a..', '.1...a...1..', '.a...1...a..', '.1...a...1..', '.a...1...a..', '.1...a...1..', '.....1...b..', '........bbb.', '.........b..', '............'],
+  N: ['.....11.....', '.....aa.....', '..aaaaaaaa..', '..1..aa..1..', '..1..aa..1..', '.aaaaaaaaaa.', '.1...aa...1.', '.1...aa...1.', '.....aa..b..', '.....aa.bbb.', '...cccc..b..', '............'],
   S: ['....9.......', '....9.......', '..99999.....', '....9.......', '....9.......', '.........c..', '.......ccc..', '.....ccccc..', '...ccccccc..', '.ccccccccc..', 'cccccccccc..', '............'],
   net: ['............', '.5555555555.', '.5.5.5.5.5..', '..5.5.5.5.5.', '..55555555..', '...5.5.5.5..', '...5.5.5.5..', '....55555...', '.....555....', '............', '............', '............'],
   moon: ['....6666....', '..66666666..', '.6666666666.', '.66666666.6.', '666666666666', '666666666666', '6666.6666666', '666666666666', '.6666666666.', '.6666666666.', '..66666666..', '....6666....'],
@@ -2224,7 +2297,7 @@ const PXI = {
   storm: ['............', '...aaaaa....', '..a.....a...', '.a..aaa..a..', '.a.a...a.a..', '.a.a.a.a.a..', '.a.a..a..a..', '.a..aa..a...', '..a....a....', '...aaaa.....', '............', '............'],
   star: ['.....3......', '.....3......', '....333.....', '33333333333.', '.3333333333.', '..3333333...', '..333.333...', '.333...333..', '.33.....33..', '.3.......3..', '............', '............'],
   larva: ['............', '..5...5.....', '.555.555....', '..5...5..5..', '........555.', '....5....5..', '...555......', '....5...5...', '.......555..', '..5.....5...', '.555........', '..5.........'],
-  diver: ['....999.....', '...9aaa9....', '...9a9a9....', '...9aaa9....', '....999.....', '..9999999...', '.9.99999.9..', '...99999....', '...9...9....', '...9...9....', '..99...99...', '............'],
+  diver: ['....9999....', '..99999999..', '.9999999999.', '.9kkkkkkkk9.', '.kkwwaawwkk.', '.9kwaawwwk9.', '.9kkkddkkk9.', '.d9kkddkk9d.', '..d999999d..', '..dkk99kkd..', '...dk99kd...', '....dddd....'],
   warn: ['.....33.....', '.....33.....', '....3333....', '....3aa3....', '...33aa33...', '...33aa33...', '..333aa333..', '..33333333..', '.3333aa3333.', '.3333aa3333.', '333333333333', '............'],
   plus: ['............', '.....bb.....', '.....bb.....', '.....bb.....', '.bbbbbbbbbb.', '.bbbbbbbbbb.', '.....bb.....', '.....bb.....', '.....bb.....', '............', '............', '............'],
   news: ['............', 'cccccccccc..', 'caaaaaaaac..', 'ca.cc.cc.c..', 'caaaaaaaac..', 'ca.cccc..c..', 'caaaaaaaac..', 'ca.ccc.cc.c.', 'caaaaaaaacc.', 'cccccccccc..', '............', '............'],

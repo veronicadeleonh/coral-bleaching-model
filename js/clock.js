@@ -81,7 +81,7 @@ function enterSeason(name) {
       if (e.t === 'larvaeLost') say(`The ${e.n} baby corals you didn’t place don’t survive into autumn.`, 'bad');
       if (e.t === 'expandOpen') say(`Your reef passes ${ha(EXPAND_AT)} of live coral. You can now stabilize the rubble next to your plots and add new ones: click a grey tile. Deeper tiles warm up less.`, 'tip');
       if (e.t === 'ledger') { const [sum, tip] = yearSummary(e.L); say(sum, 'sum'); if (tip && tip !== lastTip) say(tip, 'tip'); lastTip = tip; }
-      if (e.t === 'harvest' && e.n) floatText(NURS.cx, NURS.top + NURS.len + 6, `+${e.n} cuttings`, '#9FE3B0');
+      if (e.t === 'harvest' && e.n) floatText(NURS.cx, NURS.cy - 60, `+${e.n} cuttings`, '#9FE3B0');
       if (e.t === 'harvest') say(`The nursery gives you ${e.n} cuttings${r._L.deepSaved ? ': in deep water it escaped the heat' : r._L.dhw > 8 ? ', half the usual because of the heat' : ''}.`, e.n ? 'good' : '');
     }
     seasonTip('autumn'); holdSeason();
@@ -94,6 +94,7 @@ function enterSeason(name) {
     if (r.y === 10 || r.y === 20) say(`News from ${2027 + r.y}: ${NEWS[r.world][r.y === 10 ? 0 : 1]}`, 'news');
     r.startYear(); clock.t = 0; clock.phase = 'winter'; clock.step = 0;
     if (r.bonus) say('A healthy reef attracts volunteer divers: +1 dive this year.', 'good');
+    if (r.volunteers > (r.volSeen || 0)) { r.volSeen = r.volunteers; say('Your new volunteers start diving: +1 dive every year.', 'good'); }
     seasonTip('winter'); holdSeason();
     render();
   }
@@ -108,7 +109,7 @@ function updateNurseryWidget() {
   const r = reef; if (!r) return;
   const s0 = SEASONS[0][1], s1 = s0 + SEASONS[1][1], t = clock.t;
   const on = clock.phase === 'spring' && r.alert && !r.deep, p = on ? clip((s1 - t) / (s1 - s0), 0, 1) : 0;
-  $('nw').classList.toggle('on', on); $('nw').classList.toggle('wait', !on && !r.deep);
+  $('nw').hidden = !on; $('nw').classList.toggle('on', on); $('nw').classList.toggle('wait', !on && !r.deep);
   $('nwDown').style.display = r.deep ? 'none' : ''; $('nwDone').style.display = r.deep ? '' : 'none';
   $('nwRing').style.setProperty('--p', p.toFixed(3));
   $('nwBtn').disabled = !on || r.ap < 1;

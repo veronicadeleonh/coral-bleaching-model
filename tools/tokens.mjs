@@ -15,7 +15,7 @@ for (const f of all) { const src = read(f);
   for (const t of tokens) { const n = (src.match(new RegExp(`var\\(${t.name}[),]|['"]${t.name}['"]`, 'g')) || []).length; if (n) { t.uses += n; t.files[f] = n; } } }
 
 // values written by hand. Drawings keep their own colours on purpose: sprites, sea floor, cover, world map
-const ART = { 'js/places.js': 'reef looks and small sprites', 'js/pixel.js': 'the reef drawing', 'js/floor.js': 'the sea floor drawing', 'js/pixel-ui.js': 'icon colours', 'js/intro.js': 'the cover drawing', 'js/world.js': 'the world map drawing', 'js/sprites.js': 'sprites', 'js/world-land.js': 'land mask' };
+const ART = { 'js/places.js': 'reef looks and small sprites', 'js/pixel.js': 'the reef drawing', 'js/floor.js': 'the sea floor drawing', 'js/nursery.js': 'the nursery drawing', 'js/divers.js': 'the divers', 'js/pixel-ui.js': 'icon colours', 'js/intro.js': 'the cover drawing', 'js/world.js': 'the world map drawing', 'js/sprites.js': 'sprites', 'js/world-land.js': 'land mask' };
 const COLOUR = /#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b|rgba?\([\d., ]+\)/g, tally = (list) => { const o = {}; for (const v of list) o[v] = (o[v] || 0) + 1; return Object.entries(o).sort((a, b) => b[1] - a[1]); };
 const clean = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
 const colours = [...css, ...js].map((f) => ({ file: f, art: ART[f] || '', values: tally((clean(read(f)).match(COLOUR) || []).map((v) => v.replace(/ /g, '').toUpperCase().replace('RGBA', 'rgba'))) })).filter((x) => x.values.length);

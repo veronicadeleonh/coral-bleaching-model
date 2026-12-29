@@ -106,9 +106,6 @@ details summary { cursor: pointer; color: var(--text-muted); font-size: 13px; }
 .cmd .acts button.wide { grid-column: 1 / -1; }
 .cmd .cost { color: var(--text-muted); font-weight: 400; }
 .cmd .lock { color: var(--text-muted); font-size: 12px; }
-.dots { display: inline-flex; gap: 4px; vertical-align: -1px; }
-.dots i { width: 11px; height: 11px; border: 1.5px solid var(--highlight); }
-.dots i.on { background: var(--highlight); }
 .cmd button .hint, .hud-r button .hint { display: block; font-size: 10px; font-weight: 400; margin-top: 1px; }
 #end { display: grid; gap: 12px; } #end:not([open]) { display: none; }
 #end p.good { color: var(--good); } #end p.bad { color: var(--bad); }
@@ -124,7 +121,6 @@ button.alert:not(:disabled) { animation: alertPulse 1.1s ease-in-out infinite; b
 .nw.on button { box-shadow: 0 0 0 3px rgba(232,69,42,.7); animation: alertPulse 1.1s ease-in-out infinite; }
 .lw.armed button { box-shadow: 0 0 0 3px var(--baby), 0 0 18px rgba(255,194,204,.8); }
 .lw.wait button { opacity: .6; cursor: default; }
-.lwCost { display: flex; gap: 3px; } .lwCost i { width: 8px; height: 8px; background: var(--highlight); }
 .pop { position: absolute; z-index: 4; transform: translate(-50%, -100%); display: flex; gap: 6px; padding: 7px; box-shadow: 0 8px 24px rgba(0,0,0,.35); animation: popIn .15s ease-out; }
 .pop::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 12px; height: 12px; transform: translateX(-50%) rotate(45deg); }
 .pop.below { transform: translate(-50%, 0); } .pop.below::after { top: -7px; bottom: auto; transform: translateX(-50%) rotate(225deg); }
@@ -132,10 +128,8 @@ button.alert:not(:disabled) { animation: alertPulse 1.1s ease-in-out infinite; b
 .pop button { position: relative; width: 66px; padding: 6px 2px 5px; display: grid; justify-items: center; gap: 2px; background: var(--button); border: 2px solid transparent; }
 .pop button .ico { width: 30px; height: 30px; color: var(--ic); } .pop button .ico svg { width: 100%; height: 100%; }
 .pop button .lbl { font-size: 10.5px; font-weight: 600; }
-.pop button .dots { display: flex; gap: 2px; } .pop button .dots i { width: 6px; height: 6px; background: var(--highlight); }
 .pop button.back { width: 34px; padding: 0; color: var(--text-muted); background: transparent; } .pop button.back svg { width: 20px; height: 20px; }
-.pop button.locked .dots { color: var(--text-muted); }
-#covDelta { color: var(--good); opacity: 0; transition: opacity .4s; } #covDelta.on { opacity: 1; }
+.pop button.locked #covDelta { color: var(--good); opacity: 0; transition: opacity .4s; } #covDelta.on { opacity: 1; }
 .hint.good { color: var(--good); } .hint.warn { color: var(--warn); } .hint.mute { color: var(--text-muted); }
 .tl { position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; width: 300px; margin: 4px 0 2px; font-style: normal; }
 .tl i { font-style: normal; font-size: 10px; text-align: center; padding: 2px 0; color: var(--text-muted); overflow: hidden; }
@@ -143,7 +137,7 @@ button.alert:not(:disabled) { animation: alertPulse 1.1s ease-in-out infinite; b
 .tl #tlMoon { display: none; position: absolute; left: 40%; bottom: -14px; font-size: 11px; color: var(--text); transform: translateX(-50%); }
 .tl #tlMoon.done { opacity: .35; }
 .tl #tlMark { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--highlight); left: 0; }
-#plotHeat span { position: absolute; top: 44%; transform: translateX(-50%); font: 700 15px var(--font-ui); padding: 2px 7px; }
+#plotHeat span { position: absolute; top: 44%; transform: translateX(-50%); font: 700 15px var(--font-ui); padding: 2px 7px; background: var(--surface-panel); }
 #plotHeat { position: absolute; inset: 0; pointer-events: none; }
 #fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; aspect-ratio: auto; cursor: default; }
 .hud, .side, .thermo { z-index: 2; } #plotHeat { z-index: 2; }

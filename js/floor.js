@@ -2,7 +2,7 @@
 // Same half-resolution pixels as the map, on a canvas much larger than the scene so it reaches every edge.
 // Near the player it is sand; further back it is lost in the water. Drawn once per reef.
 const FLOOR_BOX = { x: -600, y: -100, w: 2400, h: 1800 };      // in scene units (the scene is 1200×660); css/pixel.css places it with the same numbers
-const FOG = { from: 225, to: 455 };                           // no sand above, all sand below
+const FOG = { from: 160, to: 440 };                           // no sand above, all sand below
 let floorKey = '';
 function drawFloor(L) {
   const key = `${L.accent}|${L.where}|${ATL.complete}`; if (key === floorKey) return; floorKey = key;

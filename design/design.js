@@ -36,7 +36,7 @@ el('sizes').innerHTML = DATA.tokens.filter((t) => t.group === 'Type sizes').map(
 // components, with the game's classes
 const act = (ic, t, cost, extra = '') => `<button type="button" class="act ${extra}"${extra === 'off' ? ' disabled' : ''}>${icon(ic)}<span class="t">${t}</span><span class="cost">${cost}</span></button>`;
 el('cProjects').innerHTML = act('diver', 'Train volunteers', '2 dives') + act('T', 'Tolerant corals', 'from 2030', 'off');
-const popb = (ic, l, tone, why, dis) => `<button type="button"${dis ? ' disabled' : ''}><span class="ico">${icon(ic, 30)}</span><span class="lbl">${l}</span><span class="dots"><i></i></span><span class="why v-${tone}">${why}</span></button>`;
+const popb = (ic, l, tone, why, dis) => `<button type="button"${dis ? ' disabled' : ''}><span class="ico">${icon(ic, 30)}</span><span class="lbl">${l}</span><span class="cost">1 dive</span><span class="why v-${tone}">${why}</span></button>`;
 el('cPop').innerHTML = popb('A', 'Clear algae', 'good', '<b>Good now:</b> baby corals need clean rock') + popb('P', 'Plant coral ▸', 'warn', '<b>Risky now:</b> summer heat kills new coral') + popb('A', 'Clear algae', 'no', 'No algae here', true);
 el('cFeed').innerHTML = [['good', 'P', '+5 branching · plot 2'], ['bad', 'storm', 'Cyclone hits plot 2'], ['tip', 'tip', 'Heat alert: lower nursery'], ['news', 'reef', 'Your reef: 6 plots']].map(([c, i, t]) => `<ul class="feed"><li class="${c}">${icon(i)}<span>${t}</span></li></ul>`).join('<div style="height:8px"></div>');
 el('cChips').innerHTML = [['good', 'deep', '−0.3°'], ['warn', 'warn', ''], ['', 'plus', '']].map(([c, i, t]) => `<i class="chip tagi ${c}">${icon(i, 20)}${t ? `<b>${t}</b>` : ''}</i>`).join('');

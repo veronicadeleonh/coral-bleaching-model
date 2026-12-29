@@ -18,20 +18,6 @@ function column(x, cx, top, bottom, s, colL, colR) {   // the two visible sides 
 function plotXY(i) { const t = reef.tiles[i]; return tileXY(t.c, t.r); }
 function iso(cx, cy, u, v) { return [cx + ((u - v) * ISO.hw) / 2, cy + ((u + v) * ISO.hh) / 2]; }
 function diamond(x, cx, cy, s = 1) { const { hw, hh } = ISO; x.beginPath(); x.moveTo(cx, cy - hh * s); x.lineTo(cx + hw * s, cy); x.lineTo(cx, cy + hh * s); x.lineTo(cx - hw * s, cy); x.closePath(); }
-// the nursery: a floating frame; one rope per 2 fragments of yearly harvest; the fragments ready to plant hang on the ropes
-const NURS = { cx: 660, top: 56, len: 82 };
-function ropeX(i, ropes) { return NURS.cx + (i - (ropes - 1) / 2) * 34; }
-const NURS_DEEP = 95, nursAnim = { y: 0, t: 0, bub: [] };
-const nursMoving = () => Math.abs((reef && reef.deep ? NURS_DEEP : 0) - nursAnim.y) > 1;
-function stepNursery(x) {
-  const now = performance.now(), dt = Math.min(100, now - (nursAnim.t || now)); nursAnim.t = now;
-  const target = reef.deep ? NURS_DEEP : 0, before = nursAnim.y;
-  nursAnim.y += (target - nursAnim.y) * Math.min(1, dt / 450);
-  if (Math.abs(nursAnim.y - before) > 0.3 && Math.random() < 0.18) { const side = Math.random() < 0.5 ? -1 : 1, s = 1 - 0.22 * clip(nursAnim.y / NURS_DEEP, 0, 1); nursAnim.bub.push({ x: NURS.cx + side * (34 * 6 + 20) / 2 * s + (Math.random() - 0.5) * 16, y: NURS.top + nursAnim.y, r: 2 + Math.random() * 3, a: 0.8 }); }
-  for (const b of nursAnim.bub) { b.y -= dt * 0.12; b.a -= dt / 1400; const c = `rgba(220,240,255,${Math.max(0, b.a).toFixed(3)})`, k = b.r > 3.5 ? 3 : 2; fxLo(x, () => { const X = Math.round(b.x / 2), Y = Math.round(b.y / 2); x.fillStyle = c; x.fillRect(X, Y - 1, k, 1); x.fillRect(X, Y + k, k, 1); x.fillRect(X - 1, Y, 1, k); x.fillRect(X + k, Y, 1, k); }); }
-  nursAnim.bub = nursAnim.bub.filter((b) => b.a > 0);
-  drawNursery(x, reef);
-}
 // pixel drawing on the effects layer: positions in screen units (1200×660), snapped to the half-resolution grid
 function fxLo(x, fn) { const t = x.getTransform(); x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingEnabled = false; fn(); x.setTransform(t); }
 function fxSpr(x, key, X, Y) {            // bottom-centre anchored, like spr() on the map
@@ -39,62 +25,6 @@ function fxSpr(x, key, X, Y) {            // bottom-centre anchored, like spr() 
   fxLo(x, () => x.drawImage(ATL, a[0], a[1], a[2], a[3], Math.round(X / 2 - a[2] / 2), Math.round(Y / 2 - a[3] + 1), a[2], a[3]));
 }
 function fxRect(x, X, Y, w, h, col) { fxLo(x, () => { x.fillStyle = col; x.fillRect(Math.round(X / 2), Math.round(Y / 2), w, h); }); }
-function fxBox(x, X0, Y0, X1, Y1, col, dash = 0) {   // 1-px outline, optionally dashed
-  fxLo(x, () => {
-    x.fillStyle = col; const a = Math.round(X0 / 2), b = Math.round(Y0 / 2), c = Math.round(X1 / 2), d = Math.round(Y1 / 2);
-    for (let i = a; i <= c; i++) if (!dash || ((i - a) % (dash * 2)) < dash) { x.fillRect(i, b, 1, 1); x.fillRect(i, d, 1, 1); }
-    for (let j = b; j <= d; j++) if (!dash || ((j - b) % (dash * 2)) < dash) { x.fillRect(a, j, 1, 1); x.fillRect(c, j, 1, 1); }
-  });
-}
-function fxLine(x, X0, Y0, X1, Y1, col, dash = 0) {   // 1-px line, stepped
-  fxLo(x, () => {
-    x.fillStyle = col; const a = X0 / 2, b = Y0 / 2, n = Math.max(Math.abs(X1 / 2 - a), Math.abs(Y1 / 2 - b)) | 0;
-    for (let i = 0; i <= n; i++) if (!dash || (i % (dash * 2)) < dash) x.fillRect(Math.round(a + (X1 / 2 - a) * i / n), Math.round(b + (Y1 / 2 - b) * i / n), 1, 1);
-  });
-}
-function drawNursery(x, r) {
-  const { cx, len, top } = NURS, ropes = r.nursery / 2, w = 34 * 6 + 20, d = clip(nursAnim.y / NURS_DEEP, 0, 1);
-  // where it hangs at the surface, while it is down below
-  if (d > 0.95 && !nursMoving()) {
-    x.save(); x.globalAlpha = 0.6;
-    fxBox(x, cx - w / 2 - 6, top - 22, cx + w / 2 + 6, top + len + 8, 'rgba(220,235,245,.55)', 3);
-    x.restore();
-  }
-  // sinks and recedes: positions shrink towards the centre, sprites keep their pixel size
-  const s = 1 - 0.22 * d, oy = nursAnim.y, P = (hx, hy) => [cx + (hx - cx) * s, top + oy + (hy - top) * s];
-  x.save(); x.globalAlpha = 1 - 0.3 * d;
-  const [L, T] = P(cx - w / 2, top), [Rx] = P(cx + w / 2, top), [, B] = P(cx, top + len);
-  if (selected.t === 'nursery') { const [sx0, sy0] = P(cx - w / 2 - 14, top - 26), [sx1, sy1] = P(cx + w / 2 + 14, top + len + 58); fxBox(x, sx0, sy0, sx1, sy1, '#73E9FB'); fxBox(x, sx0 + 2, sy0 + 2, sx1 - 2, sy1 - 2, '#73E9FB'); }
-  // mooring lines down to the reef
-  fxLine(x, L, T, L - 30, 250, 'rgba(220,235,245,.35)', 2); fxLine(x, Rx, T, Rx + 30, 250, 'rgba(220,235,245,.35)', 2);
-  // the frame: a bevelled pipe with a float at each end
-  fxLo(x, () => {
-    const a = Math.round(L / 2), b = Math.round(Rx / 2), y = Math.round(T / 2) - 1;
-    x.fillStyle = '#2A3644'; x.fillRect(a - 1, y - 1, b - a + 2, 5);
-    x.fillStyle = '#F2FAFC'; x.fillRect(a, y, b - a, 1); x.fillStyle = '#D3DBE1'; x.fillRect(a, y + 1, b - a, 1); x.fillStyle = '#9AA6B0'; x.fillRect(a, y + 2, b - a, 1);
-  });
-  for (const bx of [L, Rx]) fxSpr(x, 'buoy', bx, T + 2);
-  for (let i = ropes; i < 6; i++) { const [ex] = P(cx + (i - 2.5) * 34, top); fxRect(x, ex - 1, T + 4, 2, 2, 'rgba(217,228,236,.35)'); }   // empty slots: room to grow
-  const per = 6, shown = Math.min(r.frags, ropes * per), bl = r.nurseryHit ? '_b' : '';
-  for (let i = 0; i < ropes; i++) {
-    const [rx] = P(ropeX(i, ropes), top);
-    fxLine(x, rx, T + 4, rx, B, 'rgba(217,228,236,.85)');
-    const n = Math.floor(shown / ropes) + (i < shown % ropes ? 1 : 0);
-    for (let j = 0; j < n; j++) fxSpr(x, `frag_${j % 2}${bl}`, rx, P(cx, top + 22 + j * 12)[1]);
-  }
-  // label: a flat retro strip
-  const [, ly] = P(cx, top + len + 12), txt1 = d > 0.5 ? 'NURSERY · DEEP WATER' : 'NURSERY', txt2 = d > 0.5 ? '' : `${r.frags} ready · +${r.nurseryHit ? Math.floor(r.nursery / 2) : r.nursery} in autumn`;
-  const deepLbl = d > 0.5, bh = deepLbl ? 12 : 21;   // in deep water the label is one line
-  x.font = '700 13px "Jersey 20", monospace'; const w1 = x.measureText(txt1).width; x.font = '600 13px "Jersey 20", monospace';
-  const tw = Math.ceil((Math.max(x.measureText(txt2).width, w1, 80) + 24) / 4) * 4;
-  fxRect(x, cx - tw / 2, ly, tw / 2, bh, 'rgba(6,22,52,.85)'); fxBox(x, cx - tw / 2, ly, cx + tw / 2 - 2, ly + bh * 2 - 2, '#4A76B4');
-  x.textAlign = 'center'; x.fillStyle = '#F2FAFC'; x.font = '700 13px "Jersey 20", monospace'; x.fillText(txt1, cx, ly + 17);
-  if (!deepLbl) {
-    x.font = '500 12px "Jersey 20", monospace'; x.fillStyle = r.frags ? 'rgba(242,250,252,.85)' : '#FFB067';
-    x.fillText(r.frags ? txt2 : `empty · +${r.nurseryHit ? Math.floor(r.nursery / 2) : r.nursery} in autumn`, cx, ly + 34);
-  }
-  x.restore();
-}
 const HEAT_SHORT = (d, f = feels(d)) => (f < 2 ? 'calm summer' : f < 4 ? 'warm summer: the coral holds' : f < 8 ? 'weeks of heat: bleaching' : f < 12 ? 'strong heatwave: many branching corals die' : 'extreme heatwave: widespread die-off');
 function thermo(d, final = null, lost = 0) {
   $('thFill').style.height = `${clip((toC(d) - LEVEL.base + 0.5) / tempSpan(), 0, 1) * 100}%`;
@@ -110,7 +40,7 @@ function plotHeat(d) {
 // planting: fragments travel from the nursery to the plot
 function flyFragments(p) {
   const [tx, ty] = plotXY(p);
-  for (let i = 0; i < 5; i++) fx.parts.push({ fly: true, x0: NURS.cx + (Math.random() - 0.5) * 60, y0: NURS.top + 40 + Math.random() * 40, x1: tx + (Math.random() - 0.5) * 70, y1: ty + (Math.random() - 0.5) * 30, delay: i * 70, age: 0, life: 900 });
+  for (let i = 0; i < 5; i++) fx.parts.push({ fly: true, x0: NURS.cx + (Math.random() - 0.5) * 90, y0: NURS.cy - 60 + Math.random() * 40, x1: tx + (Math.random() - 0.5) * 70, y1: ty + (Math.random() - 0.5) * 30, delay: i * 70, age: 0, life: 900 });
 }
 // spawning: pink-white eggs rise from every block, more where there is more coral
 const fx = { parts: [] };
@@ -262,14 +192,13 @@ function drawFxCore(dt, x) {
 // clicking the map: the nursery, a plot or a rubble tile
 function hitTest(e) {
   const b = $('seabed').getBoundingClientRect(), mx = ((e.clientX - b.left) / b.width) * 1200, my = ((e.clientY - b.top) / b.height) * 660;
-  if (Math.abs(mx - NURS.cx) < 130 && my > NURS.top - 30 && my < NURS.top + NURS.len + 56) return { t: 'nursery' };
   let hit = null;
   for (let c = 0; c < GRID.cols; c++) for (let rr = 0; rr < GRID.rows; rr++) {
     const raised = reef.plotAt(c, rr) >= 0, [cx, cy] = tileXY(c, rr, raised);
     const inside = Math.abs(mx - cx) / ISO.hw + Math.abs(my - cy) / ISO.hh <= 1 || (raised && Math.abs(mx - cx) / ISO.hw + Math.abs(my - cy - ISO.lift) / ISO.hh <= 1);
     if (inside && (!hit || c + rr > hit.c + hit.r)) hit = { t: 'plot', c, r: rr };
   }
-  return hit;
+  return hit || (onNursery(mx, my) ? { t: 'nursery' } : null);
 }
 $('seabed').addEventListener('click', (e) => {
   if (!reef) return; const h = hitTest(e); if (!h) { if (popOpen) { popOpen = false; render(); } return; }
