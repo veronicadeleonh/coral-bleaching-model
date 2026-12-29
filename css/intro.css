@@ -74,3 +74,18 @@ button.primary:hover:not(:disabled) { background: var(--action-hover); }
 .wprac em { position: absolute; right: -14px; top: -16px; white-space: nowrap; padding: 4px 10px 5px; font: var(--size-l)/1 var(--font-ui); color: var(--text-on-bright); background: var(--guide); border: var(--edge); pointer-events: none; } .wprac em[hidden] { display: none; }
 @media (max-width: 900px) { .picking .intro > *, .world > * { flex: none; } .wprac { position: relative; left: auto; bottom: auto; order: -1; align-self: flex-start; margin: 4px 16px 18px; } }
 @media (max-height: 740px) and (min-width: 901px) { .isub { display: none; } }   /* short window: the practice tile needs that room */
+
+/* hello: a small diver in the open sea, talking to you. The map stays in sight and in use */
+.hello { grid-area: 1 / 1 / 2 / 3; align-self: end; justify-self: center; position: relative; inset: auto; z-index: 2; left: 60px; width: auto; max-width: none; max-height: none; margin: 0 0 14px; padding: 0; overflow: visible; background: none; border: 0; color: var(--text-on-bright); }
+.hello[open] { display: grid; grid-template-columns: auto 410px; gap: 14px; align-items: end; }
+#helloCv { width: 120px; height: 176px; image-rendering: pixelated; display: block; }
+/* notched corners: four hard shadows instead of a border */
+.bubble { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 0 16px; align-items: center; margin-bottom: 14px; padding: 14px 18px 16px; background: var(--surface-paper); box-shadow: 0 -3px 0 var(--outline), 0 3px 0 var(--outline), -3px 0 0 var(--outline), 3px 0 0 var(--outline); }
+.tail { position: absolute; left: -21px; bottom: 84px; width: 24px; height: 24px; } .tail .o { fill: var(--outline); } .tail .f { fill: var(--surface-paper); }
+.hello h2, #helloP { grid-column: 1 / -1; } .hello h2 { margin: 0 0 6px; font: 400 var(--title-s)/1 var(--font-title); color: inherit; text-transform: none; letter-spacing: 0; text-shadow: none; }
+.hello p { margin: 0 0 8px; font: 500 var(--size-s)/1.35 var(--font-read); color: inherit; } .hello .ask { margin: 0; font: var(--size-l)/1 var(--font-ui); }
+.hello button { padding: 9px 20px; font-size: var(--size-m); }
+/* keep clear of the reefs' names in short and in narrow windows */
+@media (max-height: 690px) { .hello { left: 30px; margin-bottom: 2px; } .hello[open] { grid-template-columns: auto 470px; } }
+@media (max-width: 1180px) { .hello { left: 30px; } .hello[open] { grid-template-columns: auto 346px; } }
+@media (max-width: 900px) { .hello { position: fixed; left: 10px; right: 10px; bottom: 10px; margin: 0; } .hello[open] { grid-template-columns: 60px minmax(0, 1fr); } #helloCv { width: 60px; height: 88px; } .tail { bottom: 40px; } }

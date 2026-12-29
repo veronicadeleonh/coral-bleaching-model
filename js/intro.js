@@ -46,10 +46,31 @@
   const run = () => { if (!raf) raf = requestAnimationFrame(frame); };
   addEventListener('resize', () => { bg = null; run(); });
 
-  function showCover() { $('cover').hidden = false; $('mapView').hidden = true; $('start').classList.remove('picking'); run(); }
+  function showCover() { $('helloDlg').close(); $('cover').hidden = false; $('mapView').hidden = true; $('start').classList.remove('picking'); run(); }
   function showMap() { $('cover').hidden = true; $('mapView').hidden = false; $('start').classList.add('picking'); openWorld(); $('world').querySelector(':checked').focus({ preventScroll: true }); }
-  $('play').onclick = showMap; $('iback').onclick = () => { showCover(); $('play').focus({ preventScroll: true }); };
-  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === document.body && !$('start').hidden && !$('cover').hidden) { e.preventDefault(); showMap(); } });
+
+  // hello: a diver says why you are here. Once, over the map, before the first game (?hello in the address shows it again)
+  const hello = { seen: played.get() > 0 }; try { hello.seen ||= localStorage.getItem('rk-hello') === '1'; } catch {}
+  if (new URLSearchParams(location.search).has('hello')) hello.seen = false;
+  function drawHello(t) {
+    const c = $('helloCv'), g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
+    const waving = t && t % 4200 < 1800, y = 6 + Math.round(Math.sin(t / 800) * 2);
+    g.drawImage(diverFront(waving && Math.floor(t / 300) % 2 ? 1 : 0, t % 3400 > 3260 ? 1 : 0, Math.floor(t / 520) % 2), 2, y);
+    if (t) for (let k = 0; k < 4; k++) { const p = (t / 3000 + k / 4) % 1, s = k % 2 ? 1 : 2; g.fillStyle = `rgba(220,240,255,${0.8 * (1 - p)})`; g.fillRect(Math.round(8 + Math.sin(p * 9 + k) * 3), Math.round(34 - p * 32), s, s); }
+  }
+  function sayHello() {
+    if (hello.seen) return; hello.seen = true; try { localStorage.setItem('rk-hello', '1'); } catch {}
+    $('helloDlg').show(); $('helloGo').focus({ preventScroll: true });
+    let t0 = -99; const loop = (t) => { if (!$('helloDlg').open) return; if (t - t0 > 60) { t0 = t; drawHello(still ? 0 : t); } if (!still || !ATL.complete) requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  }
+  $('helloGo').onclick = () => $('helloDlg').close();
+  $('helloDlg').addEventListener('close', () => { if (!$('mapView').hidden) $('world').querySelector(':checked').focus({ preventScroll: true }); });
+  // the map stays in use while she talks: picking a reef, diving in, going back or Escape end the talk
+  $('world').addEventListener('change', () => $('helloDlg').close()); $('go').addEventListener('click', () => $('helloDlg').close());
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('helloDlg').open) $('helloDlg').close(); });
+
+  $('play').onclick = () => { showMap(); sayHello(); }; $('iback').onclick = () => { showCover(); $('play').focus({ preventScroll: true }); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === document.body && !$('start').hidden && !$('cover').hidden) { e.preventDefault(); showMap(); sayHello(); } });
   new MutationObserver(() => { if (!$('start').hidden) showMap(); }).observe($('start'), { attributes: true, attributeFilter: ['hidden'] });
   showCover();
 })();

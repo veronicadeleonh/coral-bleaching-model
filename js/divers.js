@@ -32,6 +32,43 @@ function diverSprite(f, left) {      // drawn as filled shapes, then outlined in
 
 // the HUD: one face per dive, dimmed once used; a dashed one is joining next year
 function teamNext(r) { return Math.max(0, AP + Math.min(r.volunteers, VOL_MAX) + r.bonus - r.apMax); }
+// the same diver, face to face: she looks at you, blinks and waves. Used by the welcome
+const HELLO_W = 56, HELLO_H = 78, helloPic = {};
+function diverFront(wave, blink, kick) {
+  const id = `${wave}${blink}${kick}`; if (helloPic[id]) return helloPic[id];
+  const W = HELLO_W, H = HELLO_H, px = Array.from({ length: H }, () => Array(W).fill(null));
+  const put = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (y >= 0 && y < H && x >= 0 && x < W) px[y][x] = c; };
+  const box = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(x + i, y + j, c); };
+  const tube = (x0, y0, x1, y1, r, c, dark) => { const n = 6 * Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (const [d, k] of [[1, dark], [0, c]]) for (let i = 0; i <= n; i++) { const cx = x0 + (x1 - x0) * i / n, cy = y0 + (y1 - y0) * i / n; for (let v = -r; v <= r; v++) for (let u = -r; u <= r - (d ? 0 : 1); u++) if (u * u + v * v <= r * r + 1) put(cx + u, cy + v, k); } };
+  const C = '#73E9FB', L = '#C4F7FF', S = '#3FB4D6', D = '#1F6E98', K = '#06142E', F = '#F0B48A', G = '#D3DBE1';
+  // fins and legs, treading water
+  for (const [side, up] of [[-1, kick], [1, 1 - kick]]) {
+    const x = 27.5 + side * 5.5, fy = 62 - up * 2;
+    for (let j = 0; j < 13; j++) { const half = 2.5 + j * 0.32, cx = x + side * (2 + j * 0.25); box(Math.round(cx - half), fy + j, Math.round(half * 2), 1, j > 10 ? D : S); put(cx, fy + j, D); }
+    tube(x, 46, x + side * 2, fy - 1, 3, C, S);
+  }
+  // the tank behind the shoulders
+  box(18, 20, 20, 8, G); box(18, 20, 20, 1, '#F2F6E8');
+  // body, straps and belt
+  box(17, 27, 22, 19, C); box(16, 28, 24, 6, C); box(18, 27, 9, 1, L); box(35, 29, 4, 17, S); box(20, 27, 2, 15, D); box(33, 27, 2, 15, D); box(22, 36, 11, 1, D);
+  box(17, 43, 22, 3, K); box(25, 43, 6, 3, '#FFC94D'); box(26, 44, 4, 1, K);
+  // the arm at rest, and the one that waves
+  tube(17, 30, 11, 38, 3, C, S); tube(11, 38, 14, 45, 2, C, S); box(12, 46, 5, 4, F); put(17, 47, F);
+  const hx = wave ? 51 : 46; tube(38, 30, 45, 27, 3, C, S); tube(45, 27, hx - 1, 17, 2, C, S);
+  box(hx - 4, 9, 6, 6, F); box(hx - 4, 6, 1, 3, F); box(hx - 2, 5, 1, 4, F); box(hx, 5, 1, 4, F); box(hx + 2, 7, 1, 4, F); box(hx - 6, 11, 2, 2, F);
+  // head: hood, face, mask with the eyes on you
+  box(18, 3, 20, 22, C); box(17, 5, 22, 18, C); box(20, 2, 16, 1, C); box(20, 3, 10, 2, L); box(36, 7, 3, 15, S); box(20, 25, 16, 2, S);
+  box(21, 9, 14, 14, F); box(22, 23, 12, 1, F); box(33, 16, 2, 7, '#D9946A');
+  box(18, 8, 20, 9, K); box(19, 9, 18, 7, '#BFF4FF'); box(19, 14, 18, 2, '#8FDDF0'); box(26, 14, 4, 3, K); box(27, 15, 2, 3, '#D9946A');
+  if (blink) { box(21, 12, 4, 1, K); box(31, 12, 4, 1, K); }
+  else for (const e of [21, 31]) { box(e, 10, 4, 5, '#FFFFFF'); box(e + 1, 11, 2, 3, K); }
+  put(24, 19, '#7A2F2A'); put(31, 19, '#7A2F2A'); box(25, 20, 6, 1, '#7A2F2A'); box(22, 18, 2, 1, '#F59A7C'); box(32, 18, 2, 1, '#F59A7C');
+  // the regulator, resting on the chest
+  for (const [x, y] of [[36, 26], [37, 27], [37, 28], [37, 29], [36, 30], [35, 31], [34, 32], [33, 32]]) put(x, y, K); box(26, 30, 7, 5, K); box(27, 31, 5, 3, '#2A3644'); box(28, 31, 3, 1, '#9AA6B0');
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) { const v = px[y][i], edge = !v && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => px[y + b] && px[y + b][i + a]); if (v || edge) { g.fillStyle = v || K; g.fillRect(i, y, 1, 1); } }
+  return (helloPic[id] = c);
+}
 const diverIcon = (size, style = '') => pxIcon('diver', size).replace('<svg ', `<svg style="${style}" `);
 function teamHTML(r) {
   const used = r.apMax - r.ap; let h = '';

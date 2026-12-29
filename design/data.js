@@ -296,11 +296,11 @@ const DATA = {
    "raw": "var(--ink)",
    "note": "on coral, aqua, yellow or paper",
    "group": "Text",
-   "uses": 17,
+   "uses": 18,
    "files": {
     "css/base.css": 2,
     "css/pixel.css": 11,
-    "css/intro.css": 4
+    "css/intro.css": 5
    }
   },
   {
@@ -374,9 +374,10 @@ const DATA = {
    "raw": "var(--paper)",
    "note": "the coach's note",
    "group": "Surfaces",
-   "uses": 1,
+   "uses": 3,
    "files": {
-    "css/pixel.css": 1
+    "css/pixel.css": 1,
+    "css/intro.css": 2
    }
   },
   {
@@ -394,10 +395,10 @@ const DATA = {
    "raw": "var(--ink)",
    "note": "the dark line around every object",
    "group": "Edges",
-   "uses": 30,
+   "uses": 35,
    "files": {
     "css/pixel.css": 26,
-    "css/intro.css": 3,
+    "css/intro.css": 8,
     "css/tokens.css": 1
    }
   },
@@ -871,10 +872,10 @@ const DATA = {
    "raw": "'Jersey 10', 'Jersey 20', ui-monospace, monospace",
    "note": "names and titles, from 26 px",
    "group": "Fonts",
-   "uses": 16,
+   "uses": 17,
    "files": {
     "css/pixel.css": 13,
-    "css/intro.css": 3
+    "css/intro.css": 4
    }
   },
   {
@@ -882,11 +883,11 @@ const DATA = {
    "raw": "'Jersey 20', ui-monospace, monospace",
    "note": "buttons, labels, numbers",
    "group": "Fonts",
-   "uses": 73,
+   "uses": 74,
    "files": {
     "css/base.css": 7,
     "css/pixel.css": 59,
-    "css/intro.css": 7
+    "css/intro.css": 8
    }
   },
   {
@@ -894,10 +895,10 @@ const DATA = {
    "raw": "'Chakra Petch', system-ui, sans-serif",
    "note": "anything read as a sentence",
    "group": "Fonts",
-   "uses": 11,
+   "uses": 12,
    "files": {
     "css/pixel.css": 7,
-    "css/intro.css": 4
+    "css/intro.css": 5
    }
   },
   {
@@ -917,11 +918,11 @@ const DATA = {
    "raw": "16px",
    "note": "",
    "group": "Type sizes",
-   "uses": 15,
+   "uses": 16,
    "files": {
     "css/base.css": 1,
     "css/pixel.css": 13,
-    "css/intro.css": 1
+    "css/intro.css": 2
    }
   },
   {
@@ -929,11 +930,11 @@ const DATA = {
    "raw": "18px",
    "note": "",
    "group": "Type sizes",
-   "uses": 16,
+   "uses": 17,
    "files": {
     "css/base.css": 2,
     "css/pixel.css": 12,
-    "css/intro.css": 2
+    "css/intro.css": 3
    }
   },
   {
@@ -941,11 +942,11 @@ const DATA = {
    "raw": "20px",
    "note": "the interface's base size",
    "group": "Type sizes",
-   "uses": 22,
+   "uses": 23,
    "files": {
     "css/base.css": 1,
     "css/pixel.css": 16,
-    "css/intro.css": 5
+    "css/intro.css": 6
    }
   },
   {
@@ -965,9 +966,10 @@ const DATA = {
    "raw": "26px",
    "note": "cards and notes",
    "group": "Type sizes",
-   "uses": 5,
+   "uses": 6,
    "files": {
-    "css/pixel.css": 5
+    "css/pixel.css": 5,
+    "css/intro.css": 1
    }
   },
   {
@@ -1139,7 +1141,7 @@ const DATA = {
    "values": [
     [
      "#06142E",
-     3
+     4
     ],
     [
      "#17577A",
@@ -1151,50 +1153,70 @@ const DATA = {
     ],
     [
      "#F0B48A",
-     2
+     3
+    ],
+    [
+     "#7A2F2A",
+     3
     ],
     [
      "#73E9FB",
-     1
+     2
     ],
     [
      "#C4F7FF",
-     1
+     2
     ],
     [
      "#3FB4D6",
-     1
+     2
     ],
     [
      "#1F6E98",
-     1
+     2
     ],
     [
      "#D3DBE1",
-     1
+     2
     ],
     [
      "#F2F6E8",
-     1
+     2
     ],
     [
      "#BFF4FF",
-     1
+     2
     ],
     [
      "#FFFFFF",
-     1
+     2
+    ],
+    [
+     "#2A3644",
+     2
+    ],
+    [
+     "#9AA6B0",
+     2
+    ],
+    [
+     "#D9946A",
+     2
+    ],
+    [
+     "#F59A7C",
+     2
     ],
     [
      "#7FC4E0",
      1
     ],
     [
-     "#2A3644",
+     "#FFC94D",
      1
     ],
     [
-     "#9AA6B0",
+     "#8FDDF0",
      1
     ],
     [
@@ -2177,7 +2199,7 @@ const DATA = {
   ],
   [
    "2px",
-   18
+   19
   ],
   [
    "3px",
@@ -2193,7 +2215,7 @@ const DATA = {
   ],
   [
    "6px",
-   52
+   53
   ],
   [
    "7px",
@@ -2201,11 +2223,11 @@ const DATA = {
   ],
   [
    "8px",
-   35
+   36
   ],
   [
    "9px",
-   2
+   3
   ],
   [
    "10px",
@@ -2217,19 +2239,19 @@ const DATA = {
   ],
   [
    "14px",
-   15
+   19
   ],
   [
    "16px",
-   13
+   15
   ],
   [
    "18px",
-   11
+   12
   ],
   [
    "20px",
-   9
+   10
   ],
   [
    "22px",

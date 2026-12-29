@@ -8,6 +8,7 @@ const URL = process.env.URL || 'http://localhost:8080/';
   await page.goto(URL); await page.evaluate(() => localStorage.clear()); await page.reload();
   await page.waitForFunction(() => typeof ATL !== 'undefined' && ATL.complete);
   await page.click('#play');                                    // the cover, then the map with the practice picked
+  await page.waitForSelector('#helloDlg[open]'); await page.click('#helloGo');      // the welcome, once
   if (process.env.SHOTS) await page.screenshot({ path: 'tests/map_first.png' });
   await page.click('#go');
   await page.evaluate(() => { $('dbgFast').checked = true; });
