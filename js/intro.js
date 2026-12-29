@@ -59,7 +59,7 @@
     if (t) for (let k = 0; k < 4; k++) { const p = (t / 3000 + k / 4) % 1, s = k % 2 ? 1 : 2; g.fillStyle = `rgba(220,240,255,${0.8 * (1 - p)})`; g.fillRect(Math.round(8 + Math.sin(p * 9 + k) * 3), Math.round(34 - p * 32), s, s); }
   }
   function sayHello() {
-    if (hello.seen) return; hello.seen = true; try { localStorage.setItem('rk-hello', '1'); } catch {}
+    if (hello.seen || small.matches) return; hello.seen = true; try { localStorage.setItem('rk-hello', '1'); } catch {}
     $('helloDlg').show(); $('helloGo').focus({ preventScroll: true });
     let t0 = -99; const loop = (t) => { if (!$('helloDlg').open) return; if (t - t0 > 60) { t0 = t; drawHello(still ? 0 : t); } if (!still || !ATL.complete) requestAnimationFrame(loop); }; requestAnimationFrame(loop);
   }
@@ -72,6 +72,18 @@
   // the map stays in use while she talks: picking a reef, diving in, going back or Escape end the talk
   $('world').addEventListener('change', () => $('helloDlg').close()); $('go').addEventListener('click', () => $('helloDlg').close());
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('helloDlg').open) $('helloDlg').close(); });
+
+  // the game needs room: on a phone or a small window the cover says so, and only the map can be visited
+  const small = matchMedia('(max-width: 959px), (max-height: 539px)'), fit = () => document.body.classList.toggle('small', small.matches); fit(); small.addEventListener('change', fit);
+  const touch = matchMedia('(pointer: coarse)').matches; if (touch) $('soundTip').textContent = 'Tap for sound';
+  if (touch && navigator.share) $('sendLink').textContent = 'Send me the link';
+  if (touch) { const [lo, hi] = [screen.width, screen.height].sort((a, b) => a - b); $('smallWhy').textContent = lo >= 540 && hi >= 960 ? 'Turn it sideways to play, or open it on a computer.' : 'Open it on a computer to play.'; }
+  $('sendLink').onclick = async () => {
+    const url = location.origin + location.pathname, b = $('sendLink');
+    try { if (touch && navigator.share) return void await navigator.share({ title: 'Reef Keeper', url }); await navigator.clipboard.writeText(url); b.textContent = 'Link copied'; } catch (e) { if (e.name !== 'AbortError') b.textContent = url.replace(/^https?:\/\//, ''); }
+  };
+  $('lookAround').onclick = showMap;
+  $('openCredits').onclick = () => $('creditsDlg').showModal();
 
   $('play').onclick = () => { showMap(); sayHello(); }; $('iback').onclick = () => { showCover(); $('play').focus({ preventScroll: true }); };
   document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === document.body && !$('start').hidden && !$('cover').hidden) { e.preventDefault(); showMap(); sayHello(); } });

@@ -256,11 +256,11 @@ const DATA = {
    "raw": "var(--foam)",
    "note": "anything to read: titles, numbers, sentences",
    "group": "Text",
-   "uses": 45,
+   "uses": 48,
    "files": {
     "css/base.css": 11,
-    "css/pixel.css": 16,
-    "css/intro.css": 12,
+    "css/pixel.css": 17,
+    "css/intro.css": 14,
     "js/hud.js": 6
    }
   },
@@ -269,10 +269,10 @@ const DATA = {
    "raw": "var(--mist-300)",
    "note": "a second line under a title",
    "group": "Text",
-   "uses": 14,
+   "uses": 16,
    "files": {
     "css/pixel.css": 6,
-    "css/intro.css": 4,
+    "css/intro.css": 6,
     "js/hud.js": 4
    }
   },
@@ -340,11 +340,11 @@ const DATA = {
    "raw": "var(--navy-800)",
    "note": "panels, dialogs, cards",
    "group": "Surfaces",
-   "uses": 11,
+   "uses": 12,
    "files": {
     "css/base.css": 3,
     "css/pixel.css": 5,
-    "css/intro.css": 3
+    "css/intro.css": 4
    }
   },
   {
@@ -452,10 +452,10 @@ const DATA = {
    "raw": "3px solid var(--outline)",
    "note": "",
    "group": "Edges",
-   "uses": 24,
+   "uses": 25,
    "files": {
     "css/pixel.css": 18,
-    "css/intro.css": 6
+    "css/intro.css": 7
    }
   },
   {
@@ -463,9 +463,10 @@ const DATA = {
    "raw": "inset 3px 3px 0 var(--bevel-hi), inset -3px -3px 0 var(--bevel-lo), 4px 4px 0 var(--drop)",
    "note": "",
    "group": "Edges",
-   "uses": 4,
+   "uses": 5,
    "files": {
-    "css/pixel.css": 4
+    "css/pixel.css": 4,
+    "css/intro.css": 1
    }
   },
   {
@@ -871,10 +872,10 @@ const DATA = {
    "raw": "'Jersey 10', 'Jersey 20', ui-monospace, monospace",
    "note": "names and titles, from 26 px",
    "group": "Fonts",
-   "uses": 17,
+   "uses": 19,
    "files": {
-    "css/pixel.css": 13,
-    "css/intro.css": 4
+    "css/pixel.css": 14,
+    "css/intro.css": 5
    }
   },
   {
@@ -882,11 +883,11 @@ const DATA = {
    "raw": "'Jersey 20', ui-monospace, monospace",
    "note": "buttons, labels, numbers",
    "group": "Fonts",
-   "uses": 75,
+   "uses": 76,
    "files": {
     "css/base.css": 7,
     "css/pixel.css": 60,
-    "css/intro.css": 8
+    "css/intro.css": 9
    }
   },
   {
@@ -894,10 +895,10 @@ const DATA = {
    "raw": "'Chakra Petch', system-ui, sans-serif",
    "note": "anything read as a sentence",
    "group": "Fonts",
-   "uses": 12,
+   "uses": 14,
    "files": {
-    "css/pixel.css": 7,
-    "css/intro.css": 5
+    "css/pixel.css": 8,
+    "css/intro.css": 6
    }
   },
   {
@@ -929,11 +930,11 @@ const DATA = {
    "raw": "18px",
    "note": "",
    "group": "Type sizes",
-   "uses": 18,
+   "uses": 19,
    "files": {
     "css/base.css": 2,
     "css/pixel.css": 12,
-    "css/intro.css": 4
+    "css/intro.css": 5
    }
   },
   {
@@ -941,11 +942,11 @@ const DATA = {
    "raw": "20px",
    "note": "the interface's base size",
    "group": "Type sizes",
-   "uses": 23,
+   "uses": 25,
    "files": {
     "css/base.css": 1,
     "css/pixel.css": 17,
-    "css/intro.css": 5
+    "css/intro.css": 7
    }
   },
   {
@@ -965,10 +966,10 @@ const DATA = {
    "raw": "26px",
    "note": "cards and notes",
    "group": "Type sizes",
-   "uses": 6,
+   "uses": 8,
    "files": {
-    "css/pixel.css": 5,
-    "css/intro.css": 1
+    "css/pixel.css": 6,
+    "css/intro.css": 2
    }
   },
   {
@@ -2120,7 +2121,7 @@ const DATA = {
   ],
   [
    "17px",
-   10
+   11
   ],
   [
    "18px",
@@ -2176,7 +2177,7 @@ const DATA = {
   ],
   [
    "64px",
-   2
+   3
   ],
   [
    "72px",
@@ -2214,7 +2215,7 @@ const DATA = {
   ],
   [
    "6px",
-   53
+   55
   ],
   [
    "7px",
@@ -2222,7 +2223,7 @@ const DATA = {
   ],
   [
    "8px",
-   36
+   39
   ],
   [
    "9px",
@@ -2230,27 +2231,27 @@ const DATA = {
   ],
   [
    "10px",
-   37
+   39
   ],
   [
    "12px",
-   25
+   27
   ],
   [
    "14px",
-   20
+   21
   ],
   [
    "16px",
-   15
+   16
   ],
   [
    "18px",
-   12
+   14
   ],
   [
    "20px",
-   10
+   12
   ],
   [
    "22px",

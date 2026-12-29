@@ -293,3 +293,5 @@ body { font-synthesis: none; }
 /* the last look, after closing the results */
 .season.over label { display: none; } .scene:has(.season.over) #globalBtns { opacity: .5; pointer-events: none; }
 .soundtip { position: fixed; z-index: 30; top: 14px; right: 68px; height: 44px; display: flex; align-items: center; padding: 0 14px; font: var(--size-l)/1 var(--font-ui); color: var(--text); background: var(--surface-strip); pointer-events: none; }
+.credits { max-width: 640px; } .credits h2 { margin: 20px 0 8px; font: 400 var(--title-s)/1 var(--font-title); color: var(--text); text-transform: none; letter-spacing: 0; }
+.credits ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; } .credits li { font: 17px/1.45 var(--font-read); }

@@ -31,6 +31,8 @@
         <h2 class="cvname">Reef Keeper</h2>
         <p>Keep a coral reef alive for 30&nbsp;years.</p>
         <button id="play" class="primary" type="button">Play</button>
+        <div class="smallnote"><h2>This reef needs a bigger screen</h2><p id="smallWhy">Open it on a computer to play, or make this window bigger.</p>
+          <button id="sendLink" class="primary" type="button">Copy the link</button> <button id="lookAround" class="ilink" type="button">Look around the map</button></div>
       </div>
     </div>
     <div class="intro" id="mapView" hidden>
@@ -57,11 +59,12 @@
           </div><p class="ask">Are you ready?</p>
           <button id="helloGo" class="primary" type="button">I’m ready</button></div>
       </dialog>
-      <nav class="wlinks" aria-label="Behind the game"><a href="songs/index.html">Songs</a><a href="design/index.html">Design</a></nav>
+      <nav class="wlinks" aria-label="Behind the game"><a href="songs/index.html">Songs</a><a href="design/index.html">Design</a><button id="openCredits" type="button">Credits</button></nav>
       <input id="colony" type="hidden" value="Practice Reef">
       <div class="inav">
         <button id="iback" type="button" class="ilink">Back</button>
         <button id="go" class="primary" type="button">Dive in · 2027</button>
+        <p class="smallgo">To play, open this on a computer.</p>
       </div>
     </div>
   </section>
@@ -168,6 +171,20 @@
       <label class="small"><input type="checkbox" id="dbgFast"> time ×20</label>
     </div>
   </details>
+  </dialog>
+  <dialog id="creditsDlg" class="dlg about credits" aria-labelledby="creditsT"><button class="x" data-close type="button" aria-label="Close">✕</button>
+    <h1 id="creditsT">Credits</h1>
+    <p>A game by <a href="https://veronicadeleonh.de/" target="_blank" rel="noopener">Verónica De León Hernández</a>, designed and built with Claude. It grew out of Reef Pulse, her data project on coral bleaching.</p>
+    <h2>What is real</h2>
+    <ul>
+      <li><b>The three reefs.</b> Coral, algae and water temperature come from Reef Check surveys, through the <a href="https://doi.org/10.1038/s41597-022-01121-y" target="_blank" rel="noopener">Global Coral-Bleaching Database</a> (van Woesik and Kratochwill, 2022).</li>
+      <li><b>The heat.</b> Corals bleach at around 4 degree heating weeks and many die from 8, as <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_dhw.php" target="_blank" rel="noopener">NOAA Coral Reef Watch</a> measures it.</li>
+      <li><b>Their stories.</b> <a href="https://repository.essex.ac.uk/22761/" target="_blank" rel="noopener">Red Sea</a> (Osman et al., 2018), <a href="https://researchonline.jcu.edu.au/26506/" target="_blank" rel="noopener">Jamaica</a> (Hughes, 1994) and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3497744/" target="_blank" rel="noopener">Great Barrier Reef</a> (De’ath et al., 2012).</li>
+    </ul>
+    <h2>What is a game</h2>
+    <p>How fast corals grow, what a dive can do, and how often cyclones and starfish come are simplified so that it plays well. It shows how a reef works. It is not a forecast.</p>
+    <h2>Made with</h2>
+    <p>Pixel drawings, music and sounds written in code for this game. Fonts: Jersey by Sarah Cadigan-Fried and Chakra Petch by Cadson Demak. Map: Natural Earth.</p>
   </dialog>
   <dialog id="aboutDlg" class="dlg about" aria-labelledby="aboutT"><button class="x" data-close type="button" aria-label="Close">✕</button><div id="aboutBody"></div></dialog>
   <dialog id="diaryDlg" class="dlg"><button class="x" data-close type="button" aria-label="Close">✕</button>
