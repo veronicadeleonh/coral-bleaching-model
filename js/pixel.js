@@ -106,9 +106,10 @@ function drawSeabed() {
   // up ×2, crisp
   X.clearRect(0, 0, W, H); X.imageSmoothingEnabled = false; X.drawImage(LO, 0, 0, W, H);
   // plot number + status bar on the front of each plot: coral | algae | free rock
+  const alerts = alertPlots();
   for (const [cx, cy, p] of marks) {
     const w = 64, h = 8, bx = Math.round(cx - w / 2), by = Math.round(cy + ISO.hh * 0.42);
-    const co = (cc.B[p] + cc.M[p] + cc.T[p]) / K, al = cc.A[p] / K, bad = cc.A[p] > 0.15;
+    const co = (cc.B[p] + cc.M[p] + cc.T[p]) / K, al = cc.A[p] / K, bad = cc.A[p] > 0.15 && (r !== reef || alerts.includes(p));
     X.fillStyle = '#020A1A'; X.fillRect(bx - 3, by - 3, w + 6, h + 6);
     X.fillStyle = '#163E74'; X.fillRect(bx, by, w, h);
     X.fillStyle = '#7FD3A0'; X.fillRect(bx, by, Math.round(w * co), h);

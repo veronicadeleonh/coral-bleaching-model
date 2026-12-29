@@ -13,7 +13,7 @@ function rush() {
   return 4;
 }
 const plotList = (a) => `${a.length > 1 ? 'plots' : 'plot'} ${a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a[0]}`;
-const algaePlots = (r, min = 0.08) => r.c.A.map((v, i) => [v, i + 1]).filter(([v]) => v > min).sort((a, b) => b[0] - a[0]).slice(0, 3).map(([, i]) => i).sort((a, b) => a - b);
+const algaePlots = (r, min = 0.08) => r.c.A.map((v, i) => [v, i + 1]).filter(([v]) => v > min).sort((a, b) => b[0] - a[0]).slice(0, 2).map(([, i]) => i).sort((a, b) => a - b);
 
 // what: one sentence on what is happening · todo: up to two things worth doing now, each with its icon
 function seasonText(r) {
@@ -21,6 +21,7 @@ function seasonText(r) {
   let title, what;
   if (clock.phase === 'winter') {
     title = 'Winter'; what = 'The water is cold and calm. Baby corals arrive in spring, and they only grow on clean rock.';
+    if (r.y === 0 && r.level === LEVELS.jamaica) what = 'Algae took over this reef. You can’t clear it all in one year: start with two plots.';
     if (r.ap === 2 || r.ap === 3) todo.push(['net', 'Keep 2 dives to catch baby corals in spring']);
     if (dives && algae.length) todo.push(['A', `Clear the algae on ${plotList(algae)}`]);
     if (r.y > 0 && r.y < 5 && !r.volunteers && r.ap >= 4) todo.push(['diver', 'Train volunteers: +1 dive every year']);      // the practice no longer teaches it

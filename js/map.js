@@ -74,11 +74,11 @@ function releaseFx(p, n, add = 0) {
   if (add > 0.0005) setTimeout(() => floatText(tx, cy + 22, `+${(add).toFixed(2)} ha coral`, '#9FE3B0', 3200), 700);
 }
 function floatText(x0, y0, txt, color, life = 2200) { fx.parts.push({ txt, x: x0, y: y0, color, delay: 0, age: 0, life, real: true }); }
-// plots that need you, pulsing red: algae choking the coral (and, before the full moon, algae that will block the larvae)
+// the two plots that need you most, pulsing red (clear one and the next takes its place): algae choking the coral (and, before the full moon, algae that will block the larvae)
 function alertPlots() {
   const r = reef; if (!r || r.view) return [];
   const before = (r.season === 'winter' || r.season === 'spring') && !r.spawned;
-  return r.tiles.map((_, i) => i).filter((i) => r.c.A[i] > (before ? 0.08 : 0.15));
+  return r.tiles.map((_, i) => i).filter((i) => r.c.A[i] > (before ? 0.08 : 0.15)).sort((a, b) => r.c.A[b] - r.c.A[a]).slice(0, 2);
 }
 function drawAlerts(x) {
   const pulse = 0.6 + 0.4 * Math.sin(performance.now() / 260);
