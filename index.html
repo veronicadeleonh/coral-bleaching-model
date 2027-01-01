@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Reef Keeper</title>
+<meta name="description" content="A pixel-art strategy game. Plant corals, clear algae and get your reef through hotter and hotter summers.">
+<link rel="icon" type="image/png" href="share/icon.png"><link rel="apple-touch-icon" href="share/icon.png">
+<!-- the card in WhatsApp, Slack, LinkedIn. They need full addresses: change them if the domain changes -->
+<meta property="og:type" content="website"><meta property="og:site_name" content="Reef Keeper"><meta property="og:url" content="https://coral-bleaching-model.vercel.app/">
+<meta property="og:title" content="Reef Keeper · Keep a coral reef alive for 30 years"><meta property="og:description" content="A pixel-art strategy game. Plant corals, clear algae and get your reef through hotter and hotter summers.">
+<meta property="og:image" content="https://coral-bleaching-model.vercel.app/share/cover.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A pixel-art coral reef, colourful on the left and bleached white on the right">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A pixel-art strategy game about keeping a coral reef alive for 30 years. You plant corals, clear algae and protect the reef from heatwaves on an isometric board with retro panels. Similar to small farming or city-builder games, in a 16-bit style.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=Jersey+10&family=Jersey+20&display=swap">
@@ -86,6 +93,7 @@
               <button id="pause" class="ic" aria-pressed="false" aria-label="Pause" title="Pause (space)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M4 2.5v11l9-5.5z"/></svg></button>
               <button id="speed" class="ic" aria-pressed="false" aria-label="Speed ×2" title="Speed ×2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3v10l7-5zM8 3v10l7-5z"/></svg></button>
               <button id="hudGuide" class="ic" type="button" aria-label="Guide" title="Guide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm.9 11H7.1v-1.8h1.8zm1.6-5.4c-.3.5-.8.8-1.2 1.1-.4.3-.4.5-.4 1.1H7.2c0-.9.2-1.4.8-1.9.4-.3.9-.6.9-1.1 0-.4-.4-.8-.9-.8-.6 0-1 .4-1 1H5.2C5.2 4.6 6.4 3.6 8 3.6c1.7 0 2.8 1 2.8 2.2 0 .3-.1.6-.3.8z"/></svg></button>
+              <button id="hudMap" type="button">Map</button>
               <button id="hudDiary" class="ic" type="button" aria-label="Diary and chart" title="Diary and chart"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h3v12H2zM6 7h3v7H6zM10 4h3v10h-3z"/></svg></button>
               <button id="endWinter" class="ic" aria-label="Skip to the next season" title="Skip to the next season"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5v11l8-5.5zM11 3h3v10h-3z"/></svg></button>
             </div></div>
@@ -134,33 +142,11 @@
     </div>
   </section>
 
-  <dialog id="guideDlg" class="dlg"><button class="x" data-close type="button" aria-label="Close">✕</button>
-          <div class="legend" style="margin-bottom:8px">
-            <span><i class="sw" style="background:var(--coral-branching)"></i>branching (fast, fragile)</span>
-            <span><i class="sw" style="background:var(--coral-massive)"></i>massive (slow, tough)</span>
-            <span><i class="sw" style="background:var(--coral-tolerant)"></i>heat-tolerant</span>
-            <span><i class="sw" style="background:var(--algae)"></i>algae</span>
-            <span>the bar on each plot: orange = coral, green = algae, dark = free rock</span>
-            <span>each plot is 1 ha; a full bar = 60 % of the plot, the most coral can cover</span>
-          </div>
-          <h2 style="margin-top:12px">What helps coral and what harms it</h2>
-            <ul class="small" style="margin:6px 0 0;padding-left:18px;display:grid;gap:4px;max-width:70ch">
-              <li><b>Heat kills the most.</b> When the water stays above ~29 °C for a few weeks, corals bleach; near 30 °C many die. It is not one hot day but weeks in a row: scientists measure it in DHW, degree heating weeks. You don’t control the heat, only how ready your reef is.</li>
-              <li><b>Branching</b> corals grow fast and fill space, but they are the first to die in heat and cyclones. <b>Massive</b> corals grow slowly but take much more heat. Mixing both spreads the risk.</li>
-              <li><b>Tolerant</b> corals (after research): branching corals that take water ~0.5 °C warmer.</li>
-              <li><b>Algae</b> take the place of dead coral and slow its growth. Clearing them makes room for coral to come back. Think of them as weeds.</li>
-              <li><b>Crown-of-thorns starfish</b> eat 15 % of the coral every year until you remove them.</li>
-              <li><b>The nursery</b> is a bank of sand with coral trees, where pieces of coral grow. Every autumn it gives you cuttings (coral fragments) to plant. A very hot summer damages it and it gives half.</li>
-              <li><b>When to plant</b>: in autumn and winter the water is cool and a cutting has months to take root. What you plant in spring reaches summer fragile, and almost half dies.</li>
-              <li><b>Baby corals</b> are called larvae. Corals release them on a full-moon night in spring: this is the spawning. They only settle on clean rock, so clear algae in winter or spring, before the full moon.</li>
-              <li><b>Bleaching alert</b>: some springs NOAA warns of a very hot summer (sometimes wrongly). You can lower the nursery into deep water so it isn’t damaged.</li>
-              <li><b>Catch and place</b> (scientists call it larval seeding): in spring, before the full moon, you can set nets to catch baby corals. You place them wherever you want, until the end of summer.</li>
-              <li><b>Not every plot heats up the same.</b> Deep plots and plots in the current warm up less: refuges for sensitive corals. Shallow plots warm up more and take cyclones harder. Click a plot to see its depth.</li>
-              <li><b>Rubble</b> is broken coral that shifts with the waves and buries any baby coral. Once your reef has 2.1 ha of live coral, you can stabilize the rubble next to your plots and add new plots.</li>
-              <li><b>In summer</b> you can only remove starfish and place baby corals. The rest is holding on.</li>
-              <li><b>Volunteers</b>: training them gives you more dives every year. A healthy reef also attracts divers who help.</li>
-            </ul>
-  <details id="dbg">
+  <dialog id="guideDlg" class="dlg guide" aria-labelledby="guideT"><button class="x" data-close type="button" aria-label="Close">✕</button>
+    <h1 id="guideT">Guide</h1>
+    <div id="guideTabs" role="tablist" aria-label="Guide"></div>
+    <div id="guideBody" role="tabpanel"></div>
+  <details id="dbg" hidden>
     <summary>Testing (prototype only)</summary>
     <div class="btns" style="margin-top:8px">
       <label for="dbgWorld" class="small">Force world</label>
@@ -172,6 +158,8 @@
     </div>
   </details>
   </dialog>
+  <dialog id="leaveDlg" class="dlg tutend" aria-labelledby="leaveT"><h1 id="leaveT">Leave this reef?</h1><p id="leaveP"></p>
+    <button id="leaveNo" class="primary" type="button" data-close>Keep playing</button> <button id="leaveYes" type="button">Back to the map</button></dialog>
   <dialog id="creditsDlg" class="dlg about credits" aria-labelledby="creditsT"><button class="x" data-close type="button" aria-label="Close">✕</button>
     <h1 id="creditsT">Credits</h1>
     <p>A game by <a href="https://veronicadeleonh.de/" target="_blank" rel="noopener">Verónica De León Hernández</a>, designed and built with Claude. It grew out of Reef Pulse, her data project on coral bleaching.</p>
@@ -217,6 +205,7 @@
 <script src="js/hud.js"></script>
 <script src="js/world-land.js"></script>
 <script src="js/world.js"></script>
+<script src="js/guide.js"></script>
 <script src="js/about.js"></script>
 <script src="js/intro.js"></script>
 <script src="js/tutorial.js"></script>

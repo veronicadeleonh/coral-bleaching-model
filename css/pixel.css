@@ -189,8 +189,8 @@ h1 { font-size: 44px; }
 #teamNote { font: var(--size-xl) var(--font-ui); color: var(--highlight); }
 .lch #covDelta { margin-left: 6px; font: var(--size-l) var(--font-ui); }
 
-/* ───────── right column: one projects box, the last message, centred vertically ───────── */
-.side { top: 0 !important; bottom: 0; max-height: none !important; justify-content: center; pointer-events: none; }
+/* ───────── right column: one projects box, the last message ───────── */
+.side { top: 0 !important; bottom: 0; max-height: none !important; pointer-events: none; }
 .side > * { pointer-events: auto; }
 .gbtns { display: grid !important; gap: 6px !important; padding: 10px 12px 12px; background: var(--surface-panel); border: var(--edge); box-shadow: inset 3px 3px 0 var(--bevel-hi), inset -3px -3px 0 var(--bevel-lo); }
 .gbtns .gh { font: 15px var(--font-ui); color: var(--text-soft); letter-spacing: .5px; text-transform: uppercase; }
@@ -267,7 +267,6 @@ body { font-synthesis: none; }
 .pop button.back { width: auto; justify-self: start; display: block; padding: 2px 6px; font: var(--size-m)/1.1 var(--font-ui); color: var(--text); }
 #lw .lwn { font: var(--size-s)/1 var(--font-ui); color: var(--text-muted); min-height: 16px; } #lw .lwn.v-good { color: var(--good); }
 .tut-hi.primary { background-color: var(--action) !important; animation: none; }
-@media (max-width: 1240px) { .season { position: fixed; left: 356px; right: 70px; transform: none; width: auto; } .season p { min-height: calc(3 * 1.35em); } }
 /* the sea floor behind the map: same units as the scene (1200×660), see FLOOR_BOX in js/floor.js */
 #floor { position: absolute; z-index: -1; left: -50%; top: calc(-100% * 100 / 660); width: 200%; height: calc(100% * 1800 / 660); max-width: none; aspect-ratio: auto; pointer-events: none; }
 /* the two lines under Catch and Place sit straight on the water: a strip keeps them readable in every reef */
@@ -278,8 +277,6 @@ body { font-synthesis: none; }
 /* what an action costs, always in words: 1 dive, 2 dives */
 .lw .cost, .pop button .cost { padding: 2px 6px 3px; font: var(--size-s)/1 var(--font-ui); color: var(--highlight); background: var(--outline); white-space: nowrap; }
 .pop button .cost { justify-self: end; } .pop button:disabled .cost { color: var(--text-muted); }
-/* the side panels follow the window, not the scene, when the window is short (--out, set in js/hud.js) */
-.hud-l { left: calc(12px - var(--out, 0px)); } .thermo { left: calc(14px - var(--out, 0px)); } .livechart { left: calc(12px - var(--out, 0px)); } .side { right: calc(10px - var(--out, 0px)); } .corner-help { right: calc(16px - var(--out, 0px)); }
 /* about this reef */
 .about { max-width: 540px; } .about h1 { margin: 6px 0 12px; font-size: var(--title-l); } .about small { font: var(--size-m)/1.2 var(--font-ui); }
 .about p { margin: 0 0 12px; font: 17px/1.45 var(--font-read); } .about a { color: var(--highlight); }
@@ -287,11 +284,36 @@ body { font-synthesis: none; }
 .about .anote { font-size: 15px; color: var(--text-muted); } .about .agame { margin: 18px 0; padding: 10px 14px; background: var(--surface-strip); border-left: 4px solid var(--advice); } .agame b { display: block; font: var(--size-l)/1.2 var(--font-ui); color: var(--advice); }
 .wsrc .ilink { padding: 0 0 0 8px; font: inherit; color: var(--text-soft); }
 /* music: the same corner on every screen */
-.sound, .sound[aria-pressed="true"] { position: fixed; z-index: 30; top: 14px; right: 16px; width: 44px; height: 44px; color: var(--text); background: var(--button); border: var(--edge); }
+.sound, .sound[aria-pressed="true"] { position: fixed; z-index: 30; top: 16px; right: var(--mx, 16px); width: 44px; height: 44px; color: var(--text); background: var(--button); border: var(--edge); }
 .sound svg { width: 24px; height: 24px; } .sound:hover { background: var(--button-hover) !important; }
 .sound .cross { display: none; fill: var(--bad); } .sound.off .cross { display: inline; } .sound.off path:first-child { opacity: .45; }
 /* the last look, after closing the results */
 .season.over label { display: none; } .scene:has(.season.over) #globalBtns { opacity: .5; pointer-events: none; }
-.soundtip { position: fixed; z-index: 30; top: 14px; right: 68px; height: 44px; display: flex; align-items: center; padding: 0 14px; font: var(--size-l)/1 var(--font-ui); color: var(--text); background: var(--surface-strip); pointer-events: none; }
+.soundtip { position: fixed; z-index: 30; top: 16px; right: 68px; height: 44px; display: flex; align-items: center; padding: 0 14px; font: var(--size-l)/1 var(--font-ui); color: var(--text); background: var(--surface-strip); pointer-events: none; }
 .credits { max-width: 640px; } .credits h2 { margin: 20px 0 8px; font: 400 var(--title-s)/1 var(--font-title); color: var(--text); text-transform: none; letter-spacing: 0; }
 .credits ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; } .credits li { font: 17px/1.45 var(--font-read); }
+/* map, guide and sound: together in the top right corner */
+#hudMap, .corner-help { position: fixed; z-index: 30; top: 16px; bottom: auto; height: 44px !important; border: var(--edge); } .corner-help { right: calc(var(--mx, 16px) + 52px); width: 44px !important; } .corner-help svg { width: 22px !important; height: 22px !important; }
+#hudMap { right: calc(var(--mx, 16px) + 104px); padding: 0 16px; font-size: var(--size-l); }
+#leaveDlg button { margin-right: 8px; }
+/* the guide: pages of pictures */
+.guide { width: min(860px, 92vw); box-sizing: border-box; padding: 24px 28px 28px !important; } .guide h1 { margin: 0 0 16px; font: 400 var(--title-l)/1 var(--font-title); color: var(--text); text-transform: none; letter-spacing: 0; }
+#guideBody { min-height: 364px; } #guideTabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; } #guideTabs button { padding: 10px 18px; font-size: var(--size-l); } #guideTabs [aria-selected="true"] { background: var(--highlight); color: var(--text-on-bright); }
+.gcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .gcards article { display: grid; grid-template-columns: 136px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 6px 18px; padding: 14px; background: var(--surface-strip); border: 3px solid transparent; } .gcards .now { border-color: var(--highlight); }
+.gart { grid-row: span 2; display: grid; place-items: center; height: 92px; background: var(--surface-well); overflow: hidden; } .gart canvas { width: 136px; height: 72px; image-rendering: pixelated; transform: scale(var(--zoom, 1)); }
+.gcards h2 { margin: 4px 0 0; font: 400 var(--title-s)/1 var(--font-ui); color: var(--text); text-transform: none; letter-spacing: 0; } .gcards h2 small { font-size: var(--size-m); color: var(--highlight); } .gcards p, .gbar p { margin: 0; font: var(--size-m)/1.4 var(--font-read); color: var(--text-soft); }
+.gbar { display: flex; align-items: center; gap: 16px; margin-top: 20px; } .gb { flex: none; display: grid; grid-template-columns: 5fr 3fr 4fr; width: 136px; height: 14px; border: 3px solid var(--outline); } .gb i:nth-child(1) { background: var(--good); } .gb i:nth-child(2) { background: var(--algae); } .gb i:nth-child(3) { background: var(--button); }
+.gbar .c { color: var(--good); } .gbar .a { color: var(--algae); } .guide #dbg { margin-top: 20px; }
+/* the grid of the game: every panel holds on to the window, 16 px from the edges and from each other.
+   row 1: reef panel and buttons · row 2: thermometer, baby corals and projects · last row: chart and season card */
+:root { --left-w: 340px; --chart-w: var(--left-w); --row3: 164px; --side-w: 300px; } @media (max-width: 1400px) { :root { --side-w: 272px; } }
+.hud-l, .thermo, .livechart, .side, .season, #lw { position: fixed; box-sizing: border-box; }
+.hud-l { top: 16px; left: var(--mx, 16px); width: var(--left-w); } .thermo { top: var(--row2, 200px); left: var(--mx, 16px); width: 160px; } .livechart { top: auto; bottom: 16px; left: var(--mx, 16px); width: var(--chart-w); }
+.side { top: var(--row2, 200px) !important; bottom: auto; right: var(--mx, 16px); gap: 16px; } #lw { top: var(--row2, 200px) !important; left: auto; right: calc(var(--mx, 16px) + var(--side-w) + 16px); transform: none; }
+.season { bottom: 16px; left: calc(var(--mx, 16px) + var(--chart-w) + 16px); right: calc(var(--mx, 16px) + var(--side-w) + 16px); transform: none; width: auto; max-width: 620px; margin-inline: auto; }
+@media (max-height: 760px) { .thermo { gap: 4px; } .thermo .tube { height: 92px; } .side { gap: 8px; } }
+/* the last row: one height for both, whatever the text says */
+.livechart, .season { height: var(--row3); } .livechart { display: flex; flex-direction: column; justify-content: space-between; } .livechart svg { flex: none; } .season p { min-height: calc(2 * 1.35em) !important; } .season > :first-child { align-self: flex-start; }
+/* narrow windows: a narrower chart leaves room for the season card, and the nets go up next to the buttons */
+@media (max-width: 1240px) { :root { --row3: 184px; } .season { gap: 12px; } .season li { font-size: var(--size-m); } }
+@media (max-width: 1130px) { :root { --chart-w: 210px; --row3: 204px; } .livechart .lcd span { display: none; } #lw { top: 16px !important; right: calc(var(--mx, 16px) + 190px); } }

@@ -37,10 +37,24 @@ const played = { get() { try { return +localStorage.getItem('rk-played') || 0; }
 const practised = { get() { try { return localStorage.getItem('rk-practice') === '1'; } catch { return !!this.v; } }, set() { this.v = true; try { localStorage.setItem('rk-practice', '1'); } catch {} } };
 $('dbgForget').onclick = () => played.reset();
 let wasPaused = false;
-for (const [btn, dlg] of [['openGuide', 'guideDlg'], ['openDiary', 'diaryDlg'], ['hudGuide', 'guideDlg'], ['hudDiary', 'diaryDlg'], ['reefWhere', 'aboutDlg']]) {
+for (const [btn, dlg] of [['openGuide', 'guideDlg'], ['openDiary', 'diaryDlg'], ['hudGuide', 'guideDlg'], ['hudDiary', 'diaryDlg'], ['reefWhere', 'aboutDlg'], ['hudMap', 'leaveDlg']]) {
   $(btn).onclick = () => { wasPaused = clock.paused || clock.wait; if (!wasPaused && reef && clock.phase !== 'over') $('pause').click(); $(dlg).showModal(); };
   $(dlg).addEventListener('close', () => { if (!wasPaused && clock.paused && clock.phase !== 'over') $('pause').click(); });
 }
+// back to the map in the middle of a game. Nothing is saved, so it asks first; once the game is over there is nothing to lose
+function leaveReef() {
+  if (tut.on) tutEnd(true);
+  clock.phase = 'over'; cancelAnimationFrame(clock.raf); popOpen = false; $('heat').style.opacity = 0;
+  $('start').hidden = false; $('game').hidden = true; document.body.classList.remove('playing'); $('leaveDlg').close(); updateSeasonCard();
+  $('world').querySelector(':checked').focus({ preventScroll: true });
+}
+{ const ask = $('hudMap').onclick; $('hudMap').onclick = (e) => {
+  if (clock.phase === 'over') return leaveReef();
+  $('leaveT').textContent = tut.on ? 'Leave the practice?' : 'Leave this reef?';
+  $('leaveP').textContent = tut.on ? 'You can come back to it from the map whenever you want.' : `You are in year ${reef.y + 1} of ${YEARS}. This game is not saved: next time the reef starts again from 2027.`;
+  ask(e);
+}; }
+$('leaveYes').onclick = leaveReef;
 for (const b of document.querySelectorAll('[data-close]')) b.onclick = () => b.closest('dialog').close();
 $('go').onclick = () => {
   document.body.classList.add('playing'); $('openDiary').hidden = false;

@@ -1,8 +1,8 @@
 // ───────── HUD regrouped: time controls · help alone in a corner · live chart always visible ─────────
 (function hudRegroup() {
   const scene = document.querySelector('.scene');
-  // help: alone, bottom-right
-  const help = $('hudGuide'); help.classList.add('corner-help'); scene.appendChild(help);
+  // map and guide: top right, next to the sound button
+  const help = $('hudGuide'); help.classList.add('corner-help'); scene.appendChild(help); scene.appendChild($('hudMap'));
   // diary: moves into the live chart panel
   const diary = $('hudDiary');
   // live chart panel, bottom-left
@@ -11,17 +11,16 @@
   lc.querySelector('.lch').appendChild($('covDelta'));   // the +/− after each action shows next to the total
   lc.querySelector('.lch').appendChild(diary); diary.classList.add('lcd'); diary.innerHTML += '<span>Diary</span>';
   scene.appendChild(lc);
-  // left column: main panel, thermometer and chart, 16 px apart, centred vertically in the scene
-  const hud = document.querySelector('.hud-l');
+  // one grid for every panel (css: "the grid of the game"): --mx is the side margin, --row2 where the second row starts
+  const hud = document.querySelector('.hud-l'), root = document.documentElement.style;
   window.placeThermo = () => {
-    const t = $('thermo'); if (!t || !hud) return;
-    // a short window leaves room at both sides of the scene: the panels move out into it
-    scene.style.setProperty('--out', `${Math.min(90, Math.max(0, Math.round(scene.getBoundingClientRect().left)))}px`);
-    const gap = 16, total = hud.offsetHeight + gap + t.offsetHeight + gap + lc.offsetHeight;
-    const top = Math.max(10, Math.round((scene.clientHeight - total) / 2));
-    hud.style.top = top + 'px'; t.style.top = (top + hud.offsetHeight + gap) + 'px'; lc.style.top = (top + hud.offsetHeight + gap + t.offsetHeight + gap) + 'px';
+    if (!hud) return;
+    // in a very wide window the panels stay near the reef instead of running to the edges
+    root.setProperty('--mx', `${Math.max(16, Math.round(scene.getBoundingClientRect().left) - 74)}px`);
+    if (hud.offsetHeight) root.setProperty('--row2', `${16 + hud.offsetHeight + 16}px`);
   };
-  if (window.ResizeObserver) { const ro = new ResizeObserver(placeThermo); ro.observe(hud); ro.observe($('thermo')); ro.observe(lc); ro.observe(scene); }
+  addEventListener('resize', placeThermo);
+  if (window.ResizeObserver) { const ro = new ResizeObserver(placeThermo); ro.observe(hud); ro.observe(scene); }
   placeThermo();
 })();
 function updateLiveChart() {

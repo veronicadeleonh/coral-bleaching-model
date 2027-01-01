@@ -256,10 +256,10 @@ const DATA = {
    "raw": "var(--foam)",
    "note": "anything to read: titles, numbers, sentences",
    "group": "Text",
-   "uses": 48,
+   "uses": 50,
    "files": {
     "css/base.css": 11,
-    "css/pixel.css": 17,
+    "css/pixel.css": 19,
     "css/intro.css": 14,
     "js/hud.js": 6
    }
@@ -269,9 +269,9 @@ const DATA = {
    "raw": "var(--mist-300)",
    "note": "a second line under a title",
    "group": "Text",
-   "uses": 16,
+   "uses": 17,
    "files": {
-    "css/pixel.css": 6,
+    "css/pixel.css": 7,
     "css/intro.css": 6,
     "js/hud.js": 4
    }
@@ -296,10 +296,10 @@ const DATA = {
    "raw": "var(--ink)",
    "note": "on coral, aqua, yellow or paper",
    "group": "Text",
-   "uses": 18,
+   "uses": 19,
    "files": {
     "css/base.css": 2,
-    "css/pixel.css": 11,
+    "css/pixel.css": 12,
     "css/intro.css": 5
    }
   },
@@ -352,10 +352,10 @@ const DATA = {
    "raw": "var(--navy-900)",
    "note": "sunken: tracks, inputs, disabled buttons",
    "group": "Surfaces",
-   "uses": 10,
+   "uses": 11,
    "files": {
     "css/base.css": 2,
-    "css/pixel.css": 7,
+    "css/pixel.css": 8,
     "css/intro.css": 1
    }
   },
@@ -364,9 +364,9 @@ const DATA = {
    "raw": "rgba(2, 10, 26, .75)",
    "note": "flat information: messages, tags, results. Dark enough to read over pale sand",
    "group": "Surfaces",
-   "uses": 10,
+   "uses": 11,
    "files": {
-    "css/pixel.css": 10
+    "css/pixel.css": 11
    }
   },
   {
@@ -395,9 +395,9 @@ const DATA = {
    "raw": "var(--ink)",
    "note": "the dark line around every object",
    "group": "Edges",
-   "uses": 35,
+   "uses": 36,
    "files": {
-    "css/pixel.css": 26,
+    "css/pixel.css": 27,
     "css/intro.css": 8,
     "css/tokens.css": 1
    }
@@ -452,9 +452,9 @@ const DATA = {
    "raw": "3px solid var(--outline)",
    "note": "",
    "group": "Edges",
-   "uses": 25,
+   "uses": 26,
    "files": {
-    "css/pixel.css": 18,
+    "css/pixel.css": 19,
     "css/intro.css": 7
    }
   },
@@ -515,10 +515,10 @@ const DATA = {
    "raw": "var(--blue-700)",
    "note": "every other button",
    "group": "Actions",
-   "uses": 13,
+   "uses": 14,
    "files": {
     "css/base.css": 2,
-    "css/pixel.css": 8,
+    "css/pixel.css": 9,
     "js/hud.js": 3
    }
   },
@@ -653,10 +653,10 @@ const DATA = {
    "raw": "var(--aqua)",
    "note": "your reef, what is selected, the season you are in",
    "group": "Meaning",
-   "uses": 29,
+   "uses": 32,
    "files": {
     "css/base.css": 6,
-    "css/pixel.css": 14,
+    "css/pixel.css": 17,
     "css/intro.css": 1,
     "js/hud.js": 7,
     "js/map.js": 1
@@ -667,10 +667,10 @@ const DATA = {
    "raw": "var(--leaf)",
    "note": "it helps, it grew",
    "group": "Meaning",
-   "uses": 19,
+   "uses": 21,
    "files": {
     "css/base.css": 7,
-    "css/pixel.css": 6,
+    "css/pixel.css": 8,
     "js/hud.js": 5,
     "js/map.js": 1
    }
@@ -817,9 +817,8 @@ const DATA = {
    "raw": "var(--amber)",
    "note": "bars, legend, icons",
    "group": "Living things",
-   "uses": 5,
+   "uses": 4,
    "files": {
-    "index.html": 1,
     "js/map.js": 1,
     "js/ui.js": 3
    }
@@ -829,9 +828,8 @@ const DATA = {
    "raw": "#C9A46A",
    "note": "",
    "group": "Living things",
-   "uses": 3,
+   "uses": 2,
    "files": {
-    "index.html": 1,
     "js/ui.js": 2
    }
   },
@@ -840,9 +838,8 @@ const DATA = {
    "raw": "#B7A6E0",
    "note": "",
    "group": "Living things",
-   "uses": 4,
+   "uses": 3,
    "files": {
-    "index.html": 1,
     "js/ui.js": 3
    }
   },
@@ -851,9 +848,9 @@ const DATA = {
    "raw": "#6F9A57",
    "note": "the green of every bar",
    "group": "Living things",
-   "uses": 4,
+   "uses": 5,
    "files": {
-    "index.html": 1,
+    "css/pixel.css": 2,
     "js/ui.js": 3
    }
   },
@@ -872,9 +869,9 @@ const DATA = {
    "raw": "'Jersey 10', 'Jersey 20', ui-monospace, monospace",
    "note": "names and titles, from 26 px",
    "group": "Fonts",
-   "uses": 19,
+   "uses": 20,
    "files": {
-    "css/pixel.css": 14,
+    "css/pixel.css": 15,
     "css/intro.css": 5
    }
   },
@@ -883,10 +880,10 @@ const DATA = {
    "raw": "'Jersey 20', ui-monospace, monospace",
    "note": "buttons, labels, numbers",
    "group": "Fonts",
-   "uses": 76,
+   "uses": 77,
    "files": {
     "css/base.css": 7,
-    "css/pixel.css": 60,
+    "css/pixel.css": 61,
     "css/intro.css": 9
    }
   },
@@ -895,9 +892,9 @@ const DATA = {
    "raw": "'Chakra Petch', system-ui, sans-serif",
    "note": "anything read as a sentence",
    "group": "Fonts",
-   "uses": 14,
+   "uses": 15,
    "files": {
-    "css/pixel.css": 8,
+    "css/pixel.css": 9,
     "css/intro.css": 6
    }
   },
@@ -930,10 +927,10 @@ const DATA = {
    "raw": "18px",
    "note": "",
    "group": "Type sizes",
-   "uses": 19,
+   "uses": 22,
    "files": {
     "css/base.css": 2,
-    "css/pixel.css": 12,
+    "css/pixel.css": 15,
     "css/intro.css": 5
    }
   },
@@ -942,10 +939,10 @@ const DATA = {
    "raw": "20px",
    "note": "the interface's base size",
    "group": "Type sizes",
-   "uses": 25,
+   "uses": 27,
    "files": {
     "css/base.css": 1,
-    "css/pixel.css": 17,
+    "css/pixel.css": 19,
     "css/intro.css": 7
    }
   },
@@ -966,9 +963,9 @@ const DATA = {
    "raw": "26px",
    "note": "cards and notes",
    "group": "Type sizes",
-   "uses": 8,
+   "uses": 9,
    "files": {
-    "css/pixel.css": 6,
+    "css/pixel.css": 7,
     "css/intro.css": 2
    }
   },
@@ -987,9 +984,9 @@ const DATA = {
    "raw": "46px",
    "note": "dialogs and the map",
    "group": "Type sizes",
-   "uses": 3,
+   "uses": 4,
    "files": {
-    "css/pixel.css": 2,
+    "css/pixel.css": 3,
     "css/intro.css": 1
    }
   }
@@ -2207,7 +2204,7 @@ const DATA = {
   ],
   [
    "4px",
-   27
+   29
   ],
   [
    "5px",
@@ -2215,7 +2212,7 @@ const DATA = {
   ],
   [
    "6px",
-   55
+   56
   ],
   [
    "7px",
@@ -2223,7 +2220,7 @@ const DATA = {
   ],
   [
    "8px",
-   39
+   42
   ],
   [
    "9px",
@@ -2231,27 +2228,27 @@ const DATA = {
   ],
   [
    "10px",
-   39
+   40
   ],
   [
    "12px",
-   27
+   28
   ],
   [
    "14px",
-   21
+   22
   ],
   [
    "16px",
-   16
+   21
   ],
   [
    "18px",
-   14
+   16
   ],
   [
    "20px",
-   12
+   15
   ],
   [
    "22px",
@@ -2259,7 +2256,11 @@ const DATA = {
   ],
   [
    "24px",
-   7
+   8
+  ],
+  [
+   "28px",
+   2
   ],
   [
    "32px",

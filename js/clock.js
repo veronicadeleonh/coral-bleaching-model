@@ -131,5 +131,5 @@ function updateClockUI() {
 $('endWinter').onclick = () => { clock.wait = false; const [, s0, dur] = seasonAt(clock.t); if (clock.phase !== 'over') clock.t = s0 + dur; };
 $('pause').onclick = () => { if (clock.wait) return seasonGo(); clock.paused = !clock.paused; };
 $('speed').onclick = () => { clock.speed = clock.speed === 1 ? 2 : 1; $('speed').setAttribute('aria-pressed', String(clock.speed === 2)); };
-document.addEventListener('keydown', (e) => { if (e.code === 'Space' && reef && clock.phase !== 'over' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); $('pause').click(); } });
+document.addEventListener('keydown', (e) => { if (e.code === 'Space' && reef && !document.querySelector('dialog[open]') && clock.phase !== 'over' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); $('pause').click(); } });
 

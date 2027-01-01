@@ -10,7 +10,7 @@ const reefPt = () => {   // the box around every plot on the map
   for (let i = 0; i < reef.n; i++) { const [X, Y] = plotXY(i); x0 = Math.min(x0, X - ISO.hw); x1 = Math.max(x1, X + ISO.hw); y0 = Math.min(y0, Y - ISO.hh * 1.8); y1 = Math.max(y1, Y + ISO.hh); }
   const p = mapPt(x0, y0), q = mapPt(x1, y1); return { x: p.x, y: p.y, w: q.x - p.x, h: q.y - p.y };
 };
-const elPt = (sel) => { const el = document.querySelector(sel); if (!el || !el.offsetParent) return null; const b = el.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height, el }; };
+const elPt = (sel) => { const el = document.querySelector(sel); if (!el || !el.getClientRects().length) return null; const b = el.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height, el }; };
 
 // (the release step waits for the spawning animation to finish)
 // when: the moment the step starts · at: what it points to · wait: the action that ends it (none = a Next button)
