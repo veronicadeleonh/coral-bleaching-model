@@ -226,6 +226,7 @@ function drawChart(extra) {
 
 function finish() {
   const r = reef, fin = r.cover();
+  saved.drop(playing);
   const n = r.colony.name, label = fin >= 0.25 ? [`${n} thrives`, 'good'] : fin >= 0.08 ? [`${n} survives, wounded`, ''] : [`${n} has collapsed`, 'bad'];
   const others = Object.keys(WORLDS).map((w) => [w, w === r.world ? r : replay(r.seed, w, actions, r.colony.name, r.level)]);
   const passive = replay(r.seed, r.world, [], r.colony.name, r.level);

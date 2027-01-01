@@ -59,6 +59,7 @@ function updateSeasonCard() {
   const off = !r || (clock.phase === 'over' && !over) || (typeof tut !== 'undefined' && tut.on && tut.step && !tut.step.card);
   if (el.hidden !== off) el.hidden = off;
   if (off) return;
+  $('seasonAuto').parentNode.hidden = over || (typeof tut !== 'undefined' && tut.on);      // the practice always waits, so the box would do nothing there
   const s = over ? { title: '2056', what: 'Thirty years on this reef. Take a last look before you go.', todo: [] } : seasonText(r), html = s.todo.map(([ic, t]) => `<li>${pxIcon(ic, 24)}<span>${t}</span></li>`).join('');
   const key = [s.title, s.what, html, clock.wait].join('|'); if (key === cardKey) return; cardKey = key;
   $('seasonT').textContent = s.title; $('seasonW').textContent = s.what; $('seasonDo').innerHTML = html;

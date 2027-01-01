@@ -44,7 +44,8 @@ function pickReef(id) {
   $('wstats').innerHTML = l ? threats(l).map(([ic, t, n]) => `<li aria-label="${t}: ${n} of 3">${ic.length === 1 ? ICON[ic] : pxIcon(ic, 24)}<span>${t}</span><i class="pips">${[1, 2, 3].map((k) => `<b class="${k <= n ? 'on' : ''}"></b>`).join('')}</i></li>`).join('')
     : [['P', 'Plant coral'], ['A', 'Clear algae'], ['larva', 'Raise baby corals'], ['moon', 'Follow the seasons']].map(([ic, t]) => `<li>${ic.length === 1 ? ICON[ic] : pxIcon(ic, 24)}<span>${t}</span></li>`).join('');
   $('wsrc').textContent = l ? `Heat, coral and algae from ${l.facts.surveys} Reef Check surveys, ${l.facts.years[0]}–${l.facts.years[1]}` : ''; $('wsrc').parentNode.hidden = !l;
-  $('go').textContent = l ? 'Dive in · 2027' : 'Start practice';
+  const s = l && saved.get(id);
+  $('go').textContent = l ? (s ? `Continue · ${2027 + s.y}` : 'Dive in · 2027') : 'Start practice'; $('goFresh').hidden = !s;
 }
 // the practice tile: a tiny reef of its own, on calm water
 function drawPractice() {
@@ -65,3 +66,4 @@ function openWorld() {
   $('isub').textContent = played.get() === 0 ? 'New here? Start with the practice reef.' : 'Three real places. The climate stays a mystery until the end.';
 }
 $('world').onchange = (e) => pickReef(e.target.value);
+$('goFresh').onclick = () => { saved.drop(chosen); pickReef(chosen); $('go').click(); };

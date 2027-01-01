@@ -36,6 +36,16 @@ function say(text, cls = '', now = false, quiet = false) { if (cls !== 'sum' && 
 const played = { get() { try { return +localStorage.getItem('rk-played') || 0; } catch { return 0; } }, add() { try { localStorage.setItem('rk-played', String(this.get() + 1)); } catch {} }, reset() { try { localStorage.removeItem('rk-played'); localStorage.removeItem('rk-practice'); } catch {} } };
 const practised = { get() { try { return localStorage.getItem('rk-practice') === '1'; } catch { return !!this.v; } }, set() { this.v = true; try { localStorage.setItem('rk-practice', '1'); } catch {} } };
 $('dbgForget').onclick = () => played.reset();
+// A game in progress, one per real reef. Seed, world and the player's actions rebuild it exactly (replay, js/model.js),
+// so only those are kept. Written at the start of each year; gone when the game ends or the player starts over.
+const saved = {
+  key: (id) => `rk-save-${id}`,
+  get(id) { try { const s = JSON.parse(localStorage.getItem(this.key(id))); return s && s.v === 1 && s.y > 0 && s.y < YEARS ? s : null; } catch { return null; } },
+  put(id, r) { try { localStorage.setItem(this.key(id), JSON.stringify({ v: 1, seed: r.seed, world: r.world, name: r.colony.name, y: r.y, actions: actions.filter((a) => a.y < r.y) })); } catch {} },
+  drop(id) { try { localStorage.removeItem(this.key(id)); } catch {} },
+};
+let playing = null;      // the reef id of the game on screen
+const saveReef = () => { if (playing && playing !== PRACTICE && !tut.on && reef && reef.y < YEARS) saved.put(playing, reef); };
 let wasPaused = false;
 for (const [btn, dlg] of [['openGuide', 'guideDlg'], ['openDiary', 'diaryDlg'], ['hudGuide', 'guideDlg'], ['hudDiary', 'diaryDlg'], ['reefWhere', 'aboutDlg'], ['hudMap', 'leaveDlg']]) {
   $(btn).onclick = () => { wasPaused = clock.paused || clock.wait; if (!wasPaused && reef && clock.phase !== 'over') $('pause').click(); $(dlg).showModal(); };
@@ -51,7 +61,7 @@ function leaveReef() {
 { const ask = $('hudMap').onclick; $('hudMap').onclick = (e) => {
   if (clock.phase === 'over') return leaveReef();
   $('leaveT').textContent = tut.on ? 'Leave the practice?' : 'Leave this reef?';
-  $('leaveP').textContent = tut.on ? 'You can come back to it from the map whenever you want.' : `You are in year ${reef.y + 1} of ${YEARS}. This game is not saved: next time the reef starts again from 2027.`;
+  $('leaveP').textContent = tut.on ? 'You can come back to it from the map whenever you want.' : reef.y === 0 ? `You are in year 1 of ${YEARS}. Your reef is saved at the start of every year, from 2028.` : `You are in year ${reef.y + 1} of ${YEARS}. Your reef is saved: next time you continue from the start of ${2027 + reef.y}.`;
   ask(e);
 }; }
 $('leaveYes').onclick = leaveReef;
@@ -59,16 +69,20 @@ for (const b of document.querySelectorAll('[data-close]')) b.onclick = () => b.c
 $('go').onclick = () => {
   document.body.classList.add('playing'); $('openDiary').hidden = false;
   const forced = $('dbgWorld').value, seedIn = parseInt($('dbgSeed').value, 10);
-  const world = forced || (chosen === PRACTICE ? '1.5' : ['1.5', '2.0', '2.7'][Math.floor(Math.random() * 3)]);
-  const seed = Number.isFinite(seedIn) ? seedIn : Math.floor(Math.random() * 1e6);
+  const back = chosen !== PRACTICE && saved.get(chosen);      // a game left halfway: it goes on where it was saved
+  const world = back ? back.world : forced || (chosen === PRACTICE ? '1.5' : ['1.5', '2.0', '2.7'][Math.floor(Math.random() * 3)]);
+  const seed = back ? back.seed : Number.isFinite(seedIn) ? seedIn : Math.floor(Math.random() * 1e6);
   const lv = chosenLevel();
-  const name = lv.name || $('colony').value;
+  const name = back ? back.name : lv.name || $('colony').value;
+  playing = chosen;
   $('thFill').style.height = '0'; $('thVal').textContent = '—'; $('thTxt').textContent = 'no summer yet'; $('thermo').classList.remove('hot');
   fx.storm = null; fx.parts = []; $('seabed').style.transform = '';
   reef = new Reef(seed, world, name, lv); dressPlace(lv); actions = []; selected = { t: 'plot', c: 1, r: 1 }; logEl.innerHTML = ''; clearCaptions(); lastTip = '';
-  newBlock('── 2027 ──');
+  if (back) { actions = back.actions.slice(); for (let y = 0; y < back.y; y++) reef.runYear(actions.filter((a) => a.y === y)); reef.volSeen = reef.volunteers; }
+  newBlock(`── ${2027 + reef.y} ──`);
   $('start').hidden = true; if ($('end').open) $('end').close(); $('game').hidden = false;
-  say(`2026. You take over ${lv.name ? 'the ' : ''}${name}, a reef of six plots surrounded by rubble. Click a plot to see what you can do.`, 'news');
+  if (back) { $('thTxt').textContent = `last summer: ${HEAT_SHORT(reef.lastDhw)}`; say(`Welcome back to ${lv.name ? 'the ' : ''}${name}. You continue in ${2027 + reef.y}, year ${reef.y + 1} of ${YEARS}.`, 'news'); }
+  else say(`2026. You take over ${lv.name ? 'the ' : ''}${name}, a reef of six plots surrounded by rubble. Click a plot to see what you can do.`, 'news');
   reef.startYear(); render(); startClock();
   seasonTip('winter');
 };
@@ -180,6 +194,13 @@ function placePop(r) {
   if ($('popBack')) $('popBack').onclick = () => { popLevel = 'main'; render(); };
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && popOpen) { popOpen = false; render(); } });
+// one entry per kind of coral on the plot, in the colours of the bar above it; a bare plot shows 0 % coral
+const CORAL_COL = { B: '--coral-branching', M: '--coral-massive', T: '--coral-tolerant' };
+function coralKey(r, i) {
+  const on = 'BMT'.split('').filter((k) => Math.round(r.c[k][i] * 100) >= 1);
+  return on.length ? on.map((k) => `<span><i style="background:var(${CORAL_COL[k]})"></i>${Math.round(r.c[k][i] * 100)}% ${KIND[k]}</span>`).join('')
+    : '<span><i style="background:var(--coral-branching)"></i>0% coral</span>';
+}
 function panelHTML(r) {
   const sel = selected;
   if (sel.t === 'nursery') return `<h3>Nursery</h3>
@@ -199,7 +220,7 @@ function panelHTML(r) {
   const seg = (k, col) => `<span style="width:${(r.c[k][i] / K) * 100}%;background:var(${col})"></span>`;
   return `<h3>Plot ${i + 1}</h3>
     <div class="stack">${seg('B', '--coral-branching')}${seg('M', '--coral-massive')}${seg('T', '--coral-tolerant')}${seg('A', '--algae')}</div>
-    <span class="pstat num"><span><i style="background:var(--coral-branching)"></i>${Math.round(r.coral(i) * 100)}% coral</span><span><i style="background:var(--algae)"></i>${Math.round(r.c.A[i] * 100)}% algae</span><span><i class="free"></i>${Math.round(r.bare(i) * 100)}% free</span></span>
+    <span class="pstat num">${coralKey(r, i)}<span><i style="background:var(--algae)"></i>${Math.round(r.c.A[i] * 100)}% algae</span><span><i class="free"></i>${Math.round(r.bare(i) * 100)}% free</span></span>
     <span class="chips">${plotChips(r, i)}</span>`;
 }
 const pp = (v) => `${(v * PLOTS).toFixed(2)} ha`;

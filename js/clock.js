@@ -92,6 +92,7 @@ function enterSeason(name) {
     r.endYear();
     if (r.y >= YEARS) { clock.phase = 'over'; return finish(); }
     newBlock(`── ${2027 + r.y} ──`);
+    saveReef();
     if (r.y === 10 || r.y === 20) say(`News from ${2027 + r.y}: ${NEWS[r.world][r.y === 10 ? 0 : 1]}`, 'news');
     r.startYear(); clock.t = 0; clock.phase = 'winter'; clock.step = 0;
     if (r.bonus) say('A healthy reef attracts volunteer divers: +1 dive this year.', 'good');
